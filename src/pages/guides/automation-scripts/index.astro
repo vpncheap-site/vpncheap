@@ -1,0 +1,550 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import Navbar from '../../../components/Navbar.astro';
+import Footer from '../../../components/Footer.astro';
+import SearchModal from '../../../components/SearchModal.astro';
+const title = "Linux 自动化运维脚本完全指南 - 2026 高级详解与实战教程 | 系统与安全 | VPNCheap";
+const description = "从 Bash 脚本基础到 Cron/Systemd 定时任务，再到企业微信/Telegram 通知推送、Ansible 多机批量运维、SSL 证书自动续期和 MySQL 热备，本指南覆盖 VPS 无人值守自动化运维的完整体系。";
+---
+
+<Layout title={title} description={description}>
+  <Navbar />
+<div id="reading-progress" class="fixed top-0 left-0 h-1 bg-gradient-to-r from-blue-600 via-indigo-600 to-blue-700 transition-all duration-300 z-50 shadow-lg shadow-blue-500/50" style="width: 0%"></div> <div class="relative bg-gradient-to-br from-slate-50 via-blue-50/30 to-slate-50 dark:from-slate-900 dark:via-blue-950/20 dark:to-slate-900 border-b border-slate-200 dark:border-slate-800"> <div class="absolute inset-0 bg-grid-slate-100 [mask-image:linear-gradient(0deg,white,rgba(255,255,255,0.6))] dark:bg-grid-slate-700/25 dark:[mask-image:linear-gradient(0deg,rgba(255,255,255,0.1),rgba(255,255,255,0.5))]"></div> <div class="relative container max-w-7xl mx-auto pt-12 sm:pt-16 pb-16 sm:pb-20 px-4 sm:px-6 lg:px-8"> <nav class="flex items-center text-xs sm:text-sm font-medium text-slate-500 dark:text-slate-400 mb-6 sm:mb-8 overflow-x-auto pb-2 scrollbar-hide" aria-label="面包屑"> <a href="/" class="hover:text-blue-600 dark:hover:text-blue-400 transition-colors whitespace-nowrap flex-shrink-0">首页</a> <svg class="h-4 w-4 text-slate-300 dark:text-slate-600 mx-1.5 sm:mx-2 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z" clip-rule="evenodd"></path></svg> <a href="/guides" class="hover:text-blue-600 dark:hover:text-blue-400 transition-colors whitespace-nowrap flex-shrink-0">使用指南</a> <svg class="h-4 w-4 text-slate-300 dark:text-slate-600 mx-1.5 sm:mx-2 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z" clip-rule="evenodd"></path></svg> <span class="text-slate-800 dark:text-slate-200 truncate max-w-[120px] sm:max-w-[200px] md:max-w-md">Linux 自动化运维脚本完全指南</span> </nav> <div class="max-w-4xl"> <h1 class="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold text-slate-900 dark:text-white mb-6 sm:mb-8 leading-tight tracking-tight">Linux 自动化运维脚本完全指南</h1> <div class="flex flex-wrap items-center gap-3 sm:gap-6 text-xs sm:text-sm text-slate-600 dark:text-slate-400"> <span class="px-2.5 sm:px-3 py-1 rounded-full text-xs font-bold tracking-wide flex items-center gap-1.5 bg-rose-50 text-rose-700 ring-1 ring-rose-600/20 dark:bg-rose-900/20 dark:text-rose-400 dark:ring-rose-400/20"> <span aria-hidden="true">🚀</span> 高级 </span> <div class="flex items-center gap-1.5 sm:gap-2"> <svg class="w-4 h-4 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg> <span>45分钟</span> </div> <div class="flex items-center gap-1.5 sm:gap-2"> <svg class="w-4 h-4 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg> <time datetime="2026-06-16">2026-06-16</time> </div> </div> </div> </div> </div> <div class="container max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 flex flex-col lg:flex-row justify-center gap-8 lg:gap-12 xl:gap-16"> <article class="flex-1 min-w-0 max-w-4xl w-full prose prose-slate dark:prose-invert 
+      prose-headings:scroll-mt-28
+      prose-p:leading-relaxed prose-p:text-slate-700 dark:prose-p:text-slate-300 prose-p:text-base sm:prose-p:text-lg prose-p:mb-6
+      prose-li:text-slate-700 dark:prose-li:text-slate-300 prose-li:leading-relaxed prose-li:my-2 prose-li:text-base
+      prose-a:text-blue-600 dark:prose-a:text-blue-400 prose-a:no-underline hover:prose-a:underline prose-a:font-medium prose-a:transition-colors
+      prose-img:rounded-xl sm:prose-img:rounded-2xl prose-img:shadow-lg sm:prose-img:shadow-xl prose-img:my-8 prose-img:border prose-img:border-slate-200 dark:prose-img:border-slate-800
+      prose-pre:bg-slate-900 prose-pre:border prose-pre:border-slate-700 prose-pre:rounded-xl sm:prose-pre:rounded-2xl prose-pre:shadow-xl prose-pre:my-8 prose-pre:p-4 sm:prose-pre:p-6 prose-pre:text-sm
+      prose-code:text-sm
+      prose-strong:text-slate-900 dark:prose-strong:text-white prose-strong:font-bold
+      prose-blockquote:border-l-blue-600 dark:prose-blockquote:border-l-blue-500 prose-blockquote:bg-blue-50/50 dark:prose-blockquote:bg-blue-950/20 prose-blockquote:py-1 prose-blockquote:px-4 prose-blockquote:rounded-r-lg
+      prose-table:text-sm prose-table:table prose-table:min-w-full prose-table:bg-white dark:prose-table:bg-slate-800 prose-table:whitespace-normal
+    ">  <p class="lead text-xl text-slate-600 dark:text-slate-300 mb-12 leading-relaxed">
+服务器运维中 80% 的工作都是重复劳动：更新系统、备份数据、检查服务、续签证书……本指南将带您用 Shell 脚本和定时任务彻底解放双手，打造一台真正的<strong>无人值守自动化服务器</strong>。
+</p> <h2 id="why-automate" class="article-h2"> <span class="text-3xl">🤖</span> 为什么要自动化运维
+</h2> <div class="not-prose bg-gradient-to-r from-blue-50 to-cyan-50 dark:from-blue-900/20 dark:to-cyan-900/20 border-l-4 border-blue-500 p-6 rounded-r-xl my-8"> <p class="m-0 text-blue-900 dark:text-blue-100 leading-relaxed"> <strong>自动化运维</strong>的核心价值不只是"省时间"——更重要的是<strong>消除人为错误</strong>。凌晨 3 点的手动备份可能因为疏忽少备份了一个目录；而脚本每次都以完全相同的方式执行，没有情绪，不会忘记步骤。
+</p> </div> <div class="not-prose grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5 my-8"> <div class="p-5 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-center hover:shadow-md transition-all"> <span class="text-4xl mb-3 block">⚡</span> <h4 class="font-bold text-slate-900 dark:text-white mb-2 text-sm">效率提升</h4> <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">数小时的手动工作压缩为几秒钟的脚本执行，腾出时间做更有价值的事</p> </div> <div class="p-5 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-center hover:shadow-md transition-all"> <span class="text-4xl mb-3 block">🎯</span> <h4 class="font-bold text-slate-900 dark:text-white mb-2 text-sm">零人为错误</h4> <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">脚本每次以完全相同的步骤执行，排除疲劳、疏忽带来的操作失误</p> </div> <div class="p-5 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-center hover:shadow-md transition-all"> <span class="text-4xl mb-3 block">⏰</span> <h4 class="font-bold text-slate-900 dark:text-white mb-2 text-sm">无人值守</h4> <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">凌晨自动备份、证书到期前自动续签、服务挂了自动拉起，全程无需人工干预</p> </div> <div class="p-5 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-center hover:shadow-md transition-all"> <span class="text-4xl mb-3 block">📈</span> <h4 class="font-bold text-slate-900 dark:text-white mb-2 text-sm">可扩展性</h4> <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">一套脚本配合 Ansible，可以同时在 10 台、100 台服务器上批量执行相同任务</p> </div> </div> <h2 id="bash-basics" class="article-h2"> <span class="text-3xl">📜</span> Bash 脚本基础与健壮性
+</h2> <p>大多数 Shell 教程只教"能跑起来"，但生产环境的脚本必须考虑：命令失败时能否正确停止？变量为空时会发生什么？同一脚本同时被触发两次如何处理？</p> <h3 class="article-h3">健壮性三件套：set -euo pipefail</h3> <p>这三个选项是所有生产脚本的必加前缀，能捕获大多数常见的静默错误：</p> <div class="not-prose my-6"> <div class="flex items-center gap-2 mb-2 px-1"> <span class="w-3 h-3 rounded-full bg-red-500"></span> <span class="w-3 h-3 rounded-full bg-yellow-500"></span> <span class="w-3 h-3 rounded-full bg-green-500"></span> <span class="text-xs text-slate-500 ml-2 font-mono">bash 健壮性模板</span> </div> <pre class="bg-[#0f172a] p-6 rounded-xl border border-slate-700 shadow-md max-w-full overflow-x-auto">  <code class="font-mono text-sm text-cyan-300">#!/bin/bash
+# ── 健壮性三件套（每个生产脚本都应加在 shebang 后第一行）──────────────────────
+set -e          # 遇到任何命令返回非零退出码立即终止脚本（等同于 set -o errexit）
+set -u          # 引用未声明的变量时报错退出，防止 typo 引发的静默错误
+set -o pipefail # 管道中任意命令失败（而非只看最后一个）都视为整体失败
+
+# ── 使用双引号保护变量，防止空格和通配符展开导致的 Bug ─────────────────────────
+SOURCE_DIR="/var/www/my site"        # 路径中有空格
+echo "$SOURCE_DIR"                   # ✅ 正确：输出 /var/www/my site
+# echo $SOURCE_DIR                   # ❌ 危险：被分割成两个参数
+
+# ── 用 $&#123;VAR:-默认值&#125; 为可能为空的变量提供兜底 ──────────────────────────────
+BACKUP_DIR="$&#123;BACKUP_DIR:-/root/backups&#125;"   # 若环境变量未设置则用默认值
+LOG_LEVEL="$&#123;LOG_LEVEL:-INFO&#125;"
+
+# ── 函数化：将重复逻辑封装为函数 ────────────────────────────────────────────────
+log() &#123;
+    # 统一日志格式：[时间戳] [级别] 消息内容
+    echo "[$(date '+%Y-%m-%d %H:%M:%S')] [$1] $2" | tee -a /var/log/myapp.log
+&#125;
+
+log "INFO"  "脚本开始执行"
+log "ERROR" "发现异常：文件不存在"</code>
+</pre> </div> <div class="not-prose overflow-x-auto my-6"> <table class="w-full text-sm border border-slate-200 dark:border-slate-700 rounded-xl overflow-hidden"> <thead class="bg-slate-100 dark:bg-slate-800"> <tr> <th class="px-4 py-3 text-left text-slate-700 dark:text-slate-300 font-semibold">选项</th> <th class="px-4 py-3 text-left text-slate-700 dark:text-slate-300 font-semibold">作用</th> <th class="px-4 py-3 text-left text-slate-700 dark:text-slate-300 font-semibold">不加会怎样</th> </tr> </thead> <tbody class="divide-y divide-slate-200 dark:divide-slate-700 bg-white dark:bg-slate-900"> <tr> <td class="px-4 py-3 font-mono text-xs text-pink-600 dark:text-pink-400 whitespace-nowrap">set -e</td> <td class="px-4 py-3 text-slate-600 dark:text-slate-400 text-xs">任意命令失败（非零退出码）立即终止脚本</td> <td class="px-4 py-3 text-red-600 dark:text-red-400 text-xs">错误被忽略，后续命令继续执行，可能产生严重后果</td> </tr><tr> <td class="px-4 py-3 font-mono text-xs text-pink-600 dark:text-pink-400 whitespace-nowrap">set -u</td> <td class="px-4 py-3 text-slate-600 dark:text-slate-400 text-xs">引用未定义变量时报错终止</td> <td class="px-4 py-3 text-red-600 dark:text-red-400 text-xs">变量名拼错时展开为空字符串，静默地执行错误操作</td> </tr><tr> <td class="px-4 py-3 font-mono text-xs text-pink-600 dark:text-pink-400 whitespace-nowrap">set -o pipefail</td> <td class="px-4 py-3 text-slate-600 dark:text-slate-400 text-xs">管道中任意命令失败都视为整体失败</td> <td class="px-4 py-3 text-red-600 dark:text-red-400 text-xs">只检查管道最后一个命令的退出码，中间错误被掩盖</td> </tr> </tbody> </table> </div> <h3 class="article-h3">锁文件防重入：避免脚本并发执行</h3> <p>当 Cron 任务间隔较短，而某次执行时间意外超长（如网络卡顿导致备份慢），下一次 Cron 触发时上次脚本还没结束——这会导致两个备份进程同时写入同一文件，造成数据损坏。</p> <div class="not-prose my-6"> <div class="flex items-center gap-2 mb-2 px-1"> <span class="w-3 h-3 rounded-full bg-red-500"></span> <span class="w-3 h-3 rounded-full bg-yellow-500"></span> <span class="w-3 h-3 rounded-full bg-green-500"></span> <span class="text-xs text-slate-500 ml-2 font-mono">锁文件防重入模板</span> </div> <pre class="bg-[#0f172a] p-6 rounded-xl border border-slate-700 shadow-md max-w-full overflow-x-auto">  <code class="font-mono text-sm text-yellow-300"&gt;#!/bin/bash
+set -euo pipefail
+
+# ── 锁文件机制：防止同一脚本被 Cron 或手动触发多次重叠执行 ──────────────────────
+LOCK_FILE="/tmp/$(basename "$0").lock"
+
+# 检测锁文件是否存在，且其中记录的 PID 进程仍在运行
+if [ -f "$LOCK_FILE" ]; then
+    OLD_PID=$(cat "$LOCK_FILE")
+    if kill -0 "$OLD_PID" 2>/dev/null; then
+        echo "脚本已在运行（PID: $OLD_PID），本次跳过。"
+        exit 0
+    fi
+fi
+
+# 将当前进程 PID 写入锁文件
+echo $$ > "$LOCK_FILE"
+
+# 注册 EXIT trap：无论脚本正常结束还是异常退出，都清理锁文件
+trap 'rm -f "$LOCK_FILE"' EXIT
+
+echo "获取锁成功（PID: $$），开始执行任务..."
+# === 脚本核心逻辑从此开始 ===</code>
+</pre> </div> <h2 id="practical-scripts" class="article-h2"> <span class="text-3xl">🛠️</span> 实战脚本库：六大常用场景
+</h2> <p>以下六个脚本覆盖了 VPS 日常运维 90% 的自动化需求，每个脚本都包含完整的逐行注释，可以直接使用或按需修改：</p> <div class="not-prose bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl overflow-hidden my-8"> <div class="p-5 border-b border-slate-100 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/50 flex items-center gap-3"> <span class="text-2xl">🔄</span> <div> <h4 class="font-bold text-slate-900 dark:text-white">脚本①：系统自动安全更新</h4> <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">每天凌晨自动安装安全补丁，不升级内核等高风险包，含防重入锁与日志记录</p> </div> </div> <div class="flex items-center gap-2 px-4 pt-3"> <span class="w-3 h-3 rounded-full bg-red-500"></span> <span class="w-3 h-3 rounded-full bg-yellow-500"></span> <span class="w-3 h-3 rounded-full bg-green-500"></span> <span class="text-xs text-slate-500 font-mono">/usr/local/bin/auto-update.sh</span> </div> <pre class="bg-[#0f172a] p-6 rounded-xl border border-slate-700 shadow-md max-w-full overflow-x-auto">  <code class="font-mono text-sm text-green-400"&gt;#!/bin/bash
+# 文件路径：/usr/local/bin/auto-update.sh
+# 功能：Debian/Ubuntu 系统无人值守安全更新，含完整日志记录
+set -euo pipefail
+
+LOG="/var/log/auto-update.log"
+LOCK="/tmp/auto-update.lock"
+
+log() &#123; echo "[$(date '+%Y-%m-%d %H:%M:%S')] $*" | tee -a "$LOG"; &#125;
+
+# 防重入检查
+[ -f "$LOCK" ] && kill -0 "$(cat $LOCK)" 2&gt;/dev/null && &#123; log "已在运行，跳过"; exit 0; &#125;
+echo $$ > "$LOCK"; trap 'rm -f "$LOCK"' EXIT
+
+log "=== 系统更新开始 ==="
+
+# 更新软件包索引
+apt-get update -qq
+
+# 仅安装安全更新（不升级内核等高风险包）
+# unattended-upgrade 读取 /etc/apt/apt.conf.d/50unattended-upgrades 配置
+apt-get install -y --only-upgrade $(apt-get --just-print upgrade 2>&1     | grep ^Inst | grep -i security | awk '&#123;print $2&#125;')
+
+# 清理旧包与缓存
+apt-get autoremove -y -qq
+apt-get clean -qq
+
+log "=== 系统更新完成 ==="</code>
+</pre> </div> <div class="not-prose bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl overflow-hidden my-8"> <div class="p-5 border-b border-slate-100 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/50 flex items-center gap-3"> <span class="text-2xl">💾</span> <div> <h4 class="font-bold text-slate-900 dark:text-white">脚本②：网站文件 + 数据库双备份</h4> <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">tar 压缩文件 + mysqldump 热备，本地保留 14 天，可选 rclone 上传至云端（R2/S3/GDrive）</p> </div> </div> <div class="flex items-center gap-2 px-4 pt-3"> <span class="w-3 h-3 rounded-full bg-red-500"></span> <span class="w-3 h-3 rounded-full bg-yellow-500"></span> <span class="w-3 h-3 rounded-full bg-green-500"></span> <span class="text-xs text-slate-500 font-mono">/usr/local/bin/website-backup.sh</span> </div> <pre class="bg-[#0f172a] p-6 rounded-xl border border-slate-700 shadow-md max-w-full overflow-x-auto">  <code class="font-mono text-sm text-slate-300">#!/bin/bash
+# 文件路径：/usr/local/bin/website-backup.sh
+# 功能：网站文件 + 数据库双备份，支持本地保留 + 可选 rclone 上传云端
+set -euo pipefail
+
+# ── 配置区 ────────────────────────────────────────────────────────────────────
+WEB_DIR="/var/www/html"            # 网站根目录
+DB_NAME="mywebsite"                # 数据库名
+DB_USER="backup_user"              # 专用备份账号（只需 SELECT 权限）
+DB_PASS="db_password_here"         # 建议改用 ~/.my.cnf 存储，避免明文
+BACKUP_ROOT="/root/backups"        # 本地备份根目录
+KEEP_DAYS=14                       # 本地保留最近 14 天的备份
+DATE=$(date +%Y%m%d_%H%M%S)
+LOG="/var/log/backup.log"
+
+log() &#123; echo "[$(date '+%Y-%m-%d %H:%M:%S')] $*" | tee -a "$LOG"; &#125;
+
+# ── 创建本次备份目录 ──────────────────────────────────────────────────────────
+BACKUP_DIR="$&#123;BACKUP_ROOT&#125;/$&#123;DATE&#125;"
+mkdir -p "$BACKUP_DIR"
+log "开始备份到 $BACKUP_DIR"
+
+# ── 备份网站文件（排除缓存和 node_modules 以节省空间）──────────────────────────
+tar --exclude='*/node_modules'     --exclude='*/cache'     --exclude='*/.git'     -czf "$&#123;BACKUP_DIR&#125;/web_files.tar.gz"     "$WEB_DIR"
+log "网站文件备份完成：$(du -sh $&#123;BACKUP_DIR&#125;/web_files.tar.gz | cut -f1)"
+
+# ── 备份数据库（mysqldump 生成 SQL，gzip 压缩）────────────────────────────────
+mysqldump -u "$DB_USER" -p"$DB_PASS"     --single-transaction    # InnoDB 热备，不锁表
+    --routines              # 包含存储过程
+    --triggers              # 包含触发器
+    "$DB_NAME" | gzip > "$&#123;BACKUP_DIR&#125;/database.sql.gz"
+log "数据库备份完成：$(du -sh $&#123;BACKUP_DIR&#125;/database.sql.gz | cut -f1)"
+
+# ── 清理超过保留期的旧备份 ──────────────────────────────────────────────────────
+find "$BACKUP_ROOT" -maxdepth 1 -type d -mtime "+$&#123;KEEP_DAYS&#125;" -exec rm -rf &#123;&#125; +
+log "已清理 $&#123;KEEP_DAYS&#125; 天前的旧备份"
+
+# ── 可选：上传到 Cloudflare R2 / S3 / Google Drive（需提前配置 rclone）──────────
+# rclone copy "$BACKUP_DIR" "r2:my-bucket/backups/$&#123;DATE&#125;" --transfers=4
+# log "已上传到云端存储"
+
+log "=== 备份任务完成 ==="</code>
+</pre> </div> <div class="not-prose bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl overflow-hidden my-8"> <div class="p-5 border-b border-slate-100 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/50 flex items-center gap-3"> <span class="text-2xl">🩺</span> <div> <h4 class="font-bold text-slate-900 dark:text-white">脚本③：服务健康检查与自动重启</h4> <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">每 10 分钟巡检 Nginx/MySQL/Redis 等服务，挂掉自动重拉，推送企业微信告警</p> </div> </div> <div class="flex items-center gap-2 px-4 pt-3"> <span class="w-3 h-3 rounded-full bg-red-500"></span> <span class="w-3 h-3 rounded-full bg-yellow-500"></span> <span class="w-3 h-3 rounded-full bg-green-500"></span> <span class="text-xs text-slate-500 font-mono">/usr/local/bin/service-health.sh</span> </div> <pre class="bg-[#0f172a] p-6 rounded-xl border border-slate-700 shadow-md max-w-full overflow-x-auto">  <code class="font-mono text-sm text-yellow-300">#!/bin/bash
+# 文件路径：/usr/local/bin/service-health.sh
+# 功能：检查关键服务是否在运行，挂了自动重启，并推送通知
+set -euo pipefail
+
+# 需要监控的服务列表（空格分隔）
+SERVICES=("nginx" "mysql" "redis-server" "php8.3-fpm")
+LOG="/var/log/service-health.log"
+# 推送通知 Token（企业微信 or Telegram，见"Webhook 通知"章节配置）
+WEBHOOK_URL="https://qyapi.weixin.qq.com/cgi-bin/webhook/send?key=YOUR_KEY"
+
+log() &#123; echo "[$(date '+%Y-%m-%d %H:%M:%S')] $*" | tee -a "$LOG"; &#125;
+
+send_alert() &#123;
+    local msg="$1"
+    # 使用企业微信 Webhook 推送告警（见通知章节）
+    curl -s -X POST "$WEBHOOK_URL"          -H 'Content-Type: application/json'          -d "&#123;"msgtype":"text","text":&#123;"content":"[服务器告警]\n$msg"&#125;&#125;"          > /dev/null
+&#125;
+
+for SERVICE in "$&#123;SERVICES[@]&#125;"; do
+    if ! systemctl is-active --quiet "$SERVICE"; then
+        log "⚠️  服务 $SERVICE 已停止，尝试重启..."
+        systemctl restart "$SERVICE"
+        sleep 3  # 等待服务完全启动
+        if systemctl is-active --quiet "$SERVICE"; then
+            log "✅  $SERVICE 重启成功"
+            send_alert "服务 $SERVICE 已自动重启成功（$(hostname)）"
+        else
+            log "❌  $SERVICE 重启失败！请人工介入"
+            send_alert "⛔ 服务 $SERVICE 重启失败，需人工处理（$(hostname)）"
+        fi
+    fi
+done</code>
+</pre> </div> <div class="not-prose bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl overflow-hidden my-8"> <div class="p-5 border-b border-slate-100 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/50 flex items-center gap-3"> <span class="text-2xl">🔒</span> <div> <h4 class="font-bold text-slate-900 dark:text-white">脚本④：SSL 证书自动续期</h4> <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">用 acme.sh 检测证书有效期，剩余不足 30 天时自动续期并 reload Nginx（零停机）</p> </div> </div> <div class="flex items-center gap-2 px-4 pt-3"> <span class="w-3 h-3 rounded-full bg-red-500"></span> <span class="w-3 h-3 rounded-full bg-yellow-500"></span> <span class="w-3 h-3 rounded-full bg-green-500"></span> <span class="text-xs text-slate-500 font-mono">/usr/local/bin/ssl-renew.sh</span> </div> <pre class="bg-[#0f172a] p-6 rounded-xl border border-slate-700 shadow-md max-w-full overflow-x-auto">  <code class="font-mono text-sm text-purple-300">#!/bin/bash
+# 文件路径：/usr/local/bin/ssl-renew.sh
+# 功能：检查 SSL 证书剩余有效期，在过期前 30 天自动续期并重载 Nginx
+# 推荐配合 acme.sh（比 certbot 更轻量，支持更多 CA 和 DNS API）
+set -euo pipefail
+
+LOG="/var/log/ssl-renew.log"
+DOMAIN="yourdomain.com"
+WARN_DAYS=30       # 剩余不足此天数时触发续期
+ACME_SH="$HOME/.acme.sh/acme.sh"
+
+log() &#123; echo "[$(date '+%Y-%m-%d %H:%M:%S')] $*" | tee -a "$LOG"; &#125;
+
+# 获取证书过期时间（通过 openssl 查询实际证书文件）
+CERT_FILE="/etc/nginx/ssl/$&#123;DOMAIN&#125;/fullchain.cer"
+if [ ! -f "$CERT_FILE" ]; then
+    log "证书文件不存在：$CERT_FILE，跳过检查"
+    exit 0
+fi
+
+# 计算距离过期的剩余天数
+EXPIRY_DATE=$(openssl x509 -in "$CERT_FILE" -noout -enddate | cut -d= -f2)
+EXPIRY_EPOCH=$(date -d "$EXPIRY_DATE" +%s)
+NOW_EPOCH=$(date +%s)
+DAYS_LEFT=$(( (EXPIRY_EPOCH - NOW_EPOCH) / 86400 ))
+
+log "证书 $&#123;DOMAIN&#125; 剩余有效期：$&#123;DAYS_LEFT&#125; 天"
+
+if [ "$DAYS_LEFT" -le "$WARN_DAYS" ]; then
+    log "开始续期证书..."
+    # 使用 acme.sh 续期（--force 强制续期，去掉则只在临近过期时才续期）
+    "$ACME_SH" --renew -d "$DOMAIN" --ecc
+    # 重载 Nginx 使新证书生效（reload 而非 restart，不中断现有连接）
+    systemctl reload nginx
+    log "✅ 证书续期完成，Nginx 已重载"
+else
+    log "证书有效期充足，无需操作"
+fi</code>
+</pre> </div> <div class="not-prose bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl overflow-hidden my-8"> <div class="p-5 border-b border-slate-100 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/50 flex items-center gap-3"> <span class="text-2xl">🌐</span> <div> <h4 class="font-bold text-slate-900 dark:text-white">脚本⑤：Cloudflare DDNS 动态 DNS 更新</h4> <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">适用于家宽/动态 IP 场景，自动检测 IP 变化并调用 CF API 更新 DNS A 记录</p> </div> </div> <div class="flex items-center gap-2 px-4 pt-3"> <span class="w-3 h-3 rounded-full bg-red-500"></span> <span class="w-3 h-3 rounded-full bg-yellow-500"></span> <span class="w-3 h-3 rounded-full bg-green-500"></span> <span class="text-xs text-slate-500 font-mono">/usr/local/bin/cf-ddns.sh</span> </div> <pre class="bg-[#0f172a] p-6 rounded-xl border border-slate-700 shadow-md max-w-full overflow-x-auto">  <code class="font-mono text-sm text-cyan-300"&gt;#!/bin/bash
+# 文件路径：/usr/local/bin/cf-ddns.sh
+# 功能：检测本机公网 IP 是否变化，若变化则自动更新 Cloudflare DNS A 记录
+# 适用场景：家庭宽带、动态 IP 的低成本服务器
+set -euo pipefail
+
+# ── 配置区 ────────────────────────────────────────────────────────────────────
+CF_API_TOKEN="your_cloudflare_api_token"   # CF 后台 → API 令牌 → 创建令牌
+ZONE_ID="your_zone_id"                     # CF 域名概览页右侧
+RECORD_NAME="home.yourdomain.com"          # 要更新的子域名
+CACHE_FILE="/tmp/ddns_last_ip.cache"       # 缓存上次的 IP，避免无变化时频繁调用 API
+
+# ── 获取当前公网 IP（使用多个服务互为备份）────────────────────────────────────
+CURRENT_IP=$(curl -sf https://api.ipify.org || curl -sf https://ifconfig.me || curl -sf https://ip.sb)
+
+if [ -z "$CURRENT_IP" ]; then
+    echo "无法获取公网 IP，跳过本次更新" && exit 1
+fi
+
+# 若 IP 未变化则静默退出，不消耗 API 调用次数
+LAST_IP=$(cat "$CACHE_FILE" 2&gt;/dev/null || echo "")
+[ "$CURRENT_IP" = "$LAST_IP" ] && exit 0
+
+echo "IP 已变更：$LAST_IP → $CURRENT_IP，开始更新 DNS..."
+
+# 查询 Cloudflare 上的 A 记录 ID
+RECORD_ID=$(curl -sf -X GET     "https://api.cloudflare.com/client/v4/zones/$ZONE_ID/dns_records?type=A&name=$RECORD_NAME"     -H "Authorization: Bearer $CF_API_TOKEN" | grep -o '"id":"[^"]*"' | head -1 | cut -d'"' -f4)
+
+# 更新 DNS A 记录
+curl -sf -X PATCH     "https://api.cloudflare.com/client/v4/zones/$ZONE_ID/dns_records/$RECORD_ID"     -H "Authorization: Bearer $CF_API_TOKEN"     -H "Content-Type: application/json"     --data "&#123;"type":"A","name":"$RECORD_NAME","content":"$CURRENT_IP","ttl":60&#125;"     > /dev/null
+
+echo "$CURRENT_IP" > "$CACHE_FILE"
+echo "✅ DNS 更新完成：$RECORD_NAME → $CURRENT_IP"</code>
+</pre> </div> <div class="not-prose bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl overflow-hidden my-8"> <div class="p-5 border-b border-slate-100 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/50 flex items-center gap-3"> <span class="text-2xl">💿</span> <div> <h4 class="font-bold text-slate-900 dark:text-white">脚本⑥：磁盘容量多级告警</h4> <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">自动检查所有分区，超 85% 警告、超 95% 紧急，推送 Webhook 通知，支持多分区</p> </div> </div> <div class="flex items-center gap-2 px-4 pt-3"> <span class="w-3 h-3 rounded-full bg-red-500"></span> <span class="w-3 h-3 rounded-full bg-yellow-500"></span> <span class="w-3 h-3 rounded-full bg-green-500"></span> <span class="text-xs text-slate-500 font-mono">/usr/local/bin/disk-monitor.sh</span> </div> <pre class="bg-[#0f172a] p-6 rounded-xl border border-slate-700 shadow-md max-w-full overflow-x-auto">  <code class="font-mono text-sm text-orange-300">#!/bin/bash
+# 文件路径：/usr/local/bin/disk-monitor.sh
+# 功能：监控多个分区的磁盘使用率，超过阈值时推送告警
+set -euo pipefail
+
+WEBHOOK_URL="https://qyapi.weixin.qq.com/cgi-bin/webhook/send?key=YOUR_KEY"
+THRESHOLD=85       # 告警阈值（%）
+CRITICAL=95        # 紧急阈值（%），超过此值需立即处理
+
+# 检查所有挂载分区（排除 tmpfs、devtmpfs 等虚拟文件系统）
+df -h --output=pcent,target --exclude-type=tmpfs --exclude-type=devtmpfs | tail -n +2 | while read -r usage mount; do
+    usage_num=$&#123;usage%%%&#125;   # 去掉 % 号
+    
+    if [ "$usage_num" -ge "$CRITICAL" ]; then
+        level="⛔ 紧急"
+    elif [ "$usage_num" -ge "$THRESHOLD" ]; then
+        level="⚠️  警告"
+    else
+        continue   # 未超阈值，跳过
+    fi
+
+    msg="$&#123;level&#125;：$(hostname) 分区 $&#123;mount&#125; 使用率 $&#123;usage&#125;，请立即清理！"
+    echo "$msg"
+    curl -s -X POST "$WEBHOOK_URL"          -H 'Content-Type: application/json'          -d "&#123;"msgtype":"text","text":&#123;"content":"$msg"&#125;&#125;" > /dev/null
+done</code>
+</pre> </div> <h2 id="cron-scheduling" class="article-h2"> <span class="text-3xl">⏰</span> Cron 定时任务全解析
+</h2> <p>Cron 是 Linux 内置的任务调度器，几乎所有发行版都预装，无需额外安装。通过 <code class="font-mono text-sm text-slate-300">crontab -e</code> 编辑当前用户的任务列表。</p> <h3 class="article-h3">Cron 表达式语法图解</h3> <div class="not-prose my-6"> <div class="flex items-center gap-2 mb-2 px-1"> <span class="w-3 h-3 rounded-full bg-red-500"></span> <span class="w-3 h-3 rounded-full bg-yellow-500"></span> <span class="w-3 h-3 rounded-full bg-green-500"></span> <span class="text-xs text-slate-500 ml-2 font-mono">cron 语法</span> </div> <pre class="bg-[#0f172a] p-6 rounded-xl border border-slate-700 shadow-md max-w-full overflow-x-auto">  <code class="font-mono text-sm text-green-400"># ┌────────────────── 分钟 (0-59)
+# │  ┌─────────────── 小时 (0-23)
+# │  │  ┌──────────── 日   (1-31)
+# │  │  │  ┌───────── 月   (1-12)
+# │  │  │  │  ┌────── 星期 (0-6, 0=周日, 也可写 Sun/Mon/Tue...)
+# │  │  │  │  │
+# * * * * * /path/to/command
+
+# 特殊符号：
+#   * = 每个可能的值（任意）
+#   ,    = 枚举多个值，如 1,3,5
+#   -    = 连续范围，如 1-5（周一到周五）
+#   /    = 步长间隔，如 */10（每 10 分钟）
+#   @reboot = 系统重启后执行一次（非标准但广泛支持）</code>
+</pre> </div> <h3 class="article-h3">10 个常用 Cron 表达式速查</h3> <div class="not-prose overflow-x-auto my-6 border border-slate-200 dark:border-slate-700 rounded-xl"> <table class="w-full text-sm bg-white dark:bg-slate-800"> <thead class="bg-slate-100 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-700"> <tr> <th class="px-5 py-3 text-left font-semibold text-slate-700 dark:text-slate-300">表达式</th> <th class="px-5 py-3 text-left font-semibold text-slate-700 dark:text-slate-300">含义</th> <th class="px-5 py-3 text-left font-semibold text-slate-700 dark:text-slate-300">典型用途</th> </tr> </thead> <tbody class="divide-y divide-slate-100 dark:divide-slate-700"> <tr class="hover:bg-slate-50 dark:hover:bg-slate-700/40 transition-colors"> <td class="px-5 py-3 font-mono text-xs text-pink-600 dark:text-pink-400 whitespace-nowrap">0 3 * * *</td> <td class="px-5 py-3 text-slate-700 dark:text-slate-300 text-xs">每天凌晨 3:00</td> <td class="px-5 py-3 text-slate-500 dark:text-slate-400 text-xs">系统自动更新、数据库备份</td> </tr><tr class="hover:bg-slate-50 dark:hover:bg-slate-700/40 transition-colors"> <td class="px-5 py-3 font-mono text-xs text-pink-600 dark:text-pink-400 whitespace-nowrap">0 5 * * 1</td> <td class="px-5 py-3 text-slate-700 dark:text-slate-300 text-xs">每周一凌晨 5:00</td> <td class="px-5 py-3 text-slate-500 dark:text-slate-400 text-xs">周级全量备份、日志归档</td> </tr><tr class="hover:bg-slate-50 dark:hover:bg-slate-700/40 transition-colors"> <td class="px-5 py-3 font-mono text-xs text-pink-600 dark:text-pink-400 whitespace-nowrap">*/10 * * * *</td> <td class="px-5 py-3 text-slate-700 dark:text-slate-300 text-xs">每隔 10 分钟</td> <td class="px-5 py-3 text-slate-500 dark:text-slate-400 text-xs">服务健康检查、DDNS 更新</td> </tr><tr class="hover:bg-slate-50 dark:hover:bg-slate-700/40 transition-colors"> <td class="px-5 py-3 font-mono text-xs text-pink-600 dark:text-pink-400 whitespace-nowrap">0 */6 * * *</td> <td class="px-5 py-3 text-slate-700 dark:text-slate-300 text-xs">每 6 小时整点</td> <td class="px-5 py-3 text-slate-500 dark:text-slate-400 text-xs">证书检测、磁盘容量告警</td> </tr><tr class="hover:bg-slate-50 dark:hover:bg-slate-700/40 transition-colors"> <td class="px-5 py-3 font-mono text-xs text-pink-600 dark:text-pink-400 whitespace-nowrap">30 8 * * 1-5</td> <td class="px-5 py-3 text-slate-700 dark:text-slate-300 text-xs">工作日每天 8:30</td> <td class="px-5 py-3 text-slate-500 dark:text-slate-400 text-xs">工作日定时推送日报</td> </tr><tr class="hover:bg-slate-50 dark:hover:bg-slate-700/40 transition-colors"> <td class="px-5 py-3 font-mono text-xs text-pink-600 dark:text-pink-400 whitespace-nowrap">0 0 1 * *</td> <td class="px-5 py-3 text-slate-700 dark:text-slate-300 text-xs">每月 1 日 00:00</td> <td class="px-5 py-3 text-slate-500 dark:text-slate-400 text-xs">月度全量备份、账单汇总</td> </tr><tr class="hover:bg-slate-50 dark:hover:bg-slate-700/40 transition-colors"> <td class="px-5 py-3 font-mono text-xs text-pink-600 dark:text-pink-400 whitespace-nowrap">0 2 * * 0</td> <td class="px-5 py-3 text-slate-700 dark:text-slate-300 text-xs">每周日凌晨 2:00</td> <td class="px-5 py-3 text-slate-500 dark:text-slate-400 text-xs">周日低峰系统重启维护</td> </tr><tr class="hover:bg-slate-50 dark:hover:bg-slate-700/40 transition-colors"> <td class="px-5 py-3 font-mono text-xs text-pink-600 dark:text-pink-400 whitespace-nowrap">5 4 * * *</td> <td class="px-5 py-3 text-slate-700 dark:text-slate-300 text-xs">每天 4:05（错峰执行）</td> <td class="px-5 py-3 text-slate-500 dark:text-slate-400 text-xs">多服务器错峰避免资源争抢</td> </tr><tr class="hover:bg-slate-50 dark:hover:bg-slate-700/40 transition-colors"> <td class="px-5 py-3 font-mono text-xs text-pink-600 dark:text-pink-400 whitespace-nowrap">@reboot</td> <td class="px-5 py-3 text-slate-700 dark:text-slate-300 text-xs">系统重启后立即执行一次</td> <td class="px-5 py-3 text-slate-500 dark:text-slate-400 text-xs">启动时运行初始化脚本</td> </tr><tr class="hover:bg-slate-50 dark:hover:bg-slate-700/40 transition-colors"> <td class="px-5 py-3 font-mono text-xs text-pink-600 dark:text-pink-400 whitespace-nowrap">0 4 1 1 *</td> <td class="px-5 py-3 text-slate-700 dark:text-slate-300 text-xs">每年 1 月 1 日 4:00</td> <td class="px-5 py-3 text-slate-500 dark:text-slate-400 text-xs">年度统计、旧数据归档清理</td> </tr> </tbody> </table> </div> <h3 class="article-h3">Cron 配置示例（将脚本挂载到 crontab）</h3> <div class="not-prose my-4"> <div class="flex items-center gap-2 mb-2 px-1"> <span class="w-3 h-3 rounded-full bg-red-500"></span> <span class="w-3 h-3 rounded-full bg-yellow-500"></span> <span class="w-3 h-3 rounded-full bg-green-500"></span> <span class="text-xs text-slate-500 ml-2 font-mono">sudo crontab -e</span> </div> <pre class="bg-[#0f172a] p-6 rounded-xl border border-slate-700 shadow-md max-w-full overflow-x-auto">  <code class="font-mono text-sm text-green-400"&gt;# ⚠️  重要：cron 中必须使用绝对路径，不能用 ~/ 或相对路径
+# ⚠️  推荐将所有脚本输出重定向到日志，便于排查问题
+
+# 每天凌晨 3:00 执行系统更新（输出追加到日志）
+0 3 * * * /usr/local/bin/auto-update.sh &gt;&gt; /var/log/auto-update.log 2&gt;&1
+
+# 每天 4:15 执行网站备份（错峰，避免与系统更新冲突）
+15 4 * * * /usr/local/bin/website-backup.sh &gt;&gt; /var/log/backup.log 2&gt;&1
+
+# 每 10 分钟检查服务健康状态
+*/10 * * * * /usr/local/bin/service-health.sh &gt;&gt; /var/log/service-health.log 2&gt;&1
+
+# 每天 5:00 检查 SSL 证书有效期
+0 5 * * * /usr/local/bin/ssl-renew.sh &gt;> /var/log/ssl-renew.log 2>&1
+
+# 每 5 分钟更新 DDNS（动态 IP 场景）
+*/5 * * * * /usr/local/bin/cf-ddns.sh
+
+# 每小时检查磁盘容量
+0 * * * * /usr/local/bin/disk-monitor.sh
+
+# 系统重启后立即执行一次初始化检查
+@reboot /usr/local/bin/service-health.sh</code>
+</pre> </div> <div class="not-prose bg-amber-50 dark:bg-amber-900/10 p-4 rounded-lg text-sm text-amber-800 dark:text-amber-200 border border-amber-200 dark:border-amber-800 my-4">
+💡 <strong>调试技巧：</strong> 刚添加的 cron 任务不确定是否生效？先手动执行一次脚本确认无误，再把 Cron 间隔临时改短（如 <code class="font-mono text-sm text-slate-300">*/2 * * * *</code> 每 2 分钟触发），观察日志确认执行正常后再改回正常间隔。验证 cron 任务运行记录：<code>grep CRON /var/log/syslog | tail -20</code> </div> <h2 id="systemd-timers" class="article-h2"> <span class="text-3xl">⏱️</span> 进阶：Systemd Timer 定时器
+</h2> <p>Systemd Timer 是 Cron 的现代替代方案，在需要以下特性时优先选择 Timer：</p> <div class="not-prose grid grid-cols-1 md:grid-cols-3 gap-4 my-6"> <div class="p-4 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl"> <div class="text-2xl mb-2">📋</div> <h4 class="font-bold text-slate-900 dark:text-white text-sm mb-1">完整日志集成</h4> <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">执行输出自动进入 journalctl，无需手动管理日志文件，支持按时间、优先级过滤</p> </div><div class="p-4 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl"> <div class="text-2xl mb-2">🔁</div> <h4 class="font-bold text-slate-900 dark:text-white text-sm mb-1">失败自动重试</h4> <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">配置 Restart=on-failure 后任务失败可自动重试，Cron 任务失败则静默跳过</p> </div><div class="p-4 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl"> <div class="text-2xl mb-2">🕐</div> <h4 class="font-bold text-slate-900 dark:text-white text-sm mb-1">精确到秒</h4> <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">OnCalendar 支持完整日历语法，可精确到秒；Cron 最小粒度为 1 分钟</p> </div> </div> <h3 class="article-h3">第一步：创建 .service 文件（定义"做什么"）</h3> <div class="not-prose my-4"> <div class="flex items-center gap-2 mb-2 px-1"> <span class="w-3 h-3 rounded-full bg-red-500"></span> <span class="w-3 h-3 rounded-full bg-yellow-500"></span> <span class="w-3 h-3 rounded-full bg-green-500"></span> <span class="text-xs text-slate-500 ml-2 font-mono">/etc/systemd/system/website-backup.service</span> </div> <pre class="bg-[#0f172a] p-6 rounded-xl border border-slate-700 shadow-md max-w-full overflow-x-auto">  <code class="font-mono text-sm text-green-400"># 文件路径：/etc/systemd/system/website-backup.service
+# 定义"做什么"：执行备份脚本
+[Unit]
+Description=Website Daily Backup
+# 依赖网络（若备份需要上传到远程存储）
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot             # 一次性任务（非长驻进程）
+User=root
+ExecStart=/usr/local/bin/website-backup.sh
+# 标准输出和错误输出都写入 systemd journal，用 journalctl 查看
+StandardOutput=journal
+StandardError=journal
+# 脚本失败时的重试策略
+Restart=on-failure
+RestartSec=60s
+# 资源限制：防止备份时占用过多 CPU
+CPUQuota=50%</code>
+</pre> </div> <h3 class="article-h3">第二步：创建 .timer 文件（定义"什么时候做"）</h3> <div class="not-prose my-4"> <div class="flex items-center gap-2 mb-2 px-1"> <span class="w-3 h-3 rounded-full bg-red-500"></span> <span class="w-3 h-3 rounded-full bg-yellow-500"></span> <span class="w-3 h-3 rounded-full bg-green-500"></span> <span class="text-xs text-slate-500 ml-2 font-mono">/etc/systemd/system/website-backup.timer</span> </div> <pre class="bg-[#0f172a] p-6 rounded-xl border border-slate-700 shadow-md max-w-full overflow-x-auto">  <code class="font-mono text-sm text-yellow-300"># 文件路径：/etc/systemd/system/website-backup.timer
+# 定义"什么时候做"：每天凌晨 3:15 执行
+[Unit]
+Description=Run Website Backup Daily at 3:15 AM
+
+[Timer]
+# OnCalendar 支持完整日历语法，比 Cron 更直观
+OnCalendar=*-*-* 03:15:00    # 每天 3:15
+# OnCalendar=Mon *-*-* 02:00  # 每周一 2:00
+# OnCalendar=*-*-1 00:00      # 每月 1 日
+
+# Persistent=true：若上次计划时间错过（机器关机），开机后立即补充执行一次
+Persistent=true
+
+# 随机延迟 0-300 秒，避免多台服务器同时执行造成资源争抢
+RandomizedDelaySec=300
+
+[Install]
+WantedBy=timers.target
+
+# ── 启用并立即启动定时器 ──────────────────────────────────────────────────────
+# systemctl daemon-reload
+# systemctl enable --now website-backup.timer
+# systemctl list-timers --all    # 查看所有定时器的下次执行时间
+# journalctl -u website-backup   # 查看执行日志</code>
+</pre> </div> <h2 id="log-management" class="article-h2"> <span class="text-3xl">📝</span> 进阶：日志轮转与 logrotate
+</h2> <p>每个自动化脚本都会持续写日志，不加管理的日志文件在 1-2 年内就能轻松吃掉数 GB 磁盘。<code class="font-mono text-sm text-slate-300">logrotate</code> 是 Linux 系统内置的日志轮转工具，几乎无需维护即可自动处理所有日志。</p> <div class="not-prose my-6"> <div class="flex items-center gap-2 mb-2 px-1"> <span class="w-3 h-3 rounded-full bg-red-500"></span> <span class="w-3 h-3 rounded-full bg-yellow-500"></span> <span class="w-3 h-3 rounded-full bg-green-500"></span> <span class="text-xs text-slate-500 ml-2 font-mono">/etc/logrotate.d/myapp</span> </div> <pre class="bg-[#0f172a] p-6 rounded-xl border border-slate-700 shadow-md max-w-full overflow-x-auto">  <code class="font-mono text-sm text-green-400"># 文件路径：/etc/logrotate.d/myapp
+# 功能：统一管理应用产生的多个日志文件，防止日志占满磁盘
+
+# 可以同时指定多个日志路径（支持通配符）
+/var/log/backup.log
+/var/log/service-health.log
+/var/log/ssl-renew.log
+/var/log/cf-ddns.log
+&#123;
+    daily              # 每天轮转一次（可选：weekly/monthly/yearly）
+    rotate 30          # 保留最近 30 份归档（超出则删除最旧的）
+    compress           # 使用 gzip 压缩归档文件（.log.1.gz）
+    delaycompress      # 本次轮转的文件下次才压缩（当前 .log.1 不压缩，方便实时查看）
+    missingok          # 若日志文件不存在，不报错直接跳过
+    notifempty         # 若日志为空，不执行轮转（避免产生 0 字节的归档）
+    dateext            # 归档文件名追加日期（backup.log-20260316.gz），避免数字后缀混乱
+    create 0640 root adm  # 轮转后创建新日志，权限 640，属主 root，属组 adm
+
+    # postrotate 钩子：轮转后通知应用重新打开日志文件句柄
+    # 对于使用长驻进程的应用（如 Nginx），不发信号则新日志仍写入旧文件
+    postrotate
+        # 发送 USR1 信号让 Nginx 重新打开日志文件
+        [ -f /run/nginx.pid ] && kill -USR1 $(cat /run/nginx.pid) || true
+    endscript
+&#125;</code>
+</pre> </div> <div class="not-prose bg-slate-50 dark:bg-slate-800 p-5 rounded-xl border border-slate-200 dark:border-slate-700 my-6"> <h4 class="font-bold text-slate-900 dark:text-white mb-3 text-sm">📋 logrotate 常用指令速查</h4> <div class="grid grid-cols-2 md:grid-cols-3 gap-2"> <div class="px-3 py-2 bg-white dark:bg-slate-700 rounded-lg border border-slate-200 dark:border-slate-600"> <code class="text-xs text-pink-600 dark:text-pink-300 block font-mono">daily / weekly / monthly</code> <span class="text-xs text-slate-500 dark:text-slate-400">轮转频率</span> </div><div class="px-3 py-2 bg-white dark:bg-slate-700 rounded-lg border border-slate-200 dark:border-slate-600"> <code class="text-xs text-pink-600 dark:text-pink-300 block font-mono">rotate N</code> <span class="text-xs text-slate-500 dark:text-slate-400">保留 N 份归档</span> </div><div class="px-3 py-2 bg-white dark:bg-slate-700 rounded-lg border border-slate-200 dark:border-slate-600"> <code class="text-xs text-pink-600 dark:text-pink-300 block font-mono">compress</code> <span class="text-xs text-slate-500 dark:text-slate-400">gzip 压缩归档</span> </div><div class="px-3 py-2 bg-white dark:bg-slate-700 rounded-lg border border-slate-200 dark:border-slate-600"> <code class="text-xs text-pink-600 dark:text-pink-300 block font-mono">delaycompress</code> <span class="text-xs text-slate-500 dark:text-slate-400">最新一份不压缩</span> </div><div class="px-3 py-2 bg-white dark:bg-slate-700 rounded-lg border border-slate-200 dark:border-slate-600"> <code class="text-xs text-pink-600 dark:text-pink-300 block font-mono">missingok</code> <span class="text-xs text-slate-500 dark:text-slate-400">文件不存在不报错</span> </div><div class="px-3 py-2 bg-white dark:bg-slate-700 rounded-lg border border-slate-200 dark:border-slate-600"> <code class="text-xs text-pink-600 dark:text-pink-300 block font-mono">notifempty</code> <span class="text-xs text-slate-500 dark:text-slate-400">空文件不轮转</span> </div><div class="px-3 py-2 bg-white dark:bg-slate-700 rounded-lg border border-slate-200 dark:border-slate-600"> <code class="text-xs text-pink-600 dark:text-pink-300 block font-mono">dateext</code> <span class="text-xs text-slate-500 dark:text-slate-400">用日期作为后缀</span> </div><div class="px-3 py-2 bg-white dark:bg-slate-700 rounded-lg border border-slate-200 dark:border-slate-600"> <code class="text-xs text-pink-600 dark:text-pink-300 block font-mono">create MODE OWNER GROUP</code> <span class="text-xs text-slate-500 dark:text-slate-400">轮转后建新文件</span> </div><div class="px-3 py-2 bg-white dark:bg-slate-700 rounded-lg border border-slate-200 dark:border-slate-600"> <code class="text-xs text-pink-600 dark:text-pink-300 block font-mono">postrotate / endscript</code> <span class="text-xs text-slate-500 dark:text-slate-400">轮转后执行命令</span> </div> </div> <p class="text-xs text-slate-500 dark:text-slate-400 mt-3 m-0">手动触发测试：<code class="font-mono text-sm text-green-400">logrotate -d /etc/logrotate.d/myapp</code>（-d 为 dry-run，不实际执行）</p> </div> <h2 id="notifications" class="article-h2"> <span class="text-3xl">📲</span> 进阶：Webhook 消息推送通知
+</h2> <p>让脚本在关键事件时主动通知您，是自动化运维的重要闭环。以下提供两种最主流的推送方案，二选一即可：</p> <div class="not-prose grid grid-cols-1 md:grid-cols-2 gap-6 my-6"> <div class="p-5 bg-green-50 dark:bg-green-900/10 border border-green-200 dark:border-green-800 rounded-xl"> <div class="flex items-center gap-2 mb-2"> <span class="text-xl">💬</span> <h4 class="font-bold text-green-900 dark:text-green-200 text-sm">企业微信 Webhook</h4> </div> <p class="text-xs text-green-800 dark:text-green-300 leading-relaxed m-0">适合国内用户。在企业微信群中添加"群机器人"，获取 Webhook URL 后即可使用。消息支持 Markdown 格式，显示在工作群中，不易错过。<br><strong>配置路径：</strong>群聊 → 添加群机器人 → 复制 Webhook URL</p> </div> <div class="p-5 bg-blue-50 dark:bg-blue-900/10 border border-blue-200 dark:border-blue-800 rounded-xl"> <div class="flex items-center gap-2 mb-2"> <span class="text-xl">✈️</span> <h4 class="font-bold text-blue-900 dark:text-blue-200 text-sm">Telegram Bot</h4> </div> <p class="text-xs text-blue-800 dark:text-blue-300 leading-relaxed m-0">适合国际用户。与 @BotFather 创建 Bot 后，消息推送到个人或群组频道。API 稳定可靠，消息格式支持 Markdown/HTML，免费无限制。<br><strong>配置路径：</strong>Telegram → 搜索 @BotFather → /newbot → 获取 Token</p> </div> </div> <h3 class="article-h3">企业微信 Webhook 推送函数</h3> <div class="not-prose my-4"> <div class="flex items-center gap-2 mb-2 px-1"> <span class="w-3 h-3 rounded-full bg-red-500"></span> <span class="w-3 h-3 rounded-full bg-yellow-500"></span> <span class="w-3 h-3 rounded-full bg-green-500"></span> <span class="text-xs text-slate-500 ml-2 font-mono">/usr/local/lib/notify.sh（可被其他脚本 source 引入）</span> </div> <pre class="bg-[#0f172a] p-6 rounded-xl border border-slate-700 shadow-md max-w-full overflow-x-auto">  <code class="font-mono text-sm text-green-400">#!/bin/bash
+# 企业微信 Webhook 消息推送函数（封装为可复用的 Shell 函数库）
+# 用法：source /usr/local/lib/notify.sh，然后调用 notify_wecom "消息内容"
+
+WECOM_WEBHOOK="https://qyapi.weixin.qq.com/cgi-bin/webhook/send?key=YOUR_WECOM_KEY"
+
+notify_wecom() &#123;
+    local message="$1"
+    curl -sf -X POST "$WECOM_WEBHOOK"          -H 'Content-Type: application/json'          --data-binary "&#123;
+           "msgtype": "markdown",
+           "markdown": &#123;
+             "content": "**[VPS 自动化通知]**\n&gt;主机：$(hostname)\n&gt;时间：$(date '+%Y-%m-%d %H:%M:%S')\n&gt;\n>$&#123;message&#125;"
+           &#125;
+         &#125;" > /dev/null && echo "企业微信通知已发送" || echo "通知发送失败"
+&#125;
+
+# 使用示例：
+# notify_wecom "✅ 网站备份完成，大小：234 MB"
+# notify_wecom "⛔ 磁盘空间告急：/ 分区使用率 96%，请立即处理"</code>
+</pre> </div> <h3 class="article-h3">Telegram Bot 推送函数</h3> <div class="not-prose my-4"> <div class="flex items-center gap-2 mb-2 px-1"> <span class="w-3 h-3 rounded-full bg-red-500"></span> <span class="w-3 h-3 rounded-full bg-yellow-500"></span> <span class="w-3 h-3 rounded-full bg-green-500"></span> <span class="text-xs text-slate-500 ml-2 font-mono">/usr/local/lib/notify.sh（Telegram 版本）</span> </div> <pre class="bg-[#0f172a] p-6 rounded-xl border border-slate-700 shadow-md max-w-full overflow-x-auto">  <code class="font-mono text-sm text-cyan-300"&gt;#!/bin/bash
+# Telegram Bot 消息推送函数
+# 前置条件：
+#   1. 与 @BotFather 对话，创建 Bot，获取 BOT_TOKEN
+#   2. 与您的 Bot 发一条消息，然后访问：
+#      https://api.telegram.org/bot&lt;TOKEN>/getUpdates
+#      从返回 JSON 中找到 chat.id
+
+TG_BOT_TOKEN="123456789:ABCdefGHIjklMNOpqrSTUvwxYZ"
+TG_CHAT_ID="your_chat_id_here"       # 个人 chat_id 或群组 chat_id
+
+notify_telegram() &#123;
+    local message="$1"
+    # parse_mode=Markdown 支持加粗、代码块等格式
+    curl -sf -X POST "https://api.telegram.org/bot$&#123;TG_BOT_TOKEN&#125;/sendMessage"          --data-urlencode "chat_id=$&#123;TG_CHAT_ID&#125;"          --data-urlencode "parse_mode=Markdown"          --data-urlencode "text=*[VPS 通知]* `$(hostname)`
+时间：$(date '+%Y-%m-%d %H:%M:%S')
+───
+$&#123;message&#125;" > /dev/null && echo "Telegram 通知已发送" || echo "通知发送失败"
+&#125;
+
+# 使用示例：
+# notify_telegram "✅ SSL 证书续期成功，新过期时间：2026-09-16"</code>
+</pre> </div> <h2 id="ansible-intro" class="article-h2"> <span class="text-3xl">🚀</span> 进阶：Ansible 多机批量运维
+</h2> <p>当您管理的 VPS 超过 3 台时，逐台 SSH 执行命令会变得低效且容易出错。<strong>Ansible</strong> 是目前最主流的无代理（agentless）自动化工具：只需在本地安装，通过 SSH 即可批量管理所有服务器，无需在目标机器上部署任何组件。</p> <div class="not-prose bg-slate-50 dark:bg-slate-800 p-5 rounded-xl border border-slate-200 dark:border-slate-700 my-6"> <h4 class="font-bold text-slate-900 dark:text-white mb-3 text-sm">⚡ 快速安装 Ansible（本地机器）</h4> <div class="space-y-2"> <div class="flex items-center gap-3"> <span class="text-xs text-slate-500 w-36 flex-shrink-0">macOS：</span> <code class="px-3 py-1 bg-[#0f172a] text-green-400 rounded text-xs font-mono">brew install ansible</code> </div><div class="flex items-center gap-3"> <span class="text-xs text-slate-500 w-36 flex-shrink-0">Ubuntu/Debian：</span> <code class="px-3 py-1 bg-[#0f172a] text-green-400 rounded text-xs font-mono">sudo apt install ansible -y</code> </div><div class="flex items-center gap-3"> <span class="text-xs text-slate-500 w-36 flex-shrink-0">Python pip（任意平台）：</span> <code class="px-3 py-1 bg-[#0f172a] text-green-400 rounded text-xs font-mono">pip3 install ansible</code> </div> </div> </div> <h3 class="article-h3">Inventory 清单文件（定义您的服务器）</h3> <div class="not-prose my-4"> <div class="flex items-center gap-2 mb-2 px-1"> <span class="w-3 h-3 rounded-full bg-red-500"></span> <span class="w-3 h-3 rounded-full bg-yellow-500"></span> <span class="w-3 h-3 rounded-full bg-green-500"></span> <span class="text-xs text-slate-500 ml-2 font-mono">~/playbooks/inventory.ini</span> </div> <pre class="bg-[#0f172a] p-6 rounded-xl border border-slate-700 shadow-md max-w-full overflow-x-auto">  <code class="font-mono text-sm text-slate-300"># 文件路径：~/playbooks/inventory.ini
+# 定义您的服务器分组
+
+[web_servers]
+web1 ansible_host=1.2.3.4  ansible_user=ubuntu ansible_port=39217
+web2 ansible_host=5.6.7.8  ansible_user=ubuntu ansible_port=39217
+
+[db_servers]
+db1  ansible_host=9.10.11.12 ansible_user=debian ansible_port=22
+
+[all:vars]
+# 所有主机共用的变量
+ansible_ssh_private_key_file=~/.ssh/id_ed25519
+
+# ── 执行 Playbook ──────────────────────────────────────────────────────────────
+# ansible-playbook -i inventory.ini update-all.yml
+# 
+# 先用 --check 做"预演"（dry-run），看看会做什么改动但不实际执行：
+# ansible-playbook -i inventory.ini update-all.yml --check
+#
+# 只对某个分组执行：
+# ansible-playbook -i inventory.ini update-all.yml --limit web_servers</code>
+</pre> </div> <h3 class="article-h3">Playbook 任务文件（批量系统更新示例）</h3> <div class="not-prose my-4"> <div class="flex items-center gap-2 mb-2 px-1"> <span class="w-3 h-3 rounded-full bg-red-500"></span> <span class="w-3 h-3 rounded-full bg-yellow-500"></span> <span class="w-3 h-3 rounded-full bg-green-500"></span> <span class="text-xs text-slate-500 ml-2 font-mono">~/playbooks/update-all.yml</span> </div> <pre class="bg-[#0f172a] p-6 rounded-xl border border-slate-700 shadow-md max-w-full overflow-x-auto">  <code class="font-mono text-sm text-yellow-300"># 文件路径：~/playbooks/update-all.yml
+# 功能：批量在所有 VPS 上执行系统更新
+# 前置：pip install ansible && ssh-copy-id user@server1 user@server2
+# (Playbook 文件以 --- 开头，这是 YAML 标准格式)
+
+- name: 批量系统更新
+  hosts: all        # 应用到 inventory 文件中的所有主机
+  become: true      # 等同于 sudo，以 root 权限执行
+
+  tasks:
+    - name: 更新软件包索引
+      apt:
+        update_cache: true
+        cache_valid_time: 3600   # 若缓存不超过 1 小时则不重新拉取
+
+    - name: 升级所有软件包
+      apt:
+        upgrade: dist            # dist-upgrade：处理依赖变更（比 safe 更彻底）
+        autoremove: true
+        autoclean: true
+
+    - name: 检查是否需要重启（内核更新后）
+      stat:
+        path: /var/run/reboot-required
+      register: reboot_required
+
+    - name: 输出重启提示
+      debug:
+        msg: "主机 &#123;&#123; inventory_hostname &#125;&#125; 需要重启（内核已更新）"
+      when: reboot_required.stat.exists</code>
+</pre> </div> <h2 id="security-practices" class="article-h2"> <span class="text-3xl">🛡️</span> 安全最佳实践
+</h2> <p>脚本中的安全漏洞可能比代码 Bug 更危险——一个处理不当的密码变量，就可能让攻击者获取数据库访问权限。</p> <div class="not-prose grid grid-cols-1 md:grid-cols-2 gap-5 my-8"> <div class="p-5 bg-red-50 dark:bg-red-900/10 border border-red-200 dark:border-red-800 rounded-xl"> <h4 class="font-bold text-red-900 dark:text-red-200 mb-2 text-sm flex items-center gap-2"> <span>🔐</span>不要硬编码密码 </h4> <p class="text-xs text-red-800 dark:text-red-300 leading-relaxed m-0">数据库密码、API Token 等敏感信息切勿直接写在脚本文件中。推荐方案：① 使用 ~/.my.cnf 存储 MySQL 密码；② 将敏感变量写入单独的 .env 文件并设置 chmod 600；③ 使用 pass 或 vault 密钥管理工具。</p> </div><div class="p-5 bg-orange-50 dark:bg-orange-900/10 border border-orange-200 dark:border-orange-800 rounded-xl"> <h4 class="font-bold text-orange-900 dark:text-orange-200 mb-2 text-sm flex items-center gap-2"> <span>📁</span>最小化文件权限 </h4> <p class="text-xs text-orange-800 dark:text-orange-300 leading-relaxed m-0">脚本文件设置 chmod 700（仅所有者可读写执行），配置文件设置 chmod 600（仅所有者可读写）。包含密码的文件一旦权限设置过松（如 644），任意用户都能读取其中的密钥。</p> </div><div class="p-5 bg-amber-50 dark:bg-amber-900/10 border border-amber-200 dark:border-amber-800 rounded-xl"> <h4 class="font-bold text-amber-900 dark:text-amber-200 mb-2 text-sm flex items-center gap-2"> <span>👤</span>避免以 root 运行 </h4> <p class="text-xs text-amber-800 dark:text-amber-300 leading-relaxed m-0">尽量为自动化脚本创建专用低权限账号（如 backup_user、monitor_user），通过 sudo 仅授权所需命令的执行权限，而非完整 root。即使脚本被注入恶意代码，危害范围也大幅降低。</p> </div><div class="p-5 bg-green-50 dark:bg-green-900/10 border border-green-200 dark:border-green-800 rounded-xl"> <h4 class="font-bold text-green-900 dark:text-green-200 mb-2 text-sm flex items-center gap-2"> <span>✅</span>严格校验外部输入 </h4> <p class="text-xs text-green-800 dark:text-green-300 leading-relaxed m-0">若脚本接受命令行参数或读取外部文件，必须对输入进行合法性检验。例如：文件路径变量在使用前应检查是否包含 ../ 或特殊字符，防止路径遍历攻击导致任意文件读写。</p> </div> </div> <h2 id="debugging" class="article-h2"> <span class="text-3xl">🔧</span> 脚本调试与排错工具
+</h2> <div class="not-prose grid gap-5 my-8"> <div class="p-5 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl"> <h5 class="font-bold text-slate-900 dark:text-white mb-3 flex items-center gap-2"> <span class="px-2 py-0.5 bg-blue-100 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300 rounded text-xs font-mono">bash -x</span>
+执行跟踪模式
+</h5> <p class="text-sm text-slate-500 dark:text-slate-400 mb-3">每行命令执行前都会打印出来（展开变量后的实际命令），是最直接的调试方式。</p> <pre class="bg-[#0f172a] px-4 py-3 rounded-lg border border-slate-700  max-w-full overflow-x-auto">  <code class="font-mono text-sm text-green-400">bash -x /usr/local/bin/website-backup.sh   # 外部调试运行
+# 或在脚本内部局部开关：
+set -x    # 从这里开始打印执行命令
+your_function
+set +x    # 关闭打印</code>
+</pre> </div> <div class="p-5 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl"> <h5 class="font-bold text-slate-900 dark:text-white mb-3 flex items-center gap-2"> <span class="px-2 py-0.5 bg-purple-100 dark:bg-purple-900/30 text-purple-700 dark:text-purple-300 rounded text-xs font-mono">shellcheck</span>
+静态代码分析（强烈推荐）
+</h5> <p class="text-sm text-slate-500 dark:text-slate-400 mb-3">在运行前发现脚本中的常见错误（未加引号的变量、废弃语法、SC2xxx 规范问题），几乎是 Shell 脚本的"编译器"。</p> <pre class="bg-[#0f172a] px-4 py-3 rounded-lg border border-slate-700  max-w-full overflow-x-auto">  <code class="font-mono text-sm text-green-400">apt install shellcheck -y            # 安装
+shellcheck /usr/local/bin/backup.sh  # 检查脚本
+# 输出示例：
+# ^-- SC2086: Double quote to prevent globbing and word splitting.</code>
+</pre> </div> <div class="p-5 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl"> <h5 class="font-bold text-slate-900 dark:text-white mb-3 flex items-center gap-2"> <span class="px-2 py-0.5 bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-300 rounded text-xs font-mono">journalctl</span>
+查看 Systemd Timer 日志
+</h5> <p class="text-sm text-slate-500 dark:text-slate-400 mb-3">Systemd Timer 触发的任务日志全部进入 journal，用以下命令精准查看：</p> <pre class="bg-[#0f172a] px-4 py-3 rounded-lg border border-slate-700  max-w-full overflow-x-auto">  <code class="font-mono text-sm text-cyan-300">journalctl -u website-backup.service        # 查看该服务的全部日志
+journalctl -u website-backup.service -n 50  # 最近 50 行
+journalctl -u website-backup.service -f     # 实时跟踪（follow）
+journalctl -u website-backup.service --since "2026-03-15"  # 指定日期后的日志
+systemctl list-timers --all                 # 查看所有 Timer 的下次执行时间</code>
+</pre> </div> <div class="p-5 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl"> <h5 class="font-bold text-slate-900 dark:text-white mb-3 flex items-center gap-2"> <span class="px-2 py-0.5 bg-yellow-100 dark:bg-yellow-900/30 text-yellow-700 dark:text-yellow-300 rounded text-xs font-mono">$?  &amp;&amp;  trap</span>
+退出码检查与 cleanup
+</h5> <p class="text-sm text-slate-500 dark:text-slate-400 mb-3">每个命令执行后都有退出码（0=成功，非0=失败）。配合 trap 实现脚本无论如何退出都能清理资源：</p> <pre class="bg-[#0f172a] px-4 py-3 rounded-lg border border-slate-700  max-w-full overflow-x-auto">  <code class="font-mono text-sm text-yellow-300"># 检查上一个命令是否成功
+cp file1 /backup/
+if [ $? -ne 0 ]; then
+    echo "复制失败！" && exit 1
+fi
+
+# 更简洁的写法：
+cp file1 /backup/ || &#123; echo "复制失败！"; exit 1; &#125;
+
+# trap 清理（脚本退出时无论成功还是失败都执行）
+cleanup() &#123; rm -f /tmp/tempfile; &#125;
+trap cleanup EXIT</code>
+</pre> </div> </div> <h2 id="faq" class="article-h2"><span class="text-3xl">❓</span> 常见问题解答</h2> <div class="not-prose space-y-4 my-8"> <details class="group bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl p-6 hover:shadow-md transition-all"> <summary class="font-bold text-slate-900 dark:text-white cursor-pointer flex items-center justify-between gap-4"> <span>Cron 任务在命令行手动能运行，但 Cron 里不执行，是什么原因？</span> <svg class="w-5 h-5 text-slate-400 flex-shrink-0 group-open:rotate-180 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg> </summary> <p class="text-sm text-slate-600 dark:text-slate-400 mt-4 leading-relaxed m-0">
+这是 Cron 最常见的坑，原因 99% 是<strong>环境变量差异</strong>。Cron 的执行环境极度精简：没有 <code>PATH</code> 中常用的 <code>/usr/local/bin</code>、没有 <code>HOME</code>、没有用户的 <code>.bashrc</code>。排查步骤：① 把命令中所有路径改为绝对路径（用 <code>which 命令名</code> 查询）；② 在 crontab 文件顶部显式定义 <code>PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin</code>；③ 将所有输出重定向到日志 <code>&gt; /tmp/cron-debug.log 2&gt;&1</code>，检查实际报错信息；④ 若脚本依赖特定用户配置，改用 <code>sudo crontab -u 用户名 -e</code> 而非 <code>crontab -e</code>。
+</p> </details> <details class="group bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl p-6 hover:shadow-md transition-all"> <summary class="font-bold text-slate-900 dark:text-white cursor-pointer flex items-center justify-between gap-4"> <span>Cron 和 Systemd Timer 我应该选哪个？有没有简单的判断标准？</span> <svg class="w-5 h-5 text-slate-400 flex-shrink-0 group-open:rotate-180 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg> </summary> <p class="text-sm text-slate-600 dark:text-slate-400 mt-4 leading-relaxed m-0">
+简单判断标准：<strong>选 Cron</strong> 当您只需要"每 X 分钟/小时/天运行某个脚本"这种简单场景，配置快、直观，几乎所有 Linux 发行版都支持；<strong>选 Systemd Timer</strong> 当您需要以下任意特性：① 任务失败需要自动重试；② 需要用 <code>journalctl</code> 统一查看所有任务日志；③ 任务有服务依赖（如需等网络就绪）；④ 需要精确到秒的执行控制；⑤ 机器关机期间错过的任务需要开机后补跑（<code>Persistent=true</code>）。对于<strong>新建的重要生产任务</strong>，推荐用 Systemd Timer；对于<strong>简单的脚本调度</strong>，Cron 依然是最快的选择。
+</p> </details> <details class="group bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl p-6 hover:shadow-md transition-all"> <summary class="font-bold text-slate-900 dark:text-white cursor-pointer flex items-center justify-between gap-4"> <span>脚本中数据库密码怎么安全存储？直接写在脚本里有多危险？</span> <svg class="w-5 h-5 text-slate-400 flex-shrink-0 group-open:rotate-180 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg> </summary> <p class="text-sm text-slate-600 dark:text-slate-400 mt-4 leading-relaxed m-0">
+直接写在脚本里<strong>极度危险</strong>：脚本文件可能被意外 <code>cat</code> 显示在终端、被误提交到 Git 仓库、被其他用户读取（若权限设置不当）。安全存储方案推荐按安全级别选择：<br>① <strong>~/.my.cnf（最简单）</strong>：<code>[client]&lt;br&gt;password=your_pass</code>，chmod 600，mysqldump 自动读取，无需在脚本中出现密码；<br>② <strong>.env 文件</strong>：将密码写入 <code>/etc/backup.env</code>（chmod 600），在脚本中用 <code>source /etc/backup.env</code> 加载；<br>③ <strong>系统密钥环/pass</strong>：使用 <code>pass</code> 命令行密码管理器，脚本中用 <code>DB_PASS=$(pass show db/myapp)</code> 动态读取，密码加密存储在文件系统中。
+</p> </details> <details class="group bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl p-6 hover:shadow-md transition-all"> <summary class="font-bold text-slate-900 dark:text-white cursor-pointer flex items-center justify-between gap-4"> <span>mysqldump 备份时数据库还在运行，会不会备份到不一致的数据？</span> <svg class="w-5 h-5 text-slate-400 flex-shrink-0 group-open:rotate-180 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg> </summary> <p class="text-sm text-slate-600 dark:text-slate-400 mt-4 leading-relaxed m-0">
+对于 <strong>InnoDB 引擎</strong>（MySQL 5.5+ 的默认引擎），使用 <code>--single-transaction</code> 参数即可实现热备份：mysqldump 会开启一个一致性快照事务，整个导出过程看到的是同一时间点的数据，不锁表，不影响正常读写。对于 <strong>MyISAM 表</strong>（较旧的项目可能使用），<code>--single-transaction</code> 无效，必须加 <code>--lock-tables</code> 锁表备份，这期间写操作会被阻塞。<strong>推荐做法</strong>：新项目全面使用 InnoDB（MySQL 默认已是 InnoDB），配合 <code>--single-transaction --routines --triggers</code> 三个参数，可以做到完整且不影响业务的热备份。备份文件的完整性验证：定期尝试将备份文件恢复到测试环境，确保备份真正可用。
+</p> </details> <details class="group bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl p-6 hover:shadow-md transition-all"> <summary class="font-bold text-slate-900 dark:text-white cursor-pointer flex items-center justify-between gap-4"> <span>rclone 怎么配置？备份上传到 Cloudflare R2 或 Google Drive 的步骤是什么？</span> <svg class="w-5 h-5 text-slate-400 flex-shrink-0 group-open:rotate-180 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg> </summary> <p class="text-sm text-slate-600 dark:text-slate-400 mt-4 leading-relaxed m-0">
+rclone 是支持 40+ 云存储服务的命令行工具，配置步骤：① 安装：<code>curl https://rclone.org/install.sh | bash</code>；② 交互式配置：<code>rclone config</code>，按提示选择存储类型（S3/R2/Drive）并输入 API 密钥；③ 测试：<code>rclone ls remote:bucket-name</code>。配置完成后，在备份脚本中加入：<code>rclone copy /root/backups/ r2:my-backup-bucket/vps-backups/ --transfers=4</code>。<strong>Cloudflare R2 特别适合</strong>：无出站流量费用（只收存储和请求费），10 GB/月免费额度，对个人 VPS 备份几乎免费。配置时选 S3 Compatible，endpoint 填 <code>https://账户ID.r2.cloudflarestorage.com</code>，在 R2 后台生成 API Token 作为 access_key/secret_key。
+</p> </details> <details class="group bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl p-6 hover:shadow-md transition-all"> <summary class="font-bold text-slate-900 dark:text-white cursor-pointer flex items-center justify-between gap-4"> <span>Telegram Bot 的 chat_id 怎么获取？推送给群组和个人有什么区别？</span> <svg class="w-5 h-5 text-slate-400 flex-shrink-0 group-open:rotate-180 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg> </summary> <p class="text-sm text-slate-600 dark:text-slate-400 mt-4 leading-relaxed m-0">
+获取个人 chat_id：① 与您创建的 Bot 发送任意消息；② 浏览器访问 <code>https://api.telegram.org/bot&lt;TOKEN&gt;/getUpdates</code>；③ 在返回的 JSON 中找 <code>message.from.id</code>（个人 ID）或 <code>message.chat.id</code>（聊天 ID）。<strong>推送到群组</strong>：先将 Bot 加入群组，然后发一条 @Bot 的消息，再查 getUpdates，此时 <code>message.chat.id</code> 为负数（群组 ID 格式为 <code>-100xxxxxxxxx</code>）。将这个负数填入 <code>TG_CHAT_ID</code> 即可推送到群组。<strong>推荐做法</strong>：创建一个专属"运维通知"频道，将 Bot 设为管理员，所有 VPS 的告警统一推送到该频道，便于查看历史记录。
+</p> </details> <details class="group bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl p-6 hover:shadow-md transition-all"> <summary class="font-bold text-slate-900 dark:text-white cursor-pointer flex items-center justify-between gap-4"> <span>使用 Ansible 批量执行任务时，某台服务器失败了，会影响其他服务器的任务吗？</span> <svg class="w-5 h-5 text-slate-400 flex-shrink-0 group-open:rotate-180 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg> </summary> <p class="text-sm text-slate-600 dark:text-slate-400 mt-4 leading-relaxed m-0">
+默认情况下，某台服务器失败后 Ansible 会将其标记为失败并从本次执行中排除，<strong>不会中断其他服务器的任务继续执行</strong>。如果您希望"任何一台失败则全部停止"，可以设置 <code>any_errors_fatal: true</code>。通过 <code>--limit</code> 参数可以指定只对某台或某组机器执行：<code>ansible-playbook -i inventory.ini update-all.yml --limit "web1,web2"</code>。建议的生产实践：① 先用 <code>--check</code> 做 dry-run 预演；② 用 <code>--limit</code> 先在一台测试机上验证；③ 确认无误后再全量执行。Ansible 执行结束后的 PLAY RECAP 报告会清晰显示每台机器的 ok/changed/failed 统计。
+</p> </details> <details class="group bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl p-6 hover:shadow-md transition-all"> <summary class="font-bold text-slate-900 dark:text-white cursor-pointer flex items-center justify-between gap-4"> <span>acme.sh 和 certbot 都能续期 SSL，我应该用哪个？有何区别？</span> <svg class="w-5 h-5 text-slate-400 flex-shrink-0 group-open:rotate-180 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg> </summary> <p class="text-sm text-slate-600 dark:text-slate-400 mt-4 leading-relaxed m-0">
+两者都能申请 Let's Encrypt 免费证书，主要区别：<strong>acme.sh</strong>：纯 Shell 脚本，无依赖，支持 ZeroSSL/Buypass 等多个 CA，内置 150+ DNS 服务商的 API（包括 Cloudflare、阿里云、腾讯云），申请泛域名证书（<code>*.yourdomain.com</code>）时无需开放 80/443 端口——这是 acme.sh 的核心优势，特别适合只有 SSH 无 Web 服务的服务器。<strong>certbot</strong>：EFF 官方工具，文档最丰富，有自动配置 Nginx/Apache 的插件（<code>--nginx</code> 参数一键自动修改 Nginx 配置），新手友好但依赖 Python 环境。<strong>推荐</strong>：VPS 运维场景选 acme.sh（更轻量灵活）；初学者第一次配置 HTTPS 选 certbot with Nginx plugin（一键自动化）。
+</p> </details> <details class="group bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl p-6 hover:shadow-md transition-all"> <summary class="font-bold text-slate-900 dark:text-white cursor-pointer flex items-center justify-between gap-4"> <span>本篇学完后，下一步应该按什么顺序继续？自动化和日志分析有什么关联？</span> <svg class="w-5 h-5 text-slate-400 flex-shrink-0 group-open:rotate-180 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg> </summary> <p class="text-sm text-slate-600 dark:text-slate-400 mt-4 leading-relaxed m-0">
+按本站 30 篇路径，<strong>第 11 篇（本篇）→ 第 12 篇（logs-and-troubleshooting）→ 第 13 篇（server-control-panels）</strong>是最紧密的进阶链条。关联逻辑：本篇的脚本每次执行都在写日志，第 12 篇教您如何读懂这些日志——从 <code>journalctl</code> 分析 Systemd Timer 日志到 <code>awk/grep</code> 提取 Nginx 访问日志中的攻击模式，掌握后您会发现自动化脚本写得更有针对性（知道该记录什么）。第 13 篇的可视化面板（1Panel/宝塔）则提供图形化的 Cron 任务管理界面，可以对本篇的脚本进行可视化监控和管理，两者互补。<strong>三篇合在一起构成完整的"运维飞轮"</strong>：自动化执行 → 日志留证 → 面板监控。
+</p> </details> <details class="group bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl p-6 hover:shadow-md transition-all"> <summary class="font-bold text-slate-900 dark:text-white cursor-pointer flex items-center justify-between gap-4"> <span>这些自动化脚本适合放在哪个目录？有没有推荐的目录结构约定？</span> <svg class="w-5 h-5 text-slate-400 flex-shrink-0 group-open:rotate-180 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg> </summary> <p class="text-sm text-slate-600 dark:text-slate-400 mt-4 leading-relaxed m-0">
+推荐遵循 Linux FHS（文件系统层次标准）：<strong>/usr/local/bin/</strong>：系统级可执行脚本，放这里后全局 PATH 可直接调用，Cron 中可以直接写脚本名；<strong>/usr/local/lib/</strong>：共享函数库（如 notify.sh 通知函数），供其他脚本 source 引用；<strong>/etc/</strong>：配置文件（敏感的 .env 文件、logrotate 配置等），chmod 600；<strong>/var/log/</strong>：脚本产生的日志文件，配合 logrotate 自动管理。<strong>避免使用</strong> <code>/root/scripts/</code>：虽然方便，但不符合标准，且若将来添加非 root 用户运行某些脚本时会造成权限麻烦。另外建议将所有脚本纳入 Git 版本控制（私有仓库），每次修改都 commit，这样既有备份，又有变更历史，也方便在多台服务器间同步。
+</p> </details> </div>  <div class="not-prose mt-16 border-t border-slate-200 dark:border-slate-800 pt-10"> <h2 id="next-steps" class="article-h2 !mt-0"> <span class="text-3xl">🚀</span> 下一步行动
+</h2> <p class="text-slate-600 dark:text-slate-400 mb-8 text-base leading-relaxed"> 自动化运维体系搭建完毕，接下来进入日志分析与可视化管理： </p> <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5 my-8"> <a href="/guides/logs-and-troubleshooting" class="group relative overflow-hidden flex min-h-[150px] items-start gap-4 rounded-2xl border border-slate-200/80 dark:border-slate-700/80 bg-white/95 dark:bg-slate-900/90 p-5 shadow-sm shadow-slate-200/50 dark:shadow-black/10 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-slate-200/70 dark:hover:shadow-black/20 hover:border-amber-500 dark:hover:border-amber-500"> <span class="pointer-events-none absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-amber-500 to-yellow-400"></span> <span class="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-2xl text-2xl shadow-sm ring-1 ring-inset ring-white/60 dark:ring-white/10 bg-gradient-to-br dark:to-amber-950/10 to-amber-50/30 dark:from-slate-800 transition-transform duration-300 group-hover:scale-105"> 📋 </span> <div class="flex min-w-0 flex-1 flex-col"> <h4 class="mb-2 text-base sm:text-lg font-extrabold leading-snug text-slate-900 dark:text-white group-hover:text-amber-600 transition-colors">系统日志分析与排错</h4> <p class="m-0 flex-1 text-sm leading-relaxed text-slate-600 dark:text-slate-400">通过 auth.log、syslog、Nginx 访问日志定位攻击来源与死机根因，掌握 journalctl 全栈排错。</p> <div class="mt-4 inline-flex items-center gap-2 text-xs font-bold dark:group-hover:text-amber-400 text-amber-600 dark:text-amber-400"> <span>开始学习</span> <svg class="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"></path></svg> </div> </div> </a><a href="/guides/server-control-panels" class="group relative overflow-hidden flex min-h-[150px] items-start gap-4 rounded-2xl border border-slate-200/80 dark:border-slate-700/80 bg-white/95 dark:bg-slate-900/90 p-5 shadow-sm shadow-slate-200/50 dark:shadow-black/10 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-slate-200/70 dark:hover:shadow-black/20 hover:border-blue-500 dark:hover:border-blue-500"> <span class="pointer-events-none absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-blue-500 to-indigo-500"></span> <span class="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-2xl text-2xl shadow-sm ring-1 ring-inset ring-white/60 dark:ring-white/10 bg-gradient-to-br dark:to-blue-950/10 to-blue-50/30 dark:from-slate-800 transition-transform duration-300 group-hover:scale-105"> 🖥️ </span> <div class="flex min-w-0 flex-1 flex-col"> <h4 class="mb-2 text-base sm:text-lg font-extrabold leading-snug text-slate-900 dark:text-white group-hover:text-blue-600 transition-colors">可视化管理面板</h4> <p class="m-0 flex-1 text-sm leading-relaxed text-slate-600 dark:text-slate-400">1Panel / aaPanel 图形化操作：网站、数据库、定时任务一屏管理，无需记忆命令。</p> <div class="mt-4 inline-flex items-center gap-2 text-xs font-bold dark:group-hover:text-blue-400 text-blue-600 dark:text-blue-400"> <span>开始学习</span> <svg class="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"></path></svg> </div> </div> </a><a href="/vps-recommendations" class="group relative overflow-hidden flex min-h-[150px] items-start gap-4 rounded-2xl border border-slate-200/80 dark:border-slate-700/80 bg-white/95 dark:bg-slate-900/90 p-5 shadow-sm shadow-slate-200/50 dark:shadow-black/10 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-slate-200/70 dark:hover:shadow-black/20 hover:border-green-500 dark:hover:border-green-500"> <span class="pointer-events-none absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-green-500 to-emerald-400"></span> <span class="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-2xl text-2xl shadow-sm ring-1 ring-inset ring-white/60 dark:ring-white/10 bg-gradient-to-br dark:to-green-950/10 to-green-50/30 dark:from-slate-800 transition-transform duration-300 group-hover:scale-105"> ⭐ </span> <div class="flex min-w-0 flex-1 flex-col"> <h4 class="mb-2 text-base sm:text-lg font-extrabold leading-snug text-slate-900 dark:text-white group-hover:text-green-600 transition-colors">VPS 推荐榜单</h4> <p class="m-0 flex-1 text-sm leading-relaxed text-slate-600 dark:text-slate-400">查看已测评和待测候选 VPS 商家，先看结论再去官网。</p> <div class="mt-4 inline-flex items-center gap-2 text-xs font-bold dark:group-hover:text-green-400 text-green-600 dark:text-green-400"> <span>查看推荐</span> <svg class="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"></path></svg> </div> </div> </a><a href="/guides" class="group relative overflow-hidden flex min-h-[150px] items-start gap-4 rounded-2xl border border-slate-200/80 dark:border-slate-700/80 bg-white/95 dark:bg-slate-900/90 p-5 shadow-sm shadow-slate-200/50 dark:shadow-black/10 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-slate-200/70 dark:hover:shadow-black/20 hover:border-orange-500 dark:hover:border-orange-500"> <span class="pointer-events-none absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-orange-500 to-amber-400"></span> <span class="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-2xl text-2xl shadow-sm ring-1 ring-inset ring-white/60 dark:ring-white/10 bg-gradient-to-br dark:to-orange-950/10 to-orange-50/30 dark:from-slate-800 transition-transform duration-300 group-hover:scale-105"> 📚 </span> <div class="flex min-w-0 flex-1 flex-col"> <h4 class="mb-2 text-base sm:text-lg font-extrabold leading-snug text-slate-900 dark:text-white group-hover:text-orange-600 transition-colors">浏览更多教程</h4> <p class="m-0 flex-1 text-sm leading-relaxed text-slate-600 dark:text-slate-400">继续探索服务器安全、网站搭建、性能优化和 AI 环境主题。</p> <div class="mt-4 inline-flex items-center gap-2 text-xs font-bold dark:group-hover:text-orange-400 text-orange-600 dark:text-orange-400"> <span>探索教程</span> <svg class="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"></path></svg> </div> </div> </a> </div> <div class="mt-10 mb-4 overflow-hidden rounded-2xl border border-slate-200 bg-white dark:border-slate-700 dark:bg-slate-900"> <div class="h-1 bg-gradient-to-r from-blue-600 via-cyan-500 to-emerald-500"></div> <div class="grid gap-5 p-5 sm:p-6 lg:grid-cols-[minmax(0,1fr)_minmax(280px,360px)] lg:items-center"> <div class="min-w-0"> <div class="mb-3 flex flex-wrap gap-2"> <span class="inline-flex items-center gap-1.5 rounded-full bg-blue-50 px-3 py-1 text-xs font-bold text-blue-700 ring-1 ring-blue-100 dark:bg-blue-950/30 dark:text-blue-300 dark:ring-blue-900/60"> <svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4" aria-hidden="true"> <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"></path> </svg>
+先看证据
+</span> <span class="inline-flex items-center rounded-full bg-slate-50 px-3 py-1 text-xs font-bold text-slate-600 ring-1 ring-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:ring-slate-700">再决定是否下单</span> </div> <h3 class="m-0 text-lg font-extrabold leading-snug text-slate-900 dark:text-white sm:text-xl">下一步怎么走更稳？</h3> <p class="mt-2 max-w-3xl text-sm leading-relaxed text-slate-600 dark:text-slate-400 sm:text-base">准备选服务时，先看推荐榜单和真实测评，把线路、价格、用途和风险确认清楚；还在学习阶段，就回到教程索引继续按主题推进。</p> </div> <div class="grid w-full gap-2.5 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2"> <a href="/vps-recommendations" class="group/ctabtn1 inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-blue-600 px-5 py-3 text-sm font-bold text-white transition-all duration-200 hover:-translate-y-0.5 hover:bg-blue-700 hover:shadow-md hover:shadow-blue-600/20"> <svg class="h-4 w-4 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2" aria-hidden="true"> <path stroke-linecap="round" stroke-linejoin="round" d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"></path> </svg> <span>查看推荐榜单</span> <svg class="h-4 w-4 flex-shrink-0 transition-transform group-hover/ctabtn1:translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"></path></svg> </a> <a href="/guides" class="group/ctabtn2 inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-slate-200 bg-slate-50 px-5 py-3 text-sm font-semibold text-slate-700 transition-all duration-200 hover:-translate-y-0.5 hover:bg-white hover:shadow-md dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"> <svg class="h-4 w-4 flex-shrink-0 text-blue-600 dark:text-blue-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2" aria-hidden="true"> <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13M6.5 4.75A2.25 2.25 0 0 0 4.25 7v11.25A1.75 1.75 0 0 1 6 16.5h6m5.5-11.75A2.25 2.25 0 0 1 19.75 7v11.25A1.75 1.75 0 0 0 18 16.5h-6m0-10.247c1.07-.795 2.63-1.503 5.5-1.503"></path> </svg> <span>回到教程索引</span> <svg class="h-4 w-4 flex-shrink-0 transition-transform group-hover/ctabtn2:translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"></path></svg> </a> </div> </div> </div> </div> </article> <aside class="hidden lg:block w-64 xl:w-72 flex-shrink-0"> <div class="sticky top-24 space-y-8"> <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 shadow-md border border-slate-200 dark:border-slate-800"> <div class="flex justify-between text-xs font-medium text-slate-600 dark:text-slate-400 mb-2"> <span>阅读进度</span> <span id="progress-percent">0%</span> </div> <div class="h-2 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden"> <div id="progress-bar" class="h-full bg-gradient-to-r from-blue-600 to-indigo-600 transition-all duration-300 rounded-full" style="width: 0%"></div> </div> </div> <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 shadow-md border border-slate-200 dark:border-slate-800"> <h3 class="font-bold text-slate-900 dark:text-white mb-4 flex items-center gap-2 text-sm"> <svg class="w-4 h-4 text-blue-600 dark:text-blue-400" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h7"></path></svg>
+文章目录
+</h3> <nav class="toc-nav space-y-1" aria-label="文章目录"> <a href="#why-automate" data-toc-link="why-automate" class="block py-2 px-3 text-sm text-slate-600 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-950/30 rounded-lg transition-all border-l-2 border-transparent hover:border-blue-600 dark:hover:border-blue-500 -ml-px"> 为什么要自动化运维 </a><a href="#bash-basics" data-toc-link="bash-basics" class="block py-2 px-3 text-sm text-slate-600 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-950/30 rounded-lg transition-all border-l-2 border-transparent hover:border-blue-600 dark:hover:border-blue-500 -ml-px"> Bash 脚本基础与健壮性 </a><a href="#practical-scripts" data-toc-link="practical-scripts" class="block py-2 px-3 text-sm text-slate-600 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-950/30 rounded-lg transition-all border-l-2 border-transparent hover:border-blue-600 dark:hover:border-blue-500 -ml-px"> 实战脚本库：六大常用场景 </a><a href="#cron-scheduling" data-toc-link="cron-scheduling" class="block py-2 px-3 text-sm text-slate-600 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-950/30 rounded-lg transition-all border-l-2 border-transparent hover:border-blue-600 dark:hover:border-blue-500 -ml-px"> Cron 定时任务全解析 </a><a href="#systemd-timers" data-toc-link="systemd-timers" class="block py-2 px-3 text-sm text-slate-600 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-950/30 rounded-lg transition-all border-l-2 border-transparent hover:border-blue-600 dark:hover:border-blue-500 -ml-px"> 进阶：Systemd Timer 定时器 </a><a href="#log-management" data-toc-link="log-management" class="block py-2 px-3 text-sm text-slate-600 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-950/30 rounded-lg transition-all border-l-2 border-transparent hover:border-blue-600 dark:hover:border-blue-500 -ml-px"> 进阶：日志轮转与 logrotate </a><a href="#notifications" data-toc-link="notifications" class="block py-2 px-3 text-sm text-slate-600 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-950/30 rounded-lg transition-all border-l-2 border-transparent hover:border-blue-600 dark:hover:border-blue-500 -ml-px"> 进阶：Webhook 消息推送通知 </a><a href="#ansible-intro" data-toc-link="ansible-intro" class="block py-2 px-3 text-sm text-slate-600 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-950/30 rounded-lg transition-all border-l-2 border-transparent hover:border-blue-600 dark:hover:border-blue-500 -ml-px"> 进阶：Ansible 多机批量运维 </a><a href="#security-practices" data-toc-link="security-practices" class="block py-2 px-3 text-sm text-slate-600 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-950/30 rounded-lg transition-all border-l-2 border-transparent hover:border-blue-600 dark:hover:border-blue-500 -ml-px"> 安全最佳实践 </a><a href="#debugging" data-toc-link="debugging" class="block py-2 px-3 text-sm text-slate-600 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-950/30 rounded-lg transition-all border-l-2 border-transparent hover:border-blue-600 dark:hover:border-blue-500 -ml-px"> 脚本调试与排错工具 </a><a href="#faq" data-toc-link="faq" class="block py-2 px-3 text-sm text-slate-600 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-950/30 rounded-lg transition-all border-l-2 border-transparent hover:border-blue-600 dark:hover:border-blue-500 -ml-px"> 常见问题解答 </a><a href="#next-steps" data-toc-link="next-steps" class="block py-2 px-3 text-sm text-slate-600 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-950/30 rounded-lg transition-all border-l-2 border-transparent hover:border-blue-600 dark:hover:border-blue-500 -ml-px"> 下一步行动 </a> </nav> </div> <div class="rounded-2xl bg-gradient-to-br from-blue-600 via-blue-700 to-indigo-700 dark:from-blue-700 dark:via-blue-800 dark:to-indigo-900 p-6 shadow-xl shadow-blue-900/20 relative overflow-hidden"> <div class="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAwIiBoZWlnaHQ9IjIwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48ZGVmcz48cGF0dGVybiBpZD0iZ3JpZCIgd2lkdGg9IjQwIiBoZWlnaHQ9IjQwIiBwYXR0ZXJuVW5pdHM9InVzZXJTcGFjZU9uVXNlIj48cGF0aCBkPSJNIDQwIDAgTCAwIDAgMCA0MCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJ3aGl0ZSIgc3Ryb2tlLW9wYWNpdHk9IjAuMDUiIHN0cm9rZS13aWR0aD0iMSIvPjwvcGF0dGVybj48L2RlZnM+PHJlY3Qgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgZmlsbD0idXJsKCNncmlkKSIvPjwvc3ZnPg==')] opacity-30"></div> <div class="relative"> <div class="flex items-center gap-3 mb-3"> <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-white/20 backdrop-blur-sm text-white shadow-lg"> <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg> </span> <h4 class="font-bold text-white text-base">推荐 VPS</h4> </div> <p class="text-sm text-blue-100 mb-5 leading-relaxed"> <strong class="text-white">Hostinger</strong> - 新手建站首选<br> <strong class="text-white">DMIT</strong> - 追求极致线路
+</p> <a href="/vps-recommendations" class="flex w-full items-center justify-center gap-2 rounded-xl bg-white hover:bg-blue-50 px-4 py-3 text-sm font-bold text-blue-700 shadow-lg hover:shadow-xl transition-all group">
+查看完整榜单
+<svg class="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"></path></svg> </a> </div> </div> </div> </aside> </div> <button id="mobile-toc-btn" class="lg:hidden fixed bottom-20 right-4 z-40 p-4 bg-gradient-to-br from-blue-600 to-indigo-600 text-white rounded-full shadow-2xl shadow-blue-900/30 hover:scale-110 active:scale-95 transition-all backdrop-blur-sm border border-blue-500/50" aria-label="打开目录"> <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"> <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h7"></path> </svg> </button> <div id="mobile-toc" class="lg:hidden fixed inset-0 z-50 hidden" role="dialog" aria-modal="true" aria-labelledby="mobile-toc-title"> <div class="absolute inset-0 bg-black/60 backdrop-blur-sm" id="mobile-toc-backdrop"></div> <div class="absolute right-0 top-0 bottom-0 w-full max-w-sm bg-white dark:bg-slate-900 shadow-2xl transform transition-transform"> <div class="flex flex-col h-full"> <div class="flex items-center justify-between p-4 border-b border-slate-200 dark:border-slate-800"> <h3 id="mobile-toc-title" class="font-bold text-slate-900 dark:text-white flex items-center gap-2"> <svg class="w-5 h-5 text-blue-600 dark:text-blue-400" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h7"></path></svg>
+目录导航
+</h3> <button id="mobile-toc-close" class="p-2 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg transition-colors" aria-label="关闭目录"> <svg class="w-6 h-6 text-slate-600 dark:text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor"> <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path> </svg> </button> </div> <div class="p-4 border-b border-slate-200 dark:border-slate-800"> <div class="flex justify-between text-xs font-medium text-slate-600 dark:text-slate-400 mb-2"> <span>阅读进度</span> <span id="mobile-progress-percent">0%</span> </div> <div class="h-2 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden"> <div id="mobile-progress-bar" class="h-full bg-gradient-to-r from-blue-600 to-indigo-600 transition-all duration-300 rounded-full" style="width: 0%"></div> </div> </div> <nav class="flex-1 overflow-y-auto p-4 space-y-1" aria-label="移动端文章目录"> <a href="#why-automate" data-mobile-toc-link="why-automate" class="mobile-toc-link block py-3 px-4 text-slate-700 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-950/30 rounded-lg transition-all border-l-4 border-transparent hover:border-blue-600 dark:hover:border-blue-500"> 为什么要自动化运维 </a><a href="#bash-basics" data-mobile-toc-link="bash-basics" class="mobile-toc-link block py-3 px-4 text-slate-700 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-950/30 rounded-lg transition-all border-l-4 border-transparent hover:border-blue-600 dark:hover:border-blue-500"> Bash 脚本基础与健壮性 </a><a href="#practical-scripts" data-mobile-toc-link="practical-scripts" class="mobile-toc-link block py-3 px-4 text-slate-700 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-950/30 rounded-lg transition-all border-l-4 border-transparent hover:border-blue-600 dark:hover:border-blue-500"> 实战脚本库：六大常用场景 </a><a href="#cron-scheduling" data-mobile-toc-link="cron-scheduling" class="mobile-toc-link block py-3 px-4 text-slate-700 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-950/30 rounded-lg transition-all border-l-4 border-transparent hover:border-blue-600 dark:hover:border-blue-500"> Cron 定时任务全解析 </a><a href="#systemd-timers" data-mobile-toc-link="systemd-timers" class="mobile-toc-link block py-3 px-4 text-slate-700 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-950/30 rounded-lg transition-all border-l-4 border-transparent hover:border-blue-600 dark:hover:border-blue-500"> 进阶：Systemd Timer 定时器 </a><a href="#log-management" data-mobile-toc-link="log-management" class="mobile-toc-link block py-3 px-4 text-slate-700 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-950/30 rounded-lg transition-all border-l-4 border-transparent hover:border-blue-600 dark:hover:border-blue-500"> 进阶：日志轮转与 logrotate </a><a href="#notifications" data-mobile-toc-link="notifications" class="mobile-toc-link block py-3 px-4 text-slate-700 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-950/30 rounded-lg transition-all border-l-4 border-transparent hover:border-blue-600 dark:hover:border-blue-500"> 进阶：Webhook 消息推送通知 </a><a href="#ansible-intro" data-mobile-toc-link="ansible-intro" class="mobile-toc-link block py-3 px-4 text-slate-700 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-950/30 rounded-lg transition-all border-l-4 border-transparent hover:border-blue-600 dark:hover:border-blue-500"> 进阶：Ansible 多机批量运维 </a><a href="#security-practices" data-mobile-toc-link="security-practices" class="mobile-toc-link block py-3 px-4 text-slate-700 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-950/30 rounded-lg transition-all border-l-4 border-transparent hover:border-blue-600 dark:hover:border-blue-500"> 安全最佳实践 </a><a href="#debugging" data-mobile-toc-link="debugging" class="mobile-toc-link block py-3 px-4 text-slate-700 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-950/30 rounded-lg transition-all border-l-4 border-transparent hover:border-blue-600 dark:hover:border-blue-500"> 脚本调试与排错工具 </a><a href="#faq" data-mobile-toc-link="faq" class="mobile-toc-link block py-3 px-4 text-slate-700 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-950/30 rounded-lg transition-all border-l-4 border-transparent hover:border-blue-600 dark:hover:border-blue-500"> 常见问题解答 </a><a href="#next-steps" data-mobile-toc-link="next-steps" class="mobile-toc-link block py-3 px-4 text-slate-700 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-950/30 rounded-lg transition-all border-l-4 border-transparent hover:border-blue-600 dark:hover:border-blue-500"> 下一步行动 </a> </nav> </div> </div> </div> <div class="border-t border-slate-200 dark:border-slate-800 bg-gradient-to-br from-slate-50 to-blue-50/30 dark:from-slate-950 dark:to-blue-950/20 py-12 sm:py-16 mt-16 sm:mt-24"> <div class="container max-w-7xl mx-auto px-4 sm:px-6"> <h4 class="text-center text-xs sm:text-sm font-bold text-slate-400 dark:text-slate-500 mb-8 sm:mb-10 uppercase tracking-wider">
+探索更多
+</h4> <div class="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6 max-w-5xl mx-auto"> <a href="/vps-recommendations" class="group flex flex-col items-center justify-center p-6 sm:p-8 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl sm:rounded-3xl hover:border-blue-500 hover:shadow-lg hover:shadow-blue-500/10 transition-all"> <span class="text-3xl sm:text-4xl mb-3 sm:mb-4 group-hover:scale-110 transition-transform" aria-hidden="true">🖥️</span> <span class="text-sm sm:text-base font-bold text-slate-700 dark:text-slate-200">VPS 推荐</span> </a> <a href="/vps-tools" class="group flex flex-col items-center justify-center p-6 sm:p-8 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl sm:rounded-3xl hover:border-cyan-500 hover:shadow-lg hover:shadow-cyan-500/10 transition-all"> <span class="text-3xl sm:text-4xl mb-3 sm:mb-4 group-hover:scale-110 transition-transform" aria-hidden="true">🛠️</span> <span class="text-sm sm:text-base font-bold text-slate-700 dark:text-slate-200">VPS 工具</span> </a> <a href="/airport-recommendations" class="group flex flex-col items-center justify-center p-6 sm:p-8 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl sm:rounded-3xl hover:border-emerald-500 hover:shadow-lg hover:shadow-emerald-500/10 transition-all"> <span class="text-3xl sm:text-4xl mb-3 sm:mb-4 group-hover:scale-110 transition-transform" aria-hidden="true">✈️</span> <span class="text-sm sm:text-base font-bold text-slate-700 dark:text-slate-200">机场推荐</span> </a> <a href="/proxy-tools" class="group flex flex-col items-center justify-center p-6 sm:p-8 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl sm:rounded-3xl hover:border-purple-500 hover:shadow-lg hover:shadow-purple-500/10 transition-all"> <span class="text-3xl sm:text-4xl mb-3 sm:mb-4 group-hover:scale-110 transition-transform" aria-hidden="true">📥</span> <span class="text-sm sm:text-base font-bold text-slate-700 dark:text-slate-200">软件下载</span> </a> </div> </div> </div>
+  <Footer />
+</Layout>

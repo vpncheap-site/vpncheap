@@ -1,0 +1,451 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import Navbar from '../../../components/Navbar.astro';
+import Footer from '../../../components/Footer.astro';
+import SearchModal from '../../../components/SearchModal.astro';
+const title = "Linux 系统日志分析与故障排查完全指南 - 2026 高级详解与实战教程 | 系统与安全 | VPNCheap";
+const description = "从 journalctl、auth.log、kern.log 到 Nginx 访问日志，掌握 awk/grep/sed 日志分析四件套；覆盖系统死机、OOM、磁盘满、SSH 锁死、服务崩溃五大高频故障排查全流程，并介绍 GoAccess 可视化与 lnav 交互式日志浏览。";
+---
+
+<Layout title={title} description={description}>
+  <Navbar />
+<div id="reading-progress" class="fixed top-0 left-0 h-1 bg-gradient-to-r from-blue-600 via-indigo-600 to-blue-700 transition-all duration-300 z-50 shadow-lg shadow-blue-500/50" style="width: 0%"></div> <div class="relative bg-gradient-to-br from-slate-50 via-blue-50/30 to-slate-50 dark:from-slate-900 dark:via-blue-950/20 dark:to-slate-900 border-b border-slate-200 dark:border-slate-800"> <div class="absolute inset-0 bg-grid-slate-100 [mask-image:linear-gradient(0deg,white,rgba(255,255,255,0.6))] dark:bg-grid-slate-700/25 dark:[mask-image:linear-gradient(0deg,rgba(255,255,255,0.1),rgba(255,255,255,0.5))]"></div> <div class="relative container max-w-7xl mx-auto pt-12 sm:pt-16 pb-16 sm:pb-20 px-4 sm:px-6 lg:px-8"> <nav class="flex items-center text-xs sm:text-sm font-medium text-slate-500 dark:text-slate-400 mb-6 sm:mb-8 overflow-x-auto pb-2 scrollbar-hide" aria-label="面包屑"> <a href="/" class="hover:text-blue-600 dark:hover:text-blue-400 transition-colors whitespace-nowrap flex-shrink-0">首页</a> <svg class="h-4 w-4 text-slate-300 dark:text-slate-600 mx-1.5 sm:mx-2 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z" clip-rule="evenodd"></path></svg> <a href="/guides" class="hover:text-blue-600 dark:hover:text-blue-400 transition-colors whitespace-nowrap flex-shrink-0">使用指南</a> <svg class="h-4 w-4 text-slate-300 dark:text-slate-600 mx-1.5 sm:mx-2 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z" clip-rule="evenodd"></path></svg> <span class="text-slate-800 dark:text-slate-200 truncate max-w-[120px] sm:max-w-[200px] md:max-w-md">Linux 系统日志分析与故障排查完全指南</span> </nav> <div class="max-w-4xl"> <h1 class="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold text-slate-900 dark:text-white mb-6 sm:mb-8 leading-tight tracking-tight">Linux 系统日志分析与故障排查完全指南</h1> <div class="flex flex-wrap items-center gap-3 sm:gap-6 text-xs sm:text-sm text-slate-600 dark:text-slate-400"> <span class="px-2.5 sm:px-3 py-1 rounded-full text-xs font-bold tracking-wide flex items-center gap-1.5 bg-rose-50 text-rose-700 ring-1 ring-rose-600/20 dark:bg-rose-900/20 dark:text-rose-400 dark:ring-rose-400/20"> <span aria-hidden="true">🚀</span> 高级 </span> <div class="flex items-center gap-1.5 sm:gap-2"> <svg class="w-4 h-4 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg> <span>40分钟</span> </div> <div class="flex items-center gap-1.5 sm:gap-2"> <svg class="w-4 h-4 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg> <time datetime="2026-06-16">2026-06-16</time> </div> </div> </div> </div> </div> <div class="container max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 flex flex-col lg:flex-row justify-center gap-8 lg:gap-12 xl:gap-16"> <article class="flex-1 min-w-0 max-w-4xl w-full prose prose-slate dark:prose-invert 
+      prose-headings:scroll-mt-28
+      prose-p:leading-relaxed prose-p:text-slate-700 dark:prose-p:text-slate-300 prose-p:text-base sm:prose-p:text-lg prose-p:mb-6
+      prose-li:text-slate-700 dark:prose-li:text-slate-300 prose-li:leading-relaxed prose-li:my-2 prose-li:text-base
+      prose-a:text-blue-600 dark:prose-a:text-blue-400 prose-a:no-underline hover:prose-a:underline prose-a:font-medium prose-a:transition-colors
+      prose-img:rounded-xl sm:prose-img:rounded-2xl prose-img:shadow-lg sm:prose-img:shadow-xl prose-img:my-8 prose-img:border prose-img:border-slate-200 dark:prose-img:border-slate-800
+      prose-pre:bg-slate-900 prose-pre:border prose-pre:border-slate-700 prose-pre:rounded-xl sm:prose-pre:rounded-2xl prose-pre:shadow-xl prose-pre:my-8 prose-pre:p-4 sm:prose-pre:p-6 prose-pre:text-sm
+      prose-code:text-sm
+      prose-strong:text-slate-900 dark:prose-strong:text-white prose-strong:font-bold
+      prose-blockquote:border-l-blue-600 dark:prose-blockquote:border-l-blue-500 prose-blockquote:bg-blue-50/50 dark:prose-blockquote:bg-blue-950/20 prose-blockquote:py-1 prose-blockquote:px-4 prose-blockquote:rounded-r-lg
+      prose-table:text-sm prose-table:table prose-table:min-w-full prose-table:bg-white dark:prose-table:bg-slate-800 prose-table:whitespace-normal
+    ">  <p class="lead text-xl text-slate-600 dark:text-slate-300 mb-12 leading-relaxed">
+日志是服务器的"黑匣子"——每一次攻击尝试、每一次服务崩溃、每一次 OOM 内存爆炸，都在日志里留下了痕迹。本指南将带您从零掌握 Linux 日志体系，学会用 <code class="font-mono text-sm text-cyan-300">awk</code>/<code>grep</code> 提取关键信息，并通过真实案例演示五大高频故障的完整排查流程。
+</p> <h2 id="log-system-overview" class="article-h2"> <span class="text-3xl">🗂️</span> Linux 日志体系全貌
+</h2> <p>Linux 有两套并行的日志系统，理解它们的关系是高效排错的基础：</p> <div class="not-prose grid grid-cols-1 md:grid-cols-2 gap-6 my-8"> <div class="p-6 bg-blue-50 dark:bg-blue-900/10 border border-blue-200 dark:border-blue-800 rounded-xl"> <div class="flex items-center gap-3 mb-3"> <span class="text-3xl">📔</span> <div> <h4 class="font-bold text-blue-900 dark:text-blue-200">systemd Journal</h4> <span class="text-xs text-blue-600 dark:text-blue-400 font-mono">journalctl 命令访问</span> </div> </div> <p class="text-sm text-blue-800 dark:text-blue-300 leading-relaxed m-0">
+现代 Linux（systemd 管理的服务）的<strong>统一日志中心</strong>。以二进制格式存储在 <code>/var/log/journal/</code>，支持结构化查询、按优先级过滤、跨重启查询。Ubuntu 16.04+、Debian 9+ 均默认使用。
+</p> </div> <div class="p-6 bg-green-50 dark:bg-green-900/10 border border-green-200 dark:border-green-800 rounded-xl"> <div class="flex items-center gap-3 mb-3"> <span class="text-3xl">📁</span> <div> <h4 class="font-bold text-green-900 dark:text-green-200">传统 syslog 文件</h4> <span class="text-xs text-green-600 dark:text-green-400 font-mono">/var/log/ 目录文本文件</span> </div> </div> <p class="text-sm text-green-800 dark:text-green-300 leading-relaxed m-0">
+由 rsyslog/syslog-ng 写入的<strong>纯文本日志文件</strong>。可直接用 <code>cat</code>、<code>grep</code>、<code>awk</code> 处理，无需特殊工具，也是 Nginx、MySQL 等应用程序的默认输出目标。
+</p> </div> </div> <div class="not-prose bg-amber-50 dark:bg-amber-900/10 p-4 rounded-lg text-sm text-amber-800 dark:text-amber-200 border border-amber-200 dark:border-amber-800 my-6">
+💡 <strong>两套系统的关系：</strong> 默认配置下，systemd 日志既写入 Journal（<code>journalctl</code> 可查），也通过 rsyslog 转发到 <code>/var/log/syslog</code>。<strong>排查时两个都要看</strong>：systemd 服务用 <code>journalctl -u 服务名</code>，攻击分析和流量统计用 <code>grep/awk</code> 处理文本文件。
+</div> <h3 class="article-h3">日志文件速查手册</h3> <div class="not-prose overflow-x-auto my-6 border border-slate-200 dark:border-slate-700 rounded-xl"> <table> <thead class="bg-slate-100 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-700"> <tr> <th class="px-4 py-3 text-left font-semibold text-slate-700 dark:text-slate-300 whitespace-nowrap">日志文件路径</th> <th class="px-4 py-3 text-left font-semibold text-slate-700 dark:text-slate-300 whitespace-nowrap">适用发行版</th> <th class="px-4 py-3 text-left font-semibold text-slate-700 dark:text-slate-300">记录内容</th> </tr> </thead> <tbody class="divide-y divide-slate-100 dark:divide-slate-700"> <tr class="hover:bg-slate-50 dark:hover:bg-slate-700/40 transition-colors"> <td class="px-4 py-3 font-mono text-xs text-pink-600 dark:text-pink-400 whitespace-nowrap">/var/log/syslog</td> <td class="px-4 py-3 text-xs text-slate-500 dark:text-slate-400 whitespace-nowrap">Debian/Ubuntu</td> <td class="px-4 py-3 text-xs text-slate-600 dark:text-slate-400">系统主日志，内核消息、服务启停、cron 执行记录</td> </tr><tr class="hover:bg-slate-50 dark:hover:bg-slate-700/40 transition-colors"> <td class="px-4 py-3 font-mono text-xs text-pink-600 dark:text-pink-400 whitespace-nowrap">/var/log/messages</td> <td class="px-4 py-3 text-xs text-slate-500 dark:text-slate-400 whitespace-nowrap">CentOS/RHEL</td> <td class="px-4 py-3 text-xs text-slate-600 dark:text-slate-400">等同于 syslog，系统综合日志</td> </tr><tr class="hover:bg-slate-50 dark:hover:bg-slate-700/40 transition-colors"> <td class="px-4 py-3 font-mono text-xs text-pink-600 dark:text-pink-400 whitespace-nowrap">/var/log/auth.log</td> <td class="px-4 py-3 text-xs text-slate-500 dark:text-slate-400 whitespace-nowrap">Debian/Ubuntu</td> <td class="px-4 py-3 text-xs text-slate-600 dark:text-slate-400">所有认证事件：SSH 登录、sudo、PAM（排查入侵首选）</td> </tr><tr class="hover:bg-slate-50 dark:hover:bg-slate-700/40 transition-colors"> <td class="px-4 py-3 font-mono text-xs text-pink-600 dark:text-pink-400 whitespace-nowrap">/var/log/secure</td> <td class="px-4 py-3 text-xs text-slate-500 dark:text-slate-400 whitespace-nowrap">CentOS/RHEL</td> <td class="px-4 py-3 text-xs text-slate-600 dark:text-slate-400">等同于 auth.log</td> </tr><tr class="hover:bg-slate-50 dark:hover:bg-slate-700/40 transition-colors"> <td class="px-4 py-3 font-mono text-xs text-pink-600 dark:text-pink-400 whitespace-nowrap">/var/log/kern.log</td> <td class="px-4 py-3 text-xs text-slate-500 dark:text-slate-400 whitespace-nowrap">通用</td> <td class="px-4 py-3 text-xs text-slate-600 dark:text-slate-400">内核消息：硬件错误、驱动崩溃、OOM killer 触发记录</td> </tr><tr class="hover:bg-slate-50 dark:hover:bg-slate-700/40 transition-colors"> <td class="px-4 py-3 font-mono text-xs text-pink-600 dark:text-pink-400 whitespace-nowrap">/var/log/dmesg</td> <td class="px-4 py-3 text-xs text-slate-500 dark:text-slate-400 whitespace-nowrap">通用</td> <td class="px-4 py-3 text-xs text-slate-600 dark:text-slate-400">系统启动时的内核环形缓冲区，用 dmesg 命令读取</td> </tr><tr class="hover:bg-slate-50 dark:hover:bg-slate-700/40 transition-colors"> <td class="px-4 py-3 font-mono text-xs text-pink-600 dark:text-pink-400 whitespace-nowrap">/var/log/boot.log</td> <td class="px-4 py-3 text-xs text-slate-500 dark:text-slate-400 whitespace-nowrap">通用</td> <td class="px-4 py-3 text-xs text-slate-600 dark:text-slate-400">系统启动过程中各服务的启动状态</td> </tr><tr class="hover:bg-slate-50 dark:hover:bg-slate-700/40 transition-colors"> <td class="px-4 py-3 font-mono text-xs text-pink-600 dark:text-pink-400 whitespace-nowrap">/var/log/dpkg.log</td> <td class="px-4 py-3 text-xs text-slate-500 dark:text-slate-400 whitespace-nowrap">Debian/Ubuntu</td> <td class="px-4 py-3 text-xs text-slate-600 dark:text-slate-400">apt/dpkg 软件包安装、升级、删除的完整记录</td> </tr><tr class="hover:bg-slate-50 dark:hover:bg-slate-700/40 transition-colors"> <td class="px-4 py-3 font-mono text-xs text-pink-600 dark:text-pink-400 whitespace-nowrap">/var/log/nginx/access.log</td> <td class="px-4 py-3 text-xs text-slate-500 dark:text-slate-400 whitespace-nowrap">Nginx</td> <td class="px-4 py-3 text-xs text-slate-600 dark:text-slate-400">每一条 HTTP 请求记录：IP、时间、路径、状态码、耗时</td> </tr><tr class="hover:bg-slate-50 dark:hover:bg-slate-700/40 transition-colors"> <td class="px-4 py-3 font-mono text-xs text-pink-600 dark:text-pink-400 whitespace-nowrap">/var/log/nginx/error.log</td> <td class="px-4 py-3 text-xs text-slate-500 dark:text-slate-400 whitespace-nowrap">Nginx</td> <td class="px-4 py-3 text-xs text-slate-600 dark:text-slate-400">Nginx 错误与警告：502、403、配置问题等</td> </tr><tr class="hover:bg-slate-50 dark:hover:bg-slate-700/40 transition-colors"> <td class="px-4 py-3 font-mono text-xs text-pink-600 dark:text-pink-400 whitespace-nowrap">/var/log/mysql/error.log</td> <td class="px-4 py-3 text-xs text-slate-500 dark:text-slate-400 whitespace-nowrap">MySQL</td> <td class="px-4 py-3 text-xs text-slate-600 dark:text-slate-400">MySQL 启动错误、崩溃恢复、连接拒绝等</td> </tr><tr class="hover:bg-slate-50 dark:hover:bg-slate-700/40 transition-colors"> <td class="px-4 py-3 font-mono text-xs text-pink-600 dark:text-pink-400 whitespace-nowrap">/var/log/fail2ban.log</td> <td class="px-4 py-3 text-xs text-slate-500 dark:text-slate-400 whitespace-nowrap">Fail2ban</td> <td class="px-4 py-3 text-xs text-slate-600 dark:text-slate-400">Fail2ban 触发封禁的 IP 和 jail 名称记录</td> </tr> </tbody> </table> </div> <h2 id="journalctl" class="article-h2"> <span class="text-3xl">📔</span> journalctl：systemd 统一日志中心
+</h2> <p><code>journalctl</code> 是查询 systemd Journal 的核心命令。排查服务问题时，<strong>它应该是您打开的第一个工具</strong>——特别是 <code>journalctl -b -1 -p err</code>，这是排查意外重启后的首选命令。</p> <div class="not-prose my-6"> <div class="flex items-center gap-2 mb-2 px-1"> <span class="w-3 h-3 rounded-full bg-red-500"></span> <span class="w-3 h-3 rounded-full bg-yellow-500"></span> <span class="w-3 h-3 rounded-full bg-green-500"></span> <span class="text-xs text-slate-500 ml-2 font-mono">journalctl 完整速查</span> </div> <pre class="bg-[#0f172a] p-6 rounded-xl border border-slate-700 shadow-md max-w-full overflow-x-auto">  <code class="font-mono text-sm text-green-400"># ── 基础查看 ────────────────────────────────────────────────────────────────
+journalctl                          # 全部日志（从最旧开始，按 q 退出）
+journalctl -r                       # 倒序显示（最新在最前，排查时最常用）
+journalctl -f                       # 实时追踪（类似 tail -f，Ctrl+C 退出）
+journalctl -n 100                   # 仅显示最近 100 行
+journalctl --no-pager               # 不分页，直接输出（方便管道处理）
+
+# ── 按服务过滤 ──────────────────────────────────────────────────────────────
+journalctl -u nginx                 # 只看 nginx 服务的日志
+journalctl -u nginx -u mysql        # 同时查看 nginx 和 mysql
+journalctl -u nginx -f              # 实时追踪 nginx 日志
+journalctl -u nginx --since today   # 今天的 nginx 日志
+
+# ── 按时间过滤 ──────────────────────────────────────────────────────────────
+journalctl --since "2026-03-16 08:00:00"
+journalctl --since "2026-03-16 08:00" --until "2026-03-16 10:00"
+journalctl --since "1 hour ago"
+journalctl --since yesterday
+
+# ── 按优先级过滤（0=emerg 1=alert 2=crit 3=err 4=warn 5=notice 6=info 7=debug）
+journalctl -p err                   # 只看错误及以上级别
+journalctl -p warning -u nginx      # nginx 的警告及以上
+journalctl -p 0..3                  # emerg 到 err 级别
+
+# ── 查看上次启动日志（排查死机/重启原因）──────────────────────────────────
+journalctl -b                       # 本次启动的所有日志
+journalctl -b -1                    # 上一次启动的日志
+journalctl -b -1 -p err             # 上次启动中的错误日志（排查崩溃首选）
+journalctl --list-boots             # 列出所有可查询的启动记录
+
+# ── 磁盘占用管理 ────────────────────────────────────────────────────────────
+journalctl --disk-usage             # 查看 journal 占用的磁盘空间
+journalctl --vacuum-time=30d        # 删除 30 天前的日志
+journalctl --vacuum-size=500M       # 将日志总量控制在 500MB 以内</code>
+</pre> </div> <div class="not-prose grid grid-cols-1 md:grid-cols-3 gap-4 my-6"> <div class="p-4 rounded-xl bg-red-50 dark:bg-red-900/10 border border border-red-200 dark:border-red-800"> <code class="text-xs font-mono block mb-1 break-all text-red-700 dark:text-red-300">journalctl -b -1 -p err</code> <div class="text-xs font-bold mb-1 text-red-900 dark:text-red-200">排查上次崩溃</div> <div class="text-xs text-red-700 dark:text-red-400">意外重启后第一个要跑的命令</div> </div><div class="p-4 rounded-xl bg-blue-50 dark:bg-blue-900/10 border border border-blue-200 dark:border-blue-800"> <code class="text-xs font-mono block mb-1 break-all text-blue-700 dark:text-blue-300">journalctl -u nginx -f</code> <div class="text-xs font-bold mb-1 text-blue-900 dark:text-blue-200">实时追踪服务</div> <div class="text-xs text-blue-700 dark:text-blue-400">服务异常时实时观察日志流</div> </div><div class="p-4 rounded-xl bg-green-50 dark:bg-green-900/10 border border border-green-200 dark:border-green-800"> <code class="text-xs font-mono block mb-1 break-all text-green-700 dark:text-green-300">journalctl --vacuum-time=30d</code> <div class="text-xs font-bold mb-1 text-green-900 dark:text-green-200">清理旧日志</div> <div class="text-xs text-green-700 dark:text-green-400">释放被 journal 占用的磁盘</div> </div> </div> <h2 id="system-logs" class="article-h2"> <span class="text-3xl">📁</span> 传统日志文件速查手册
+</h2> <p><code class="font-mono text-sm text-yellow-300">/var/log/</code> 下的传统文本日志在安全分析和攻击溯源方面依然不可替代——<code>grep</code>/<code>awk</code> 直接处理文本，速度极快且无需学习特殊工具。</p> <h3 class="article-h3">auth.log：排查 SSH 暴力破解与入侵</h3> <div class="not-prose my-4"> <div class="flex items-center gap-2 mb-2 px-1"> <span class="w-3 h-3 rounded-full bg-red-500"></span> <span class="w-3 h-3 rounded-full bg-yellow-500"></span> <span class="w-3 h-3 rounded-full bg-green-500"></span> <span class="text-xs text-slate-500 ml-2 font-mono">/var/log/auth.log 分析命令</span> </div> <pre class="bg-[#0f172a] p-6 rounded-xl border border-slate-700 shadow-md max-w-full overflow-x-auto">  <code class="font-mono text-sm text-green-400"># ── auth.log：排查 SSH 暴力破解与入侵 ────────────────────────────────────────
+
+# 查看最近的 SSH 认证失败记录
+grep "Failed password" /var/log/auth.log | tail -50
+
+# 统计攻击来源 IP（按攻击次数降序排列）
+grep "Failed password" /var/log/auth.log \
+  | awk '&#123;print $(NF-3)&#125;' \
+  | sort | uniq -c | sort -rn \
+  | head -20
+# 输出示例：
+#   3842 185.220.101.47    &lt;- Tor 出口节点，字典攻击
+#    127 45.33.32.156
+#     89 103.21.244.12
+
+# 查看成功登录记录（排查是否有未授权登录）
+grep "Accepted" /var/log/auth.log | tail -20
+
+# 查看 sudo 使用记录
+grep "sudo" /var/log/auth.log | grep "COMMAND" | tail -20
+
+# 实时监控认证日志
+tail -f /var/log/auth.log | grep --line-buffered "Failed\|Accepted\|Invalid"</code>
+</pre> </div> <div class="not-prose bg-red-50 dark:bg-red-900/10 p-5 rounded-xl border border-red-200 dark:border-red-800 my-6"> <h4 class="font-bold text-red-900 dark:text-red-200 mb-3 text-sm">🚨 真实攻击溯源示例</h4> <div class="bg-[#0f172a] p-4 rounded-lg overflow-x-auto"> <p class="text-slate-400 text-xs mb-2 font-mono"># 统计攻击来源 IP，发现异常：</p> <p class="text-slate-300 text-xs font-mono"> 3842 185.220.101.47 <span class="text-red-400"> ← Tor 出口节点，字典攻击 3842 次</span></p> <p class="text-slate-300 text-xs font-mono"> 127 45.33.32.156 <span class="text-orange-400"> ← Shodan 扫描器</span></p> <p class="text-slate-400 text-xs font-mono mt-3"># 查看成功登录记录（关键：确认无未授权登录）</p> <p class="text-slate-300 text-xs font-mono">Accepted <span class="text-green-400">publickey</span> for ubuntu from <span class="text-cyan-400">192.168.1.100</span> port 52341</p> <p class="text-slate-400 text-xs font-mono mt-1"># ✅ 只有自己的 IP 成功登录，3842 次攻击全部失败</p> </div> </div> <h3 class="article-h3">kern.log / dmesg：排查 OOM 与硬件错误</h3> <div class="not-prose my-4"> <div class="flex items-center gap-2 mb-2 px-1"> <span class="w-3 h-3 rounded-full bg-red-500"></span> <span class="w-3 h-3 rounded-full bg-yellow-500"></span> <span class="w-3 h-3 rounded-full bg-green-500"></span> <span class="text-xs text-slate-500 ml-2 font-mono">/var/log/kern.log + dmesg</span> </div> <pre class="bg-[#0f172a] p-6 rounded-xl border border-slate-700 shadow-md max-w-full overflow-x-auto">  <code class="font-mono text-sm text-orange-300"># ── kern.log：排查 OOM（内存不足杀进程）──────────────────────────────────────
+
+# 搜索 OOM killer 触发记录
+grep -i "oom\|out of memory\|kill process" /var/log/kern.log | tail -30
+# 或用 journalctl：
+journalctl -k | grep -i "oom\|out of memory" | tail -30
+
+# OOM 日志示例：
+# Mar 16 03:42:17 vps01 kernel: Out of memory: Kill process 12847 (php-fpm) score 892
+# Mar 16 03:42:17 vps01 kernel: Killed process 12847 (php-fpm) total-vm:524288kB, anon-rss:418764kB
+
+# 查看当前内存使用详情
+free -h
+# 查看各进程内存占用排行
+ps aux --sort=-%mem | head -15
+
+# ── dmesg：排查硬件错误 ──────────────────────────────────────────────────────
+dmesg -T                               # 显示带时间戳的内核消息
+dmesg -T | grep -i "error\|fail\|warn" | tail -30
+dmesg -T | grep -i "disk\|sda\|nvme"  # 排查磁盘 I/O 错误
+dmesg -T | grep -i "oom\|memory"       # 内存相关内核消息
+
+# ── 查看系统崩溃/重启原因 ──────────────────────────────────────────────────
+last reboot | head -10              # 最近的重启记录
+last -x | grep shutdown | head -5   # 最近的关机记录</code>
+</pre> </div> <h2 id="log-analysis-tools" class="article-h2"> <span class="text-3xl">🔬</span> 实战：awk/grep/sed/cut 日志分析四件套
+</h2> <p>这四个工具是 Linux 日志分析的核心利器，无需安装依赖，掌握它们能解决 90% 的日志分析需求：</p> <div class="not-prose grid grid-cols-1 md:grid-cols-2 gap-5 my-8"> <div class="bg-white dark:bg-slate-800 border rounded-xl overflow-hidden border border-blue-200 dark:border-blue-800"> <div class="px-5 py-4 border-b bg-blue-50 dark:bg-blue-900/10 border border-blue-200 dark:border-blue-800"> <div class="flex items-center gap-2 mb-1"> <span class="text-xl">🔍</span> <code class="font-bold text-base text-blue-900 dark:text-blue-200">grep</code> <span class="text-xs font-medium text-blue-600 dark:text-blue-400">关键词过滤</span> </div> <p class="text-xs m-0 text-blue-700 dark:text-blue-400">从大量日志中快速找到包含特定关键词的行，支持正则表达式。</p> </div> <div class="p-4 space-y-2"> <div class="bg-[#0f172a] rounded-lg px-3 py-2 overflow-x-auto"> <code class="text-xs font-mono text-green-400 block leading-relaxed whitespace-nowrap">grep "ERROR" /var/log/nginx/error.log</code> <span class="text-xs text-slate-500 whitespace-nowrap">找所有 ERROR 行</span> </div><div class="bg-[#0f172a] rounded-lg px-3 py-2 overflow-x-auto"> <code class="text-xs font-mono text-green-400 block leading-relaxed whitespace-nowrap">grep -v "GET /favicon" access.log</code> <span class="text-xs text-slate-500 whitespace-nowrap">-v 反向过滤（排除某类日志）</span> </div><div class="bg-[#0f172a] rounded-lg px-3 py-2 overflow-x-auto"> <code class="text-xs font-mono text-green-400 block leading-relaxed whitespace-nowrap">grep -c "Failed" auth.log</code> <span class="text-xs text-slate-500 whitespace-nowrap">-c 只统计匹配行数</span> </div><div class="bg-[#0f172a] rounded-lg px-3 py-2 overflow-x-auto"> <code class="text-xs font-mono text-green-400 block leading-relaxed whitespace-nowrap">grep -r "exception" /var/log/app/</code> <span class="text-xs text-slate-500 whitespace-nowrap">-r 递归搜索目录</span> </div><div class="bg-[#0f172a] rounded-lg px-3 py-2 overflow-x-auto"> <code class="text-xs font-mono text-green-400 block leading-relaxed whitespace-nowrap">grep -E "404|500|502" access.log</code> <span class="text-xs text-slate-500 whitespace-nowrap">-E 扩展正则，多关键词</span> </div> </div> </div><div class="bg-white dark:bg-slate-800 border rounded-xl overflow-hidden border border-purple-200 dark:border-purple-800"> <div class="px-5 py-4 border-b bg-purple-50 dark:bg-purple-900/10 border border-purple-200 dark:border-purple-800"> <div class="flex items-center gap-2 mb-1"> <span class="text-xl">✂️</span> <code class="font-bold text-base text-purple-900 dark:text-purple-200">awk</code> <span class="text-xs font-medium text-purple-600 dark:text-purple-400">字段提取与统计</span> </div> <p class="text-xs m-0 text-purple-700 dark:text-purple-400">按列提取字段，进行统计计数。Nginx 日志分析的核心工具。</p> </div> <div class="p-4 space-y-2"> <div class="bg-[#0f172a] rounded-lg px-3 py-2 overflow-x-auto"> <code class="text-xs font-mono text-green-400 block leading-relaxed whitespace-nowrap">awk '&#123;print $1&#125;' access.log</code> <span class="text-xs text-slate-500 whitespace-nowrap">打印第 1 列（IP 地址）</span> </div><div class="bg-[#0f172a] rounded-lg px-3 py-2 overflow-x-auto"> <code class="text-xs font-mono text-green-400 block leading-relaxed whitespace-nowrap">awk '&#123;print $9&#125;' access.log | sort | uniq -c</code> <span class="text-xs text-slate-500 whitespace-nowrap">统计状态码分布</span> </div><div class="bg-[#0f172a] rounded-lg px-3 py-2 overflow-x-auto"> <code class="text-xs font-mono text-green-400 block leading-relaxed whitespace-nowrap">awk '$9==502' access.log</code> <span class="text-xs text-slate-500 whitespace-nowrap">过滤状态码为 502 的行</span> </div><div class="bg-[#0f172a] rounded-lg px-3 py-2 overflow-x-auto"> <code class="text-xs font-mono text-green-400 block leading-relaxed whitespace-nowrap">awk '&#123;sum+=$10&#125; END&#123;print sum&#125;' access.log</code> <span class="text-xs text-slate-500 whitespace-nowrap">累加第 10 列（流量统计）</span> </div><div class="bg-[#0f172a] rounded-lg px-3 py-2 overflow-x-auto"> <code class="text-xs font-mono text-green-400 block leading-relaxed whitespace-nowrap">awk 'NR&gt;=100 && NR&lt;=200' access.log</code> <span class="text-xs text-slate-500 whitespace-nowrap">只打印第 100-200 行</span> </div> </div> </div><div class="bg-white dark:bg-slate-800 border rounded-xl overflow-hidden border border-green-200 dark:border-green-800"> <div class="px-5 py-4 border-b bg-green-50 dark:bg-green-900/10 border border-green-200 dark:border-green-800"> <div class="flex items-center gap-2 mb-1"> <span class="text-xl">✏️</span> <code class="font-bold text-base text-green-900 dark:text-green-200">sed</code> <span class="text-xs font-medium text-green-600 dark:text-green-400">文本替换与提取</span> </div> <p class="text-xs m-0 text-green-700 dark:text-green-400">流式文本编辑，常用于日志格式转换和敏感信息脱敏。</p> </div> <div class="p-4 space-y-2"> <div class="bg-[#0f172a] rounded-lg px-3 py-2 overflow-x-auto"> <code class="text-xs font-mono text-green-400 block leading-relaxed whitespace-nowrap">sed -n '100,200p' access.log</code> <span class="text-xs text-slate-500 whitespace-nowrap">-n + p：打印指定行范围</span> </div><div class="bg-[#0f172a] rounded-lg px-3 py-2 overflow-x-auto"> <code class="text-xs font-mono text-green-400 block leading-relaxed whitespace-nowrap">sed 's/password=[^ ]*/password=***/' auth.log</code> <span class="text-xs text-slate-500 whitespace-nowrap">脱敏密码字段</span> </div><div class="bg-[#0f172a] rounded-lg px-3 py-2 overflow-x-auto"> <code class="text-xs font-mono text-green-400 block leading-relaxed whitespace-nowrap">sed '/healthcheck/d' access.log</code> <span class="text-xs text-slate-500 whitespace-nowrap">删除含关键词的行</span> </div><div class="bg-[#0f172a] rounded-lg px-3 py-2 overflow-x-auto"> <code class="text-xs font-mono text-green-400 block leading-relaxed whitespace-nowrap">sed -n '/03:00/,/04:00/p' syslog</code> <span class="text-xs text-slate-500 whitespace-nowrap">提取时间范围内的日志</span> </div><div class="bg-[#0f172a] rounded-lg px-3 py-2 overflow-x-auto"> <code class="text-xs font-mono text-green-400 block leading-relaxed whitespace-nowrap">sed 's/\[.*\]//' error.log</code> <span class="text-xs text-slate-500 whitespace-nowrap">删除方括号内的时间戳</span> </div> </div> </div><div class="bg-white dark:bg-slate-800 border rounded-xl overflow-hidden border border-amber-200 dark:border-amber-800"> <div class="px-5 py-4 border-b bg-amber-50 dark:bg-amber-900/10 border border-amber-200 dark:border-amber-800"> <div class="flex items-center gap-2 mb-1"> <span class="text-xl">🗡️</span> <code class="font-bold text-base text-amber-900 dark:text-amber-200">cut</code> <span class="text-xs font-medium text-amber-600 dark:text-amber-400">按分隔符切列</span> </div> <p class="text-xs m-0 text-amber-700 dark:text-amber-400">按指定分隔符快速提取某一列，比 awk 简单直接。</p> </div> <div class="p-4 space-y-2"> <div class="bg-[#0f172a] rounded-lg px-3 py-2 overflow-x-auto"> <code class="text-xs font-mono text-green-400 block leading-relaxed whitespace-nowrap">cut -d' ' -f1 access.log</code> <span class="text-xs text-slate-500 whitespace-nowrap">-d 指定分隔符，-f 指定列号</span> </div><div class="bg-[#0f172a] rounded-lg px-3 py-2 overflow-x-auto"> <code class="text-xs font-mono text-green-400 block leading-relaxed whitespace-nowrap">cut -d'"' -f2 access.log</code> <span class="text-xs text-slate-500 whitespace-nowrap">提取引号内的请求行</span> </div><div class="bg-[#0f172a] rounded-lg px-3 py-2 overflow-x-auto"> <code class="text-xs font-mono text-green-400 block leading-relaxed whitespace-nowrap">cut -d':' -f1 /etc/passwd</code> <span class="text-xs text-slate-500 whitespace-nowrap">提取系统用户名列表</span> </div><div class="bg-[#0f172a] rounded-lg px-3 py-2 overflow-x-auto"> <code class="text-xs font-mono text-green-400 block leading-relaxed whitespace-nowrap">cut -c1-15 syslog</code> <span class="text-xs text-slate-500 whitespace-nowrap">-c 按字符位置，提取时间戳</span> </div><div class="bg-[#0f172a] rounded-lg px-3 py-2 overflow-x-auto"> <code class="text-xs font-mono text-green-400 block leading-relaxed whitespace-nowrap">cut -d' ' -f1,4,9 access.log</code> <span class="text-xs text-slate-500 whitespace-nowrap">同时提取第 1、4、9 列</span> </div> </div> </div> </div> <h2 id="nginx-logs" class="article-h2"> <span class="text-3xl">🌐</span> 实战：Nginx 日志深度分析
+</h2> <p>Nginx 访问日志是运维工作中频率最高的日志分析对象——网站变慢了、被攻击了、出现 502 了，第一个要看的都是它。</p> <h3 class="article-h3">理解 Nginx 日志格式</h3> <div class="not-prose my-4"> <div class="flex items-center gap-2 mb-2 px-1"> <span class="w-3 h-3 rounded-full bg-red-500"></span> <span class="w-3 h-3 rounded-full bg-yellow-500"></span> <span class="w-3 h-3 rounded-full bg-green-500"></span> <span class="text-xs text-slate-500 ml-2 font-mono">log_format 字段说明</span> </div> <pre class="bg-[#0f172a] p-6 rounded-xl border border-slate-700 shadow-md max-w-full overflow-x-auto">  <code class="font-mono text-sm text-slate-300"># Nginx 默认日志格式字段说明（/etc/nginx/nginx.conf 中 log_format）
+# 字段顺序：IP  -  用户  [时间]  "方法 路径 协议"  状态码  字节数  "Referer"  "UA"
+#
+# 示例行：
+# 185.220.101.47 - - [16/Mar/2026:03:42:17 +0000] "GET /wp-login.php HTTP/1.1" 404 162 "-" "Mozilla/5.0"
+# 103.21.244.12  - - [16/Mar/2026:03:42:19 +0000] "POST /xmlrpc.php HTTP/1.1" 403 144 "-" "python-requests/2.28"
+
+# ── 推荐开启 JSON 格式日志（更易于程序化分析）────────────────────────────────
+# 在 nginx.conf http&#123;&#125; 块中添加（注意 Astro 不解析此处，直接使用即可）：
+#
+# log_format json_combined escape=json
+#   '&#123;'
+#     '"time":"$time_iso8601",'
+#     '"remote_addr":"$remote_addr",'
+#     '"method":"$request_method",'
+#     '"uri":"$request_uri",'
+#     '"status":$status,'
+#     '"request_time":$request_time,'
+#     '"upstream_time":"$upstream_response_time"'
+#   '&#125;';
+# access_log /var/log/nginx/access.log json_combined;</code>
+</pre> </div> <h3 class="article-h3">access.log 常用分析命令</h3> <div class="not-prose my-4"> <div class="flex items-center gap-2 mb-2 px-1"> <span class="w-3 h-3 rounded-full bg-red-500"></span> <span class="w-3 h-3 rounded-full bg-yellow-500"></span> <span class="w-3 h-3 rounded-full bg-green-500"></span> <span class="text-xs text-slate-500 ml-2 font-mono">/var/log/nginx/access.log 分析</span> </div> <pre class="bg-[#0f172a] p-6 rounded-xl border border-slate-700 shadow-md max-w-full overflow-x-auto">  <code class="font-mono text-sm text-green-400"&gt;# ── Nginx access.log 常用分析命令 ──────────────────────────────────────────
+
+# 1. 统计访问量最高的 10 个 IP
+awk '&#123;print $1&#125;' /var/log/nginx/access.log \
+  | sort | uniq -c | sort -rn | head -10
+
+# 2. 统计访问最多的 URL（排除静态资源）
+awk '&#123;print $7&#125;' /var/log/nginx/access.log \
+  | grep -vE '\.(css|js|png|jpg|ico|woff)$' \
+  | sort | uniq -c | sort -rn | head -20
+
+# 3. 统计各 HTTP 状态码数量（判断服务整体健康）
+awk '&#123;print $9&#125;' /var/log/nginx/access.log \
+  | sort | uniq -c | sort -rn
+# 若 502 大量出现 -&gt; PHP-FPM/后端服务崩溃
+# 若 499 大量出现 -> 客户端主动断开（CC 攻击特征）
+
+# 4. 找出响应时间最慢的请求（需日志含 request_time 字段）
+awk '&#123;print $NF, $7&#125;' /var/log/nginx/access.log \
+  | sort -rn | head -20
+
+# 5. 统计某个 IP 今天的请求次数
+grep "^1.2.3.4 " /var/log/nginx/access.log | wc -l
+
+# 6. 实时监控 502 错误
+tail -f /var/log/nginx/access.log | grep --line-buffered " 502 "
+
+# 7. 分析某个被封 IP 都访问了哪些路径
+BANNED_IP="185.220.101.47"
+grep "^$&#123;BANNED_IP&#125; " /var/log/nginx/access.log \
+  | awk '&#123;print $7&#125;' | sort | uniq -c | sort -rn | head -20</code>
+</pre> </div> <div class="not-prose overflow-x-auto my-6 border border-slate-200 dark:border-slate-700 rounded-xl"> <table> <thead class="bg-slate-100 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-700"> <tr> <th class="px-4 py-3 text-left font-semibold text-slate-700 dark:text-slate-300 whitespace-nowrap">状态码</th> <th class="px-4 py-3 text-left font-semibold text-slate-700 dark:text-slate-300 whitespace-nowrap">含义</th> <th class="px-4 py-3 text-left font-semibold text-slate-700 dark:text-slate-300">大量出现时的排查方向</th> </tr> </thead> <tbody class="divide-y divide-slate-100 dark:divide-slate-700"> <tr class="hover:bg-slate-50 dark:hover:bg-slate-700/40 transition-colors"> <td class="px-4 py-3 font-mono font-bold text-xs text-pink-600 dark:text-pink-400 whitespace-nowrap">200</td> <td class="px-4 py-3 text-xs text-slate-600 dark:text-slate-400 whitespace-nowrap">成功</td> <td class="px-4 py-3 text-xs text-slate-600 dark:text-slate-400">正常，无需关注</td> </tr><tr class="hover:bg-slate-50 dark:hover:bg-slate-700/40 transition-colors"> <td class="px-4 py-3 font-mono font-bold text-xs text-pink-600 dark:text-pink-400 whitespace-nowrap">403</td> <td class="px-4 py-3 text-xs text-slate-600 dark:text-slate-400 whitespace-nowrap">禁止访问</td> <td class="px-4 py-3 text-xs text-slate-600 dark:text-slate-400">大量 403 到敏感路径 = 漏洞扫描，考虑 Fail2ban 封锁</td> </tr><tr class="hover:bg-slate-50 dark:hover:bg-slate-700/40 transition-colors"> <td class="px-4 py-3 font-mono font-bold text-xs text-pink-600 dark:text-pink-400 whitespace-nowrap">404</td> <td class="px-4 py-3 text-xs text-slate-600 dark:text-slate-400 whitespace-nowrap">未找到</td> <td class="px-4 py-3 text-xs text-slate-600 dark:text-slate-400">大量 404 到 wp-login.php 等 = 漏洞扫描</td> </tr><tr class="hover:bg-slate-50 dark:hover:bg-slate-700/40 transition-colors"> <td class="px-4 py-3 font-mono font-bold text-xs text-pink-600 dark:text-pink-400 whitespace-nowrap">499</td> <td class="px-4 py-3 text-xs text-slate-600 dark:text-slate-400 whitespace-nowrap">客户端主动断开</td> <td class="px-4 py-3 text-xs text-slate-600 dark:text-slate-400">大量 499 = CC 攻击特征，客户端发完请求立即断开</td> </tr><tr class="hover:bg-slate-50 dark:hover:bg-slate-700/40 transition-colors"> <td class="px-4 py-3 font-mono font-bold text-xs text-pink-600 dark:text-pink-400 whitespace-nowrap">502</td> <td class="px-4 py-3 text-xs text-slate-600 dark:text-slate-400 whitespace-nowrap">网关错误</td> <td class="px-4 py-3 text-xs text-slate-600 dark:text-slate-400">后端服务（PHP-FPM/应用）崩溃，查后端日志</td> </tr><tr class="hover:bg-slate-50 dark:hover:bg-slate-700/40 transition-colors"> <td class="px-4 py-3 font-mono font-bold text-xs text-pink-600 dark:text-pink-400 whitespace-nowrap">503</td> <td class="px-4 py-3 text-xs text-slate-600 dark:text-slate-400 whitespace-nowrap">服务不可用</td> <td class="px-4 py-3 text-xs text-slate-600 dark:text-slate-400">后端过载或全部失效，检查后端状态</td> </tr><tr class="hover:bg-slate-50 dark:hover:bg-slate-700/40 transition-colors"> <td class="px-4 py-3 font-mono font-bold text-xs text-pink-600 dark:text-pink-400 whitespace-nowrap">504</td> <td class="px-4 py-3 text-xs text-slate-600 dark:text-slate-400 whitespace-nowrap">网关超时</td> <td class="px-4 py-3 text-xs text-slate-600 dark:text-slate-400">后端响应太慢，检查慢查询或应用代码性能</td> </tr> </tbody> </table> </div> <h2 id="mysql-slow-query" class="article-h2"> <span class="text-3xl">🐢</span> 实战：MySQL 慢查询日志
+</h2> <p>数据库查询慢是导致网站响应迟缓的最常见原因之一，慢查询日志记录了每一条执行超过阈值时间的 SQL，以及扫描了多少行——通过它能精准定位缺少索引的问题查询。</p> <div class="not-prose my-6"> <div class="flex items-center gap-2 mb-2 px-1"> <span class="w-3 h-3 rounded-full bg-red-500"></span> <span class="w-3 h-3 rounded-full bg-yellow-500"></span> <span class="w-3 h-3 rounded-full bg-green-500"></span> <span class="text-xs text-slate-500 ml-2 font-mono">MySQL 慢查询日志配置与分析</span> </div> <pre class="bg-[#0f172a] p-6 rounded-xl border border-slate-700 shadow-md max-w-full overflow-x-auto">  <code class="font-mono text-sm text-yellow-300"&gt;# ── 开启 MySQL 慢查询日志（在线热开启，无需重启）────────────────────────────
+# 登录 MySQL 后执行：
+# SET GLOBAL slow_query_log = ON;
+# SET GLOBAL long_query_time = 1;                    -- 超过 1 秒记录
+# SET GLOBAL slow_query_log_file = '/var/log/mysql/slow.log';
+# SET GLOBAL log_queries_not_using_indexes = ON;     -- 记录未用索引的查询
+
+# 或在 /etc/mysql/mysql.conf.d/mysqld.cnf 中持久化：
+# [mysqld]
+# slow_query_log      = 1
+# slow_query_log_file = /var/log/mysql/slow.log
+# long_query_time     = 1
+# log_queries_not_using_indexes = 1
+
+# ── 分析慢查询日志 ──────────────────────────────────────────────────────────
+# 使用 mysqldumpslow（MySQL 官方自带工具）
+mysqldumpslow -s t -t 10 /var/log/mysql/slow.log
+# -s t  按总执行时间排序
+# -t 10 只显示 Top 10
+
+# 慢查询日志示例：
+# Time: 2026-03-16T03:42:17.123456Z
+# Query_time: 4.523891  Lock_time: 0.000102  Rows_sent: 1  Rows_examined: 2847361
+# SELECT * FROM orders WHERE user_id = 12345;
+# 扫描 284 万行只返回 1 行 -> 缺少 user_id 索引！
+
+# 用 pt-query-digest（分析更详细）
+apt install percona-toolkit -y
+pt-query-digest /var/log/mysql/slow.log | head -100</code>
+</pre> </div> <h2 id="troubleshooting" class="article-h2"> <span class="text-3xl">🚨</span> 五大高频故障排查全流程
+</h2> <p>以下是 VPS 运维中最常遇到的五类故障，每个都附有完整的排查命令序列——按顺序执行即可系统性定位问题根因：</p> <div class="not-prose bg-white dark:bg-slate-800 border-l-4 border-red-500 rounded-r-xl overflow-hidden my-8"> <div class="px-5 py-4 bg-red-50 dark:bg-red-900/10 flex items-center gap-3"> <span class="text-xl">💥</span> <div> <h4 class="font-bold text-red-900 dark:text-red-200">故障①：服务器突然重启 / OOM 内存爆炸</h4> <p class="text-xs text-red-700 dark:text-red-400 m-0">现象：VPS 突然断线，重连后 uptime 只有几分钟，不知道发生了什么</p> </div> </div> <div class="flex items-center gap-2 px-4 pt-3"> <span class="w-3 h-3 rounded-full bg-red-500"></span><span class="w-3 h-3 rounded-full bg-yellow-500"></span><span class="w-3 h-3 rounded-full bg-green-500"></span> <span class="text-xs text-slate-500 font-mono">排查命令序列</span> </div> <pre class="bg-[#0f172a] p-5 rounded-xl border border-slate-700 shadow-md max-w-full overflow-x-auto m-4">  <code class="font-mono text-sm text-slate-300"&gt;# 故障场景①：服务器突然重启，不知道原因
+
+# 步骤1：确认是否意外重启
+last reboot | head -5
+
+# 步骤2：查看上次启动前的最后日志
+journalctl -b -1 -p err --no-pager | tail -50
+# 关注：
+#   "Out of memory: Kill process"  -&gt; OOM，内存耗尽
+#   "Kernel panic"                 -&gt; 内核崩溃
+#   "EXT4-fs error"                -&gt; 磁盘文件系统损坏
+
+# 步骤3：若是 OOM，找出是哪个进程消耗了内存
+journalctl -b -1 -k | grep -i "oom\|killed process"
+# 示例输出：
+# kernel: Killed process 8472 (java) total-vm:4194304kB, anon-rss:3876000kB
+# -&gt; Java 进程用了约 3.8GB 物理内存后被 OOM killer 终止
+
+# 步骤4：防止下次 OOM
+# 策略A：为服务设置内存上限（在 systemd service 文件 [Service] 段中）：
+# MemoryMax=512M
+# MemorySwapMax=0
+
+# 策略B：增加 swap 空间
+fallocate -l 2G /swapfile
+chmod 600 /swapfile
+mkswap /swapfile
+swapon /swapfile
+echo '/swapfile none swap sw 0 0' &gt;> /etc/fstab</code>
+</pre> </div> <div class="not-prose bg-white dark:bg-slate-800 border-l-4 border-orange-500 rounded-r-xl overflow-hidden my-8"> <div class="px-5 py-4 bg-orange-50 dark:bg-orange-900/10 flex items-center gap-3"> <span class="text-xl">💿</span> <div> <h4 class="font-bold text-orange-900 dark:text-orange-200">故障②：磁盘空间耗尽，服务写入失败</h4> <p class="text-xs text-orange-700 dark:text-orange-400 m-0">现象：数据库写入失败、Nginx 无法记录日志、Docker 无法启动新容器</p> </div> </div> <div class="flex items-center gap-2 px-4 pt-3"> <span class="w-3 h-3 rounded-full bg-red-500"></span><span class="w-3 h-3 rounded-full bg-yellow-500"></span><span class="w-3 h-3 rounded-full bg-green-500"></span> <span class="text-xs text-slate-500 font-mono">排查命令序列</span> </div> <pre class="bg-[#0f172a] p-5 rounded-xl border border-slate-700 shadow-md max-w-full overflow-x-auto m-4">  <code class="font-mono text-sm text-orange-300"&gt;# 故障场景②：磁盘空间满了，服务写入失败
+
+# 步骤1：确认磁盘使用情况
+df -h
+
+# 步骤2：找出占用空间最大的目录
+du -sh /* 2&gt;/dev/null | sort -rh | head -15
+du -sh /var/log/* 2&gt;/dev/null | sort -rh | head -10
+
+# 步骤3：常见空间杀手与清理方法
+
+# A. 日志文件膨胀（最常见）
+ls -lh /var/log/nginx/*.log
+truncate -s 0 /var/log/nginx/access.log   # 清空但保留文件
+
+# B. apt 缓存堆积
+du -sh /var/cache/apt/
+apt clean && apt autoremove -y
+
+# C. Docker 垃圾
+docker system df
+docker system prune -af --volumes   # 危险！删除所有未使用镜像和数据卷
+
+# D. 旧内核（Ubuntu 常见）
+dpkg --list | grep linux-image
+apt autoremove --purge -y
+
+# E. 全局大文件查找（超过 100MB）
+find / -type f -size +100M 2>/dev/null | xargs ls -lh | sort -k5 -rh | head -20
+
+# 步骤4：df 有空间但 du 统计不到（已删除但被占用的文件）
+lsof | grep deleted | head -20
+systemctl restart nginx mysql   # 重启服务释放幽灵文件占用</code>
+</pre> </div> <div class="not-prose bg-white dark:bg-slate-800 border-l-4 border-purple-500 rounded-r-xl overflow-hidden my-8"> <div class="px-5 py-4 bg-purple-50 dark:bg-purple-900/10 flex items-center gap-3"> <span class="text-xl">🔐</span> <div> <h4 class="font-bold text-purple-900 dark:text-purple-200">故障③：SSH 无法连接，被锁在门外</h4> <p class="text-xs text-purple-700 dark:text-purple-400 m-0">现象：SSH 连接超时或被拒绝，服务器黑屏，不知道从何下手</p> </div> </div> <div class="flex items-center gap-2 px-4 pt-3"> <span class="w-3 h-3 rounded-full bg-red-500"></span><span class="w-3 h-3 rounded-full bg-yellow-500"></span><span class="w-3 h-3 rounded-full bg-green-500"></span> <span class="text-xs text-slate-500 font-mono">排查命令序列</span> </div> <pre class="bg-[#0f172a] p-5 rounded-xl border border-slate-700 shadow-md max-w-full overflow-x-auto m-4">  <code class="font-mono text-sm text-purple-300"># 故障场景③：SSH 无法连接，排查与恢复
+
+# ── 诊断阶段（从本地机器执行）───────────────────────────────────────────────
+
+# 测试1：服务器是否在线
+ping -c 5 服务器IP
+
+# 测试2：SSH 端口是否开放
+nc -zv 服务器IP 22
+
+# 测试3：SSH 连接详细调试
+ssh -vvv user@服务器IP -p 22
+
+# ── 常见原因与解决（通过 VPS 控制台 VNC/Console 操作）───────────────────────
+
+# 原因A：防火墙误封 SSH 端口
+ufw allow 22/tcp && ufw reload
+# 或：iptables -I INPUT -p tcp --dport 22 -j ACCEPT
+
+# 原因B：Fail2ban 误封了您的 IP
+fail2ban-client status sshd                    # 查看被封 IP 列表
+fail2ban-client set sshd unbanip 您的IP        # 解封
+
+# 原因C：SSH 服务崩溃
+systemctl status sshd
+systemctl restart sshd
+journalctl -u sshd -n 50
+
+# 原因D：磁盘满导致 sshd 无法写入 pid 文件
+# 先清理磁盘（见故障②），再重启 sshd
+
+# ── 预防措施 ────────────────────────────────────────────────────────────────
+# 修改防火墙前先设置自动回滚保险：
+echo "ufw disable" | at now + 5 minutes
+# 5 分钟后自动关闭 UFW，确保不会永久锁死</code>
+</pre> </div> <div class="not-prose bg-white dark:bg-slate-800 border-l-4 border-amber-500 rounded-r-xl overflow-hidden my-8"> <div class="px-5 py-4 bg-amber-50 dark:bg-amber-900/10 flex items-center gap-3"> <span class="text-xl">⚠️</span> <div> <h4 class="font-bold text-amber-900 dark:text-amber-200">故障④：网站出现 502 Bad Gateway</h4> <p class="text-xs text-amber-700 dark:text-amber-400 m-0">现象：访问网站显示 502，Nginx 在运行但网页打不开</p> </div> </div> <div class="flex items-center gap-2 px-4 pt-3"> <span class="w-3 h-3 rounded-full bg-red-500"></span><span class="w-3 h-3 rounded-full bg-yellow-500"></span><span class="w-3 h-3 rounded-full bg-green-500"></span> <span class="text-xs text-slate-500 font-mono">排查命令序列</span> </div> <pre class="bg-[#0f172a] p-5 rounded-xl border border-slate-700 shadow-md max-w-full overflow-x-auto m-4">  <code class="font-mono text-sm text-amber-300"&gt;# 故障场景④：网站出现 502 Bad Gateway
+
+# 步骤1：确认 Nginx 是否在运行
+systemctl status nginx
+
+# 步骤2：查看 Nginx error.log（502 的直接原因）
+tail -50 /var/log/nginx/error.log
+# 常见错误：
+#   "connect() failed (111: Connection refused)"    -&gt; 后端服务没在监听
+#   "no live upstreams while connecting"            -&gt; 所有 upstream 都挂了
+#   "upstream timed out (110: Connection timed out)"-> 后端响应超时
+
+# 步骤3：检查后端服务状态
+systemctl status php8.3-fpm
+journalctl -u php8.3-fpm -n 30 --no-pager
+
+# 步骤4：确认后端端口是否在监听
+ss -tlnp | grep ':9000'   # PHP-FPM 默认端口
+ss -tlnp | grep ':3000'   # Node.js 常见端口
+
+# 步骤5：检查系统资源（可能是 OOM 触发了 PHP-FPM 被杀）
+free -h && journalctl -k | grep -i "oom" | tail -10</code>
+</pre> </div> <div class="not-prose bg-white dark:bg-slate-800 border-l-4 border-cyan-500 rounded-r-xl overflow-hidden my-8"> <div class="px-5 py-4 bg-cyan-50 dark:bg-cyan-900/10 flex items-center gap-3"> <span class="text-xl">🔥</span> <div> <h4 class="font-bold text-cyan-900 dark:text-cyan-200">故障⑤：CPU 突然飙升至 100%</h4> <p class="text-xs text-cyan-700 dark:text-cyan-400 m-0">现象：服务器响应极慢，SSH 卡顿，top 显示 CPU 接近满载</p> </div> </div> <div class="flex items-center gap-2 px-4 pt-3"> <span class="w-3 h-3 rounded-full bg-red-500"></span><span class="w-3 h-3 rounded-full bg-yellow-500"></span><span class="w-3 h-3 rounded-full bg-green-500"></span> <span class="text-xs text-slate-500 font-mono">排查命令序列</span> </div> <pre class="bg-[#0f172a] p-5 rounded-xl border border-slate-700 shadow-md max-w-full overflow-x-auto m-4">  <code class="font-mono text-sm text-cyan-300"># 故障场景⑤：CPU 突然飙升至 100%
+
+# 步骤1：快速定位占用 CPU 最多的进程
+top -b -n 1 | head -20
+# 或：
+ps aux --sort=-%cpu | head -15
+
+# 步骤2：查看该进程在做什么（以 PID 12345 为例）
+ls -la /proc/12345/fd            # 打开的文件描述符
+cat /proc/12345/cmdline | tr '\0' ' '  # 完整启动命令
+
+# 步骤3：若是 Nginx worker 占满 CPU（CC 攻击特征）
+tail -100 /var/log/nginx/access.log | awk '&#123;print $1&#125;' | sort | uniq -c | sort -rn | head -5
+# 找到攻击 IP 后立即封禁：
+ufw deny from 攻击IP
+
+# 步骤4：检查是否有挖矿程序（CPU 100% 且进程名可疑）
+ps aux | grep -v "\[" | sort -k3 -rn | head -10
+# 若发现陌生进程，检查其网络连接：
+ss -tlnp | grep PID
+netstat -anp | grep PID
+
+# 步骤5：检查 cron 任务是否触发高负载
+crontab -l
+cat /etc/cron.d/*</code>
+</pre> </div> <h2 id="visual-tools" class="article-h2"> <span class="text-3xl">📊</span> 进阶：GoAccess 与 lnav 可视化工具
+</h2> <p>纯命令行分析功能强但不直观。GoAccess 提供流量全局概览，lnav 提供跨文件交互式排查——两者互补，覆盖不同场景：</p> <div class="not-prose grid grid-cols-1 md:grid-cols-2 gap-5 my-6"> <div class="p-5 bg-green-50 dark:bg-green-900/10 border border-green-200 dark:border-green-800 rounded-xl"> <div class="flex items-center gap-2 mb-2"> <span class="text-xl">📈</span> <h4 class="font-bold text-green-900 dark:text-green-200">GoAccess</h4> </div> <p class="text-xs text-green-800 dark:text-green-300 m-0 leading-relaxed">实时 Nginx/Apache <strong>流量可视化仪表板</strong>，支持终端 TUI 和独立 HTML 报告。能直观看到访客地图、Top URL、Top IP、状态码分布，无需搭建 ELK 等复杂系统。</p> </div> <div class="p-5 bg-blue-50 dark:bg-blue-900/10 border border-blue-200 dark:border-blue-800 rounded-xl"> <div class="flex items-center gap-2 mb-2"> <span class="text-xl">🔎</span> <h4 class="font-bold text-blue-900 dark:text-blue-200">lnav</h4> </div> <p class="text-xs text-blue-800 dark:text-blue-300 m-0 leading-relaxed"><strong>交互式多文件日志浏览器</strong>，自动按时间合并多个日志、高亮错误行、支持正则搜索和 SQL 查询。排查跨服务的复杂故障极为高效。</p> </div> </div> <h3 class="article-h3">GoAccess 安装与使用</h3> <div class="not-prose my-4"> <div class="flex items-center gap-2 mb-2 px-1"> <span class="w-3 h-3 rounded-full bg-red-500"></span><span class="w-3 h-3 rounded-full bg-yellow-500"></span><span class="w-3 h-3 rounded-full bg-green-500"></span> <span class="text-xs text-slate-500 ml-2 font-mono">GoAccess</span> </div> <pre class="bg-[#0f172a] p-6 rounded-xl border border-slate-700 shadow-md max-w-full overflow-x-auto">  <code class="font-mono text-sm text-green-400"># ── GoAccess：Nginx 日志实时可视化仪表板 ──────────────────────────────────
+
+# 安装（Ubuntu/Debian）
+apt install goaccess -y
+
+# 终端实时查看（TUI 模式）
+goaccess /var/log/nginx/access.log --log-format=COMBINED
+
+# 生成独立 HTML 报告
+goaccess /var/log/nginx/access.log \
+  --log-format=COMBINED \
+  -o /tmp/nginx-report.html
+# scp 到本地查看：scp user@服务器IP:/tmp/nginx-report.html ~/Desktop/
+
+# 分析历史压缩日志（支持通配符合并分析）
+zcat /var/log/nginx/access.log.*.gz | \
+  goaccess - --log-format=COMBINED -o /tmp/history-report.html
+
+# 常用面板（终端模式按数字键切换）：
+#   1 - 访客统计（Unique Visitors）
+#   2 - 请求路径（Requested Files）
+#   4 - 404 错误（Not Found）
+#   5 - 来源国家（GeoLocation）
+#   8 - 时间分布（Visit Time）</code>
+</pre> </div> <h3 class="article-h3">lnav 安装与使用</h3> <div class="not-prose my-4"> <div class="flex items-center gap-2 mb-2 px-1"> <span class="w-3 h-3 rounded-full bg-red-500"></span><span class="w-3 h-3 rounded-full bg-yellow-500"></span><span class="w-3 h-3 rounded-full bg-green-500"></span> <span class="text-xs text-slate-500 ml-2 font-mono">lnav</span> </div> <pre class="bg-[#0f172a] p-6 rounded-xl border border-slate-700 shadow-md max-w-full overflow-x-auto">  <code class="font-mono text-sm text-cyan-300"># ── lnav：交互式多文件日志浏览器 ──────────────────────────────────────────
+
+# 安装
+apt install lnav -y
+
+# 同时查看多个日志文件（按时间交错合并显示）
+lnav /var/log/auth.log /var/log/syslog /var/log/nginx/error.log
+
+# 打开 systemd journal
+lnav /var/log/journal/
+
+# ── lnav 内部快捷键 ──────────────────────────────────────────────────────────
+# /pattern    正则搜索
+# n / N       下一个/上一个匹配
+# e / E       跳到下一个/上一个错误行（自动识别 ERROR/WARN）
+# q           退出
+# TAB         切换文件面板
+# :           打开命令模式（可执行 SQL 查询！）
+
+# lnav SQL 查询示例（: 提示符后输入）：
+# SELECT cs_ip, count(*) as cnt FROM access_log GROUP BY cs_ip ORDER BY cnt DESC LIMIT 10;
+# SELECT * FROM syslog WHERE log_level = 'error' ORDER BY log_time DESC LIMIT 50;</code>
+</pre> </div> <h2 id="centralized-logging" class="article-h2"> <span class="text-3xl">🏗️</span> 进阶：rsyslog 集中式日志汇聚
+</h2> <p>当您管理多台 VPS 时，逐台 SSH 查日志效率极低。通过 rsyslog 将所有服务器的日志汇聚到一台"日志中心"，可以在一处搜索全部机器的历史记录。</p> <div class="not-prose my-4"> <div class="flex items-center gap-2 mb-2 px-1"> <span class="w-3 h-3 rounded-full bg-red-500"></span><span class="w-3 h-3 rounded-full bg-yellow-500"></span><span class="w-3 h-3 rounded-full bg-green-500"></span> <span class="text-xs text-slate-500 ml-2 font-mono">/etc/rsyslog.conf（日志汇聚服务端）</span> </div> <pre class="bg-[#0f172a] p-6 rounded-xl border border-slate-700 shadow-md max-w-full overflow-x-auto">  <code class="font-mono text-sm text-slate-300"># ── rsyslog 服务端配置（日志汇聚中心）────────────────────────────────────
+
+# 编辑 /etc/rsyslog.conf，开启 TCP 监听（比 UDP 更可靠）：
+# module(load="imtcp")
+# input(type="imtcp" port="514")
+
+# 按来源主机分目录存储日志（/etc/rsyslog.d/remote.conf）：
+# template(name="RemoteLogs" type="string"
+#   string="/var/log/remote/%HOSTNAME%/%PROGRAMNAME%.log")
+# *.* ?RemoteLogs
+
+# 重启服务并开放端口
+systemctl restart rsyslog
+ufw allow 514/tcp</code>
+</pre> </div> <div class="not-prose my-4"> <div class="flex items-center gap-2 mb-2 px-1"> <span class="w-3 h-3 rounded-full bg-red-500"></span><span class="w-3 h-3 rounded-full bg-yellow-500"></span><span class="w-3 h-3 rounded-full bg-green-500"></span> <span class="text-xs text-slate-500 ml-2 font-mono">/etc/rsyslog.conf（各 VPS 节点客户端）</span> </div> <pre class="bg-[#0f172a] p-6 rounded-xl border border-slate-700 shadow-md max-w-full overflow-x-auto">  <code class="font-mono text-sm text-yellow-300"># ── rsyslog 客户端配置（各 VPS 节点）──────────────────────────────────────
+# 在 /etc/rsyslog.conf 末尾添加（将 LOG_SERVER_IP 替换为日志服务器 IP）：
+
+# TCP 转发（推荐，不丢日志）：
+# *.* @@LOG_SERVER_IP:514
+
+# 重启使配置生效
+systemctl restart rsyslog
+
+# 验证：在日志服务器上查看是否收到客户端日志
+# tail -f /var/log/remote/client-hostname/syslog.log</code>
+</pre> </div> <div class="not-prose overflow-x-auto my-6 border border-slate-200 dark:border-slate-700 rounded-xl"> <table> <thead class="bg-slate-100 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-700"> <tr> <th class="px-4 py-3 text-left font-semibold text-slate-700 dark:text-slate-300 whitespace-nowrap">方案</th> <th class="px-4 py-3 text-left font-semibold text-slate-700 dark:text-slate-300 whitespace-nowrap">复杂度</th> <th class="px-4 py-3 text-left font-semibold text-slate-700 dark:text-slate-300">搜索能力</th> <th class="px-4 py-3 text-left font-semibold text-slate-700 dark:text-slate-300 whitespace-nowrap">适用规模</th> </tr> </thead> <tbody class="divide-y divide-slate-100 dark:divide-slate-700"> <tr class="hover:bg-slate-50 dark:hover:bg-slate-700/40 transition-colors"> <td class="px-4 py-3 font-medium text-xs text-slate-700 dark:text-slate-300 whitespace-nowrap">rsyslog 转发</td> <td class="px-4 py-3 text-xs text-slate-500 dark:text-slate-400 whitespace-nowrap">⭐ 极简</td> <td class="px-4 py-3 text-xs text-slate-500 dark:text-slate-400">grep/awk 文本搜索</td> <td class="px-4 py-3 text-xs text-slate-500 dark:text-slate-400 whitespace-nowrap">1-10 台</td> </tr><tr class="hover:bg-slate-50 dark:hover:bg-slate-700/40 transition-colors"> <td class="px-4 py-3 font-medium text-xs text-slate-700 dark:text-slate-300 whitespace-nowrap">Loki + Grafana</td> <td class="px-4 py-3 text-xs text-slate-500 dark:text-slate-400 whitespace-nowrap">⭐⭐ 中等</td> <td class="px-4 py-3 text-xs text-slate-500 dark:text-slate-400">LogQL 标签查询，有 UI</td> <td class="px-4 py-3 text-xs text-slate-500 dark:text-slate-400 whitespace-nowrap">5-50 台</td> </tr><tr class="hover:bg-slate-50 dark:hover:bg-slate-700/40 transition-colors"> <td class="px-4 py-3 font-medium text-xs text-slate-700 dark:text-slate-300 whitespace-nowrap">Graylog</td> <td class="px-4 py-3 text-xs text-slate-500 dark:text-slate-400 whitespace-nowrap">⭐⭐⭐ 较复杂</td> <td class="px-4 py-3 text-xs text-slate-500 dark:text-slate-400">全文搜索，告警集成</td> <td class="px-4 py-3 text-xs text-slate-500 dark:text-slate-400 whitespace-nowrap">10-100 台</td> </tr><tr class="hover:bg-slate-50 dark:hover:bg-slate-700/40 transition-colors"> <td class="px-4 py-3 font-medium text-xs text-slate-700 dark:text-slate-300 whitespace-nowrap">ELK Stack</td> <td class="px-4 py-3 text-xs text-slate-500 dark:text-slate-400 whitespace-nowrap">⭐⭐⭐⭐ 复杂</td> <td class="px-4 py-3 text-xs text-slate-500 dark:text-slate-400">全文索引，Kibana 可视化</td> <td class="px-4 py-3 text-xs text-slate-500 dark:text-slate-400 whitespace-nowrap">50 台以上</td> </tr> </tbody> </table> <p class="text-xs text-slate-500 dark:text-slate-400 px-4 py-3 bg-slate-50 dark:bg-slate-900 border-t border-slate-200 dark:border-slate-700">对于 1-5 台 VPS 的个人站长，rsyslog 是零成本、零运维的最优解。</p> </div> <h2 id="faq" class="article-h2"><span class="text-3xl">❓</span> 常见问题解答</h2> <div class="not-prose space-y-4 my-8"> <details class="group bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl p-6 hover:shadow-md transition-all"> <summary class="font-bold text-slate-900 dark:text-white cursor-pointer flex items-center justify-between gap-4"> <span>journalctl 和 /var/log/syslog 记录的内容一样吗？该看哪个？</span> <svg class="w-5 h-5 text-slate-400 flex-shrink-0 group-open:rotate-180 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg> </summary> <p class="text-sm text-slate-600 dark:text-slate-400 mt-4 leading-relaxed m-0">
+大部分内容相同，但不完全一样。默认配置下，systemd Journal 的日志会通过 rsyslog 转发写入 <code>/var/log/syslog</code>，因此高度重合。差别：Journal 额外记录了进程的完整元数据（PID、UID、cgroup），<code>syslog</code> 文本文件不含这些；某些服务直接写 stdout/stderr 且不经 syslog，只在 Journal 有记录；而应用程序（Nginx、MySQL）则直接写文本文件，Journal 不含这些。<strong>推荐策略</strong>：排查 systemd 服务（Nginx、sshd）用 <code>journalctl -u 服务名</code>；分析攻击流量、统计日志用 <code>grep/awk</code> 处理文本文件。两者互补，不必选一。
+</p> </details> <details class="group bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl p-6 hover:shadow-md transition-all"> <summary class="font-bold text-slate-900 dark:text-white cursor-pointer flex items-center justify-between gap-4"> <span>/var/log/journal 占用大量磁盘空间，如何安全清理？</span> <svg class="w-5 h-5 text-slate-400 flex-shrink-0 group-open:rotate-180 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg> </summary> <p class="text-sm text-slate-600 dark:text-slate-400 mt-4 leading-relaxed m-0">
+先查占用：<code>journalctl --disk-usage</code>。清理方式：① 按时间：<code>journalctl --vacuum-time=30d</code>；② 按大小：<code>journalctl --vacuum-size=200M</code>；③ 永久限制：编辑 <code>/etc/systemd/journald.conf</code>，设置 <code>SystemMaxUse=200M</code> 和 <code>MaxRetentionSec=30day</code>，然后 <code>systemctl restart systemd-journald</code>。<code>--vacuum</code> 只删除已关闭的归档，不影响当前写入中的日志，完全安全。对内存有限的 VPS，推荐将 SystemMaxUse 设为 100-200MB。
+</p> </details> <details class="group bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl p-6 hover:shadow-md transition-all"> <summary class="font-bold text-slate-900 dark:text-white cursor-pointer flex items-center justify-between gap-4"> <span>如何判断 auth.log 里的 "Accepted" 是合法登录还是已被入侵？</span> <svg class="w-5 h-5 text-slate-400 flex-shrink-0 group-open:rotate-180 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg> </summary> <p class="text-sm text-slate-600 dark:text-slate-400 mt-4 leading-relaxed m-0">
+排查步骤：① <code>grep "Accepted" /var/log/auth.log</code>，重点关注来源 IP 是否是您自己的；② <code>last | head -20</code> 查看最近登录记录含时间和 IP；③ 若已开启密钥认证（PasswordAuthentication no），出现 <code>Accepted publickey</code> 的陌生 IP 意味着该 IP 拥有您的私钥，需立即轮换密钥并强制所有会话下线（<code>pkill -u 用户名 sshd</code>）；④ <code>grep "Accepted password"</code> 若看到密码登录成功且您已禁用密码认证，说明配置未生效，立即执行 <code>sshd -T | grep passwordauthentication</code> 验证。
+</p> </details> <details class="group bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl p-6 hover:shadow-md transition-all"> <summary class="font-bold text-slate-900 dark:text-white cursor-pointer flex items-center justify-between gap-4"> <span>Nginx error.log 大量出现 "no live upstreams"，如何彻底解决？</span> <svg class="w-5 h-5 text-slate-400 flex-shrink-0 group-open:rotate-180 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg> </summary> <p class="text-sm text-slate-600 dark:text-slate-400 mt-4 leading-relaxed m-0">
+排查路径：① 确认后端服务状态：<code>systemctl status php8.3-fpm</code>，若停止重启即可；② 确认监听端口：<code>ss -tlnp | grep :9000</code>，确认 upstream 配置的地址端口与实际一致；③ 若用 Unix Socket（如 <code>/run/php/php8.3-fpm.sock</code>），确认 socket 文件存在且权限正确；④ 查 PHP-FPM 日志：<code>journalctl -u php8.3-fpm -n 50</code>，常见原因：OOM 触发进程被杀、<code>pm.max_children</code> 过小导致进程耗尽。<strong>根治</strong>：根据可用内存合理设置 <code>pm.max_children</code>（每个 PHP worker 约 50-80MB），并用 Systemd <code>MemoryMax</code> 限制上限。
+</p> </details> <details class="group bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl p-6 hover:shadow-md transition-all"> <summary class="font-bold text-slate-900 dark:text-white cursor-pointer flex items-center justify-between gap-4"> <span>dmesg 出现磁盘 I/O 错误，是硬盘要坏了吗？如何判断？</span> <svg class="w-5 h-5 text-slate-400 flex-shrink-0 group-open:rotate-180 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg> </summary> <p class="text-sm text-slate-600 dark:text-slate-400 mt-4 leading-relaxed m-0">
+不同错误含义不同：<code>Buffer I/O error on device</code> 可能是坏道或控制器问题；<code>EXT4-fs error</code> 是文件系统损坏，通常由突然断电引发；<code>SCSI error: return code = 0x08000002</code> 是 SCSI 控制器超时，VPS 上常见，可能是虚拟化平台共享存储问题而非物理磁盘坏。<strong>诊断</strong>：<code>smartctl -a /dev/sda</code>（需安装 smartmontools）查看 SMART 数据，重点看 Reallocated_Sector_Ct（坏扇区重分配数，非零则有坏道）和 Current_Pending_Sector。若在 VPS 上出现 I/O 错误，<strong>立即做全量备份</strong>，然后联系商家迁移，不要等待。
+</p> </details> <details class="group bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl p-6 hover:shadow-md transition-all"> <summary class="font-bold text-slate-900 dark:text-white cursor-pointer flex items-center justify-between gap-4"> <span>truncate 清空 Nginx 日志后会影响正在运行的 Nginx 吗？</span> <svg class="w-5 h-5 text-slate-400 flex-shrink-0 group-open:rotate-180 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg> </summary> <p class="text-sm text-slate-600 dark:text-slate-400 mt-4 leading-relaxed m-0"> <code>truncate -s 0 /var/log/nginx/access.log</code> <strong>不会影响正在运行的 Nginx</strong>。truncate 只清空内容但不改变 inode，Nginx 持有的文件描述符仍然有效，会继续向该文件写入新日志。相比之下，<code>rm access.log</code> 会造成 Nginx 持续向已删除文件（"幽灵文件"）写入，<code>df</code> 显示磁盘空间不减少，直到 Nginx 重启才释放——这是常见的磁盘清理陷阱。<strong>最规范的方式</strong>是使用 logrotate，轮转后发送 USR1 信号让 Nginx 重新打开日志文件（见第 11 篇 automation-scripts 中的 logrotate 配置）。
+</p> </details> <details class="group bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl p-6 hover:shadow-md transition-all"> <summary class="font-bold text-slate-900 dark:text-white cursor-pointer flex items-center justify-between gap-4"> <span>GoAccess 生成的 HTML 报告放到网站上公开访问有没有安全风险？</span> <svg class="w-5 h-5 text-slate-400 flex-shrink-0 group-open:rotate-180 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg> </summary> <p class="text-sm text-slate-600 dark:text-slate-400 mt-4 leading-relaxed m-0">
+有明显隐私风险——报告含所有访客 IP 和访问路径，不应公开。推荐做法：① IP 白名单：Nginx 限制只有您自己的 IP 才能访问报告路径；② HTTP Basic Auth：为报告页面添加 <code>auth_basic</code> 密码保护；③ 最简单：输出到 <code>/tmp/</code>，用 <code>scp</code> 下载到本地查看，或通过 SSH 隧道（<code>ssh -L 8080:127.0.0.1:7890 server</code>）在本地安全访问。实时 WebSocket 模式绑定到 <code>127.0.0.1</code>，再用 SSH 端口转发访问是最安全的实时方案。
+</p> </details> <details class="group bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl p-6 hover:shadow-md transition-all"> <summary class="font-bold text-slate-900 dark:text-white cursor-pointer flex items-center justify-between gap-4"> <span>如何自动化日志分析，让异常主动通知我而不是手动去查？</span> <svg class="w-5 h-5 text-slate-400 flex-shrink-0 group-open:rotate-180 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg> </summary> <p class="text-sm text-slate-600 dark:text-slate-400 mt-4 leading-relaxed m-0">
+结合第 11 篇（automation-scripts）的 Webhook 通知函数，写 Cron 定时日志巡检脚本：① 每 5 分钟统计最近 5 分钟内的 502 数量，超过阈值推送企业微信告警；② 每分钟 <code>journalctl -k --since "1 min ago" | grep -i oom</code>，发现 OOM 立即告警；③ 每分钟监控 <code>auth.log</code> 中 "Accepted" 记录，来源 IP 不在白名单则立即推送。更完善的方案：部署 <strong>Grafana + Loki</strong>——Loki 是轻量级日志聚合系统，1GB 内存的 VPS 也能运行，通过告警规则实现分钟级异常检测并 Webhook 通知，比 ELK 轻量得多。
+</p> </details> <details class="group bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl p-6 hover:shadow-md transition-all"> <summary class="font-bold text-slate-900 dark:text-white cursor-pointer flex items-center justify-between gap-4"> <span>本篇学完后，下一步应该如何继续？与后续篇章有什么关联？</span> <svg class="w-5 h-5 text-slate-400 flex-shrink-0 group-open:rotate-180 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg> </summary> <p class="text-sm text-slate-600 dark:text-slate-400 mt-4 leading-relaxed m-0">
+按 30 篇路径，<strong>第 12 篇（本篇，logs-and-troubleshooting）→ 第 13 篇（server-control-panels）→ 第 14 篇（web-server-setup）</strong>是从系统运维到应用部署的关键跨越。关联逻辑：第 13 篇的可视化面板（1Panel/宝塔）会把本篇的 Nginx 日志分析做成图形界面，后台即可查看流量统计和错误趋势；第 14 篇的 Nginx 原生搭建中，本篇学到的 <code>journalctl -u nginx</code>、<code>error.log</code> 分析和 502 排查，将成为调试虚拟主机配置的核心技能。<strong>至此，整个"系统与安全"系列（第 7-12 篇）构成完整体系</strong>：磁盘管理 → 系统调优 → 防火墙 → 安全加固 → 自动化 → 日志分析，掌握后无惧任何系统级故障。
+</p> </details> <details class="group bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl p-6 hover:shadow-md transition-all"> <summary class="font-bold text-slate-900 dark:text-white cursor-pointer flex items-center justify-between gap-4"> <span>服务器被入侵后日志可能被删除，如何保护日志完整性？</span> <svg class="w-5 h-5 text-slate-400 flex-shrink-0 group-open:rotate-180 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg> </summary> <p class="text-sm text-slate-600 dark:text-slate-400 mt-4 leading-relaxed m-0">
+获取 root 权限的攻击者可轻易清除本地日志。多层防护策略：① <strong>实时转发到远程日志服务器</strong>（见本篇 rsyslog 集中日志）——日志写入远程后本地清除无法抹掉远端记录；② <strong>chattr 不可变属性</strong>：<code>chattr +a /var/log/auth.log</code>（只能追加，不能删除），即使 root 也无法直接清空（需先 <code>chattr -a</code>）；③ <strong>云端日志服务</strong>：将 Nginx 日志实时写入 AWS CloudWatch Logs 或 Cloudflare Logpush，存储在黑客无法触及的第三方；④ <strong>定期备份归档</strong>：配合 rclone 将压缩后的旧日志备份到 Cloudflare R2，即使服务器全盘清除也有历史可查。
+</p> </details> </div>  <div class="not-prose mt-16 border-t border-slate-200 dark:border-slate-800 pt-10"> <h2 id="next-steps" class="article-h2 !mt-0"> <span class="text-3xl">🚀</span> 下一步行动
+</h2> <p class="text-slate-600 dark:text-slate-400 mb-8 text-base leading-relaxed"> 日志体系掌握之后，接下来进入应用部署阶段： </p> <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5 my-8"> <a href="/guides/server-control-panels" class="group relative overflow-hidden flex min-h-[150px] items-start gap-4 rounded-2xl border border-slate-200/80 dark:border-slate-700/80 bg-white/95 dark:bg-slate-900/90 p-5 shadow-sm shadow-slate-200/50 dark:shadow-black/10 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-slate-200/70 dark:hover:shadow-black/20 hover:border-blue-500 dark:hover:border-blue-500"> <span class="pointer-events-none absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-blue-500 to-indigo-500"></span> <span class="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-2xl text-2xl shadow-sm ring-1 ring-inset ring-white/60 dark:ring-white/10 bg-gradient-to-br dark:to-blue-950/10 to-blue-50/30 dark:from-slate-800 transition-transform duration-300 group-hover:scale-105"> 🖥️ </span> <div class="flex min-w-0 flex-1 flex-col"> <h4 class="mb-2 text-base sm:text-lg font-extrabold leading-snug text-slate-900 dark:text-white group-hover:text-blue-600 transition-colors">可视化管理面板</h4> <p class="m-0 flex-1 text-sm leading-relaxed text-slate-600 dark:text-slate-400">1Panel / aaPanel 图形化操作：网站、数据库、日志查看一屏搞定，无需记忆命令。</p> <div class="mt-4 inline-flex items-center gap-2 text-xs font-bold dark:group-hover:text-blue-400 text-blue-600 dark:text-blue-400"> <span>开始学习</span> <svg class="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"></path></svg> </div> </div> </a><a href="/guides/web-server-setup" class="group relative overflow-hidden flex min-h-[150px] items-start gap-4 rounded-2xl border border-slate-200/80 dark:border-slate-700/80 bg-white/95 dark:bg-slate-900/90 p-5 shadow-sm shadow-slate-200/50 dark:shadow-black/10 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-slate-200/70 dark:hover:shadow-black/20 hover:border-blue-500 dark:hover:border-blue-500"> <span class="pointer-events-none absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-blue-500 to-indigo-500"></span> <span class="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-2xl text-2xl shadow-sm ring-1 ring-inset ring-white/60 dark:ring-white/10 bg-gradient-to-br dark:to-blue-950/10 to-blue-50/30 dark:from-slate-800 transition-transform duration-300 group-hover:scale-105"> 🌐 </span> <div class="flex min-w-0 flex-1 flex-col"> <h4 class="mb-2 text-base sm:text-lg font-extrabold leading-snug text-slate-900 dark:text-white group-hover:text-blue-600 transition-colors">Web 服务器搭建</h4> <p class="m-0 flex-1 text-sm leading-relaxed text-slate-600 dark:text-slate-400">Nginx / Apache 原生安装与虚拟主机配置，结合本篇日志知识快速排查 502/404 问题。</p> <div class="mt-4 inline-flex items-center gap-2 text-xs font-bold dark:group-hover:text-blue-400 text-blue-600 dark:text-blue-400"> <span>开始学习</span> <svg class="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"></path></svg> </div> </div> </a><a href="/vps-recommendations" class="group relative overflow-hidden flex min-h-[150px] items-start gap-4 rounded-2xl border border-slate-200/80 dark:border-slate-700/80 bg-white/95 dark:bg-slate-900/90 p-5 shadow-sm shadow-slate-200/50 dark:shadow-black/10 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-slate-200/70 dark:hover:shadow-black/20 hover:border-green-500 dark:hover:border-green-500"> <span class="pointer-events-none absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-green-500 to-emerald-400"></span> <span class="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-2xl text-2xl shadow-sm ring-1 ring-inset ring-white/60 dark:ring-white/10 bg-gradient-to-br dark:to-green-950/10 to-green-50/30 dark:from-slate-800 transition-transform duration-300 group-hover:scale-105"> ⭐ </span> <div class="flex min-w-0 flex-1 flex-col"> <h4 class="mb-2 text-base sm:text-lg font-extrabold leading-snug text-slate-900 dark:text-white group-hover:text-green-600 transition-colors">VPS 推荐榜单</h4> <p class="m-0 flex-1 text-sm leading-relaxed text-slate-600 dark:text-slate-400">查看已测评和待测候选 VPS 商家，先看结论再去官网。</p> <div class="mt-4 inline-flex items-center gap-2 text-xs font-bold dark:group-hover:text-green-400 text-green-600 dark:text-green-400"> <span>查看推荐</span> <svg class="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"></path></svg> </div> </div> </a><a href="/guides" class="group relative overflow-hidden flex min-h-[150px] items-start gap-4 rounded-2xl border border-slate-200/80 dark:border-slate-700/80 bg-white/95 dark:bg-slate-900/90 p-5 shadow-sm shadow-slate-200/50 dark:shadow-black/10 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-slate-200/70 dark:hover:shadow-black/20 hover:border-orange-500 dark:hover:border-orange-500"> <span class="pointer-events-none absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-orange-500 to-amber-400"></span> <span class="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-2xl text-2xl shadow-sm ring-1 ring-inset ring-white/60 dark:ring-white/10 bg-gradient-to-br dark:to-orange-950/10 to-orange-50/30 dark:from-slate-800 transition-transform duration-300 group-hover:scale-105"> 📚 </span> <div class="flex min-w-0 flex-1 flex-col"> <h4 class="mb-2 text-base sm:text-lg font-extrabold leading-snug text-slate-900 dark:text-white group-hover:text-orange-600 transition-colors">浏览更多教程</h4> <p class="m-0 flex-1 text-sm leading-relaxed text-slate-600 dark:text-slate-400">继续探索服务器安全、网站搭建、性能优化和 AI 环境主题。</p> <div class="mt-4 inline-flex items-center gap-2 text-xs font-bold dark:group-hover:text-orange-400 text-orange-600 dark:text-orange-400"> <span>探索教程</span> <svg class="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"></path></svg> </div> </div> </a> </div> <div class="mt-10 mb-4 overflow-hidden rounded-2xl border border-slate-200 bg-white dark:border-slate-700 dark:bg-slate-900"> <div class="h-1 bg-gradient-to-r from-blue-600 via-cyan-500 to-emerald-500"></div> <div class="grid gap-5 p-5 sm:p-6 lg:grid-cols-[minmax(0,1fr)_minmax(280px,360px)] lg:items-center"> <div class="min-w-0"> <div class="mb-3 flex flex-wrap gap-2"> <span class="inline-flex items-center gap-1.5 rounded-full bg-blue-50 px-3 py-1 text-xs font-bold text-blue-700 ring-1 ring-blue-100 dark:bg-blue-950/30 dark:text-blue-300 dark:ring-blue-900/60"> <svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4" aria-hidden="true"> <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"></path> </svg>
+先看证据
+</span> <span class="inline-flex items-center rounded-full bg-slate-50 px-3 py-1 text-xs font-bold text-slate-600 ring-1 ring-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:ring-slate-700">再决定是否下单</span> </div> <h3 class="m-0 text-lg font-extrabold leading-snug text-slate-900 dark:text-white sm:text-xl">下一步怎么走更稳？</h3> <p class="mt-2 max-w-3xl text-sm leading-relaxed text-slate-600 dark:text-slate-400 sm:text-base">准备选服务时，先看推荐榜单和真实测评，把线路、价格、用途和风险确认清楚；还在学习阶段，就回到教程索引继续按主题推进。</p> </div> <div class="grid w-full gap-2.5 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2"> <a href="/vps-recommendations" class="group/ctabtn1 inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-blue-600 px-5 py-3 text-sm font-bold text-white transition-all duration-200 hover:-translate-y-0.5 hover:bg-blue-700 hover:shadow-md hover:shadow-blue-600/20"> <svg class="h-4 w-4 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2" aria-hidden="true"> <path stroke-linecap="round" stroke-linejoin="round" d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"></path> </svg> <span>查看推荐榜单</span> <svg class="h-4 w-4 flex-shrink-0 transition-transform group-hover/ctabtn1:translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"></path></svg> </a> <a href="/guides" class="group/ctabtn2 inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-slate-200 bg-slate-50 px-5 py-3 text-sm font-semibold text-slate-700 transition-all duration-200 hover:-translate-y-0.5 hover:bg-white hover:shadow-md dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"> <svg class="h-4 w-4 flex-shrink-0 text-blue-600 dark:text-blue-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2" aria-hidden="true"> <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13M6.5 4.75A2.25 2.25 0 0 0 4.25 7v11.25A1.75 1.75 0 0 1 6 16.5h6m5.5-11.75A2.25 2.25 0 0 1 19.75 7v11.25A1.75 1.75 0 0 0 18 16.5h-6m0-10.247c1.07-.795 2.63-1.503 5.5-1.503"></path> </svg> <span>回到教程索引</span> <svg class="h-4 w-4 flex-shrink-0 transition-transform group-hover/ctabtn2:translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"></path></svg> </a> </div> </div> </div> </div> </article> <aside class="hidden lg:block w-64 xl:w-72 flex-shrink-0"> <div class="sticky top-24 space-y-8"> <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 shadow-md border border-slate-200 dark:border-slate-800"> <div class="flex justify-between text-xs font-medium text-slate-600 dark:text-slate-400 mb-2"> <span>阅读进度</span> <span id="progress-percent">0%</span> </div> <div class="h-2 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden"> <div id="progress-bar" class="h-full bg-gradient-to-r from-blue-600 to-indigo-600 transition-all duration-300 rounded-full" style="width: 0%"></div> </div> </div> <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 shadow-md border border-slate-200 dark:border-slate-800"> <h3 class="font-bold text-slate-900 dark:text-white mb-4 flex items-center gap-2 text-sm"> <svg class="w-4 h-4 text-blue-600 dark:text-blue-400" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h7"></path></svg>
+文章目录
+</h3> <nav class="toc-nav space-y-1" aria-label="文章目录"> <a href="#log-system-overview" data-toc-link="log-system-overview" class="block py-2 px-3 text-sm text-slate-600 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-950/30 rounded-lg transition-all border-l-2 border-transparent hover:border-blue-600 dark:hover:border-blue-500 -ml-px"> Linux 日志体系全貌 </a><a href="#journalctl" data-toc-link="journalctl" class="block py-2 px-3 text-sm text-slate-600 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-950/30 rounded-lg transition-all border-l-2 border-transparent hover:border-blue-600 dark:hover:border-blue-500 -ml-px"> journalctl：systemd 统一日志中心 </a><a href="#system-logs" data-toc-link="system-logs" class="block py-2 px-3 text-sm text-slate-600 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-950/30 rounded-lg transition-all border-l-2 border-transparent hover:border-blue-600 dark:hover:border-blue-500 -ml-px"> 传统日志文件速查手册 </a><a href="#log-analysis-tools" data-toc-link="log-analysis-tools" class="block py-2 px-3 text-sm text-slate-600 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-950/30 rounded-lg transition-all border-l-2 border-transparent hover:border-blue-600 dark:hover:border-blue-500 -ml-px"> 实战：awk/grep/sed/cut 日志分析四件套 </a><a href="#nginx-logs" data-toc-link="nginx-logs" class="block py-2 px-3 text-sm text-slate-600 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-950/30 rounded-lg transition-all border-l-2 border-transparent hover:border-blue-600 dark:hover:border-blue-500 -ml-px"> 实战：Nginx 日志深度分析 </a><a href="#mysql-slow-query" data-toc-link="mysql-slow-query" class="block py-2 px-3 text-sm text-slate-600 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-950/30 rounded-lg transition-all border-l-2 border-transparent hover:border-blue-600 dark:hover:border-blue-500 -ml-px"> 实战：MySQL 慢查询日志 </a><a href="#troubleshooting" data-toc-link="troubleshooting" class="block py-2 px-3 text-sm text-slate-600 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-950/30 rounded-lg transition-all border-l-2 border-transparent hover:border-blue-600 dark:hover:border-blue-500 -ml-px"> 五大高频故障排查全流程 </a><a href="#visual-tools" data-toc-link="visual-tools" class="block py-2 px-3 text-sm text-slate-600 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-950/30 rounded-lg transition-all border-l-2 border-transparent hover:border-blue-600 dark:hover:border-blue-500 -ml-px"> 进阶：GoAccess 与 lnav 可视化工具 </a><a href="#centralized-logging" data-toc-link="centralized-logging" class="block py-2 px-3 text-sm text-slate-600 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-950/30 rounded-lg transition-all border-l-2 border-transparent hover:border-blue-600 dark:hover:border-blue-500 -ml-px"> 进阶：rsyslog 集中式日志汇聚 </a><a href="#faq" data-toc-link="faq" class="block py-2 px-3 text-sm text-slate-600 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-950/30 rounded-lg transition-all border-l-2 border-transparent hover:border-blue-600 dark:hover:border-blue-500 -ml-px"> 常见问题解答 </a><a href="#next-steps" data-toc-link="next-steps" class="block py-2 px-3 text-sm text-slate-600 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-950/30 rounded-lg transition-all border-l-2 border-transparent hover:border-blue-600 dark:hover:border-blue-500 -ml-px"> 下一步行动 </a> </nav> </div> <div class="rounded-2xl bg-gradient-to-br from-blue-600 via-blue-700 to-indigo-700 dark:from-blue-700 dark:via-blue-800 dark:to-indigo-900 p-6 shadow-xl shadow-blue-900/20 relative overflow-hidden"> <div class="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAwIiBoZWlnaHQ9IjIwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48ZGVmcz48cGF0dGVybiBpZD0iZ3JpZCIgd2lkdGg9IjQwIiBoZWlnaHQ9IjQwIiBwYXR0ZXJuVW5pdHM9InVzZXJTcGFjZU9uVXNlIj48cGF0aCBkPSJNIDQwIDAgTCAwIDAgMCA0MCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJ3aGl0ZSIgc3Ryb2tlLW9wYWNpdHk9IjAuMDUiIHN0cm9rZS13aWR0aD0iMSIvPjwvcGF0dGVybj48L2RlZnM+PHJlY3Qgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgZmlsbD0idXJsKCNncmlkKSIvPjwvc3ZnPg==')] opacity-30"></div> <div class="relative"> <div class="flex items-center gap-3 mb-3"> <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-white/20 backdrop-blur-sm text-white shadow-lg"> <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg> </span> <h4 class="font-bold text-white text-base">推荐 VPS</h4> </div> <p class="text-sm text-blue-100 mb-5 leading-relaxed"> <strong class="text-white">Hostinger</strong> - 新手建站首选<br> <strong class="text-white">DMIT</strong> - 追求极致线路
+</p> <a href="/vps-recommendations" class="flex w-full items-center justify-center gap-2 rounded-xl bg-white hover:bg-blue-50 px-4 py-3 text-sm font-bold text-blue-700 shadow-lg hover:shadow-xl transition-all group">
+查看完整榜单
+<svg class="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"></path></svg> </a> </div> </div> </div> </aside> </div> <button id="mobile-toc-btn" class="lg:hidden fixed bottom-20 right-4 z-40 p-4 bg-gradient-to-br from-blue-600 to-indigo-600 text-white rounded-full shadow-2xl shadow-blue-900/30 hover:scale-110 active:scale-95 transition-all backdrop-blur-sm border border-blue-500/50" aria-label="打开目录"> <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"> <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h7"></path> </svg> </button> <div id="mobile-toc" class="lg:hidden fixed inset-0 z-50 hidden" role="dialog" aria-modal="true" aria-labelledby="mobile-toc-title"> <div class="absolute inset-0 bg-black/60 backdrop-blur-sm" id="mobile-toc-backdrop"></div> <div class="absolute right-0 top-0 bottom-0 w-full max-w-sm bg-white dark:bg-slate-900 shadow-2xl transform transition-transform"> <div class="flex flex-col h-full"> <div class="flex items-center justify-between p-4 border-b border-slate-200 dark:border-slate-800"> <h3 id="mobile-toc-title" class="font-bold text-slate-900 dark:text-white flex items-center gap-2"> <svg class="w-5 h-5 text-blue-600 dark:text-blue-400" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h7"></path></svg>
+目录导航
+</h3> <button id="mobile-toc-close" class="p-2 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg transition-colors" aria-label="关闭目录"> <svg class="w-6 h-6 text-slate-600 dark:text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor"> <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path> </svg> </button> </div> <div class="p-4 border-b border-slate-200 dark:border-slate-800"> <div class="flex justify-between text-xs font-medium text-slate-600 dark:text-slate-400 mb-2"> <span>阅读进度</span> <span id="mobile-progress-percent">0%</span> </div> <div class="h-2 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden"> <div id="mobile-progress-bar" class="h-full bg-gradient-to-r from-blue-600 to-indigo-600 transition-all duration-300 rounded-full" style="width: 0%"></div> </div> </div> <nav class="flex-1 overflow-y-auto p-4 space-y-1" aria-label="移动端文章目录"> <a href="#log-system-overview" data-mobile-toc-link="log-system-overview" class="mobile-toc-link block py-3 px-4 text-slate-700 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-950/30 rounded-lg transition-all border-l-4 border-transparent hover:border-blue-600 dark:hover:border-blue-500"> Linux 日志体系全貌 </a><a href="#journalctl" data-mobile-toc-link="journalctl" class="mobile-toc-link block py-3 px-4 text-slate-700 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-950/30 rounded-lg transition-all border-l-4 border-transparent hover:border-blue-600 dark:hover:border-blue-500"> journalctl：systemd 统一日志中心 </a><a href="#system-logs" data-mobile-toc-link="system-logs" class="mobile-toc-link block py-3 px-4 text-slate-700 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-950/30 rounded-lg transition-all border-l-4 border-transparent hover:border-blue-600 dark:hover:border-blue-500"> 传统日志文件速查手册 </a><a href="#log-analysis-tools" data-mobile-toc-link="log-analysis-tools" class="mobile-toc-link block py-3 px-4 text-slate-700 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-950/30 rounded-lg transition-all border-l-4 border-transparent hover:border-blue-600 dark:hover:border-blue-500"> 实战：awk/grep/sed/cut 日志分析四件套 </a><a href="#nginx-logs" data-mobile-toc-link="nginx-logs" class="mobile-toc-link block py-3 px-4 text-slate-700 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-950/30 rounded-lg transition-all border-l-4 border-transparent hover:border-blue-600 dark:hover:border-blue-500"> 实战：Nginx 日志深度分析 </a><a href="#mysql-slow-query" data-mobile-toc-link="mysql-slow-query" class="mobile-toc-link block py-3 px-4 text-slate-700 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-950/30 rounded-lg transition-all border-l-4 border-transparent hover:border-blue-600 dark:hover:border-blue-500"> 实战：MySQL 慢查询日志 </a><a href="#troubleshooting" data-mobile-toc-link="troubleshooting" class="mobile-toc-link block py-3 px-4 text-slate-700 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-950/30 rounded-lg transition-all border-l-4 border-transparent hover:border-blue-600 dark:hover:border-blue-500"> 五大高频故障排查全流程 </a><a href="#visual-tools" data-mobile-toc-link="visual-tools" class="mobile-toc-link block py-3 px-4 text-slate-700 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-950/30 rounded-lg transition-all border-l-4 border-transparent hover:border-blue-600 dark:hover:border-blue-500"> 进阶：GoAccess 与 lnav 可视化工具 </a><a href="#centralized-logging" data-mobile-toc-link="centralized-logging" class="mobile-toc-link block py-3 px-4 text-slate-700 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-950/30 rounded-lg transition-all border-l-4 border-transparent hover:border-blue-600 dark:hover:border-blue-500"> 进阶：rsyslog 集中式日志汇聚 </a><a href="#faq" data-mobile-toc-link="faq" class="mobile-toc-link block py-3 px-4 text-slate-700 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-950/30 rounded-lg transition-all border-l-4 border-transparent hover:border-blue-600 dark:hover:border-blue-500"> 常见问题解答 </a><a href="#next-steps" data-mobile-toc-link="next-steps" class="mobile-toc-link block py-3 px-4 text-slate-700 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-950/30 rounded-lg transition-all border-l-4 border-transparent hover:border-blue-600 dark:hover:border-blue-500"> 下一步行动 </a> </nav> </div> </div> </div> <div class="border-t border-slate-200 dark:border-slate-800 bg-gradient-to-br from-slate-50 to-blue-50/30 dark:from-slate-950 dark:to-blue-950/20 py-12 sm:py-16 mt-16 sm:mt-24"> <div class="container max-w-7xl mx-auto px-4 sm:px-6"> <h4 class="text-center text-xs sm:text-sm font-bold text-slate-400 dark:text-slate-500 mb-8 sm:mb-10 uppercase tracking-wider">
+探索更多
+</h4> <div class="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6 max-w-5xl mx-auto"> <a href="/vps-recommendations" class="group flex flex-col items-center justify-center p-6 sm:p-8 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl sm:rounded-3xl hover:border-blue-500 hover:shadow-lg hover:shadow-blue-500/10 transition-all"> <span class="text-3xl sm:text-4xl mb-3 sm:mb-4 group-hover:scale-110 transition-transform" aria-hidden="true">🖥️</span> <span class="text-sm sm:text-base font-bold text-slate-700 dark:text-slate-200">VPS 推荐</span> </a> <a href="/vps-tools" class="group flex flex-col items-center justify-center p-6 sm:p-8 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl sm:rounded-3xl hover:border-cyan-500 hover:shadow-lg hover:shadow-cyan-500/10 transition-all"> <span class="text-3xl sm:text-4xl mb-3 sm:mb-4 group-hover:scale-110 transition-transform" aria-hidden="true">🛠️</span> <span class="text-sm sm:text-base font-bold text-slate-700 dark:text-slate-200">VPS 工具</span> </a> <a href="/airport-recommendations" class="group flex flex-col items-center justify-center p-6 sm:p-8 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl sm:rounded-3xl hover:border-emerald-500 hover:shadow-lg hover:shadow-emerald-500/10 transition-all"> <span class="text-3xl sm:text-4xl mb-3 sm:mb-4 group-hover:scale-110 transition-transform" aria-hidden="true">✈️</span> <span class="text-sm sm:text-base font-bold text-slate-700 dark:text-slate-200">机场推荐</span> </a> <a href="/proxy-tools" class="group flex flex-col items-center justify-center p-6 sm:p-8 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl sm:rounded-3xl hover:border-purple-500 hover:shadow-lg hover:shadow-purple-500/10 transition-all"> <span class="text-3xl sm:text-4xl mb-3 sm:mb-4 group-hover:scale-110 transition-transform" aria-hidden="true">📥</span> <span class="text-sm sm:text-base font-bold text-slate-700 dark:text-slate-200">软件下载</span> </a> </div> </div> </div>
+  <Footer />
+</Layout>

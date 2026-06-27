@@ -1,0 +1,248 @@
+<div id="search-modal" role="dialog" aria-modal="true" aria-label="站内搜索" style="display:none; position:fixed; inset:0; z-index:100; padding:0.5rem;" class="md:p-12 justify-center items-start bg-slate-900/50 backdrop-blur-sm">
+  <div class="w-full max-w-2xl bg-white dark:bg-slate-900 rounded-xl md:rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-700 overflow-hidden flex flex-col relative" style="height:90vh; max-height:90vh;" id="search-modal-inner">
+    <div class="flex-none relative border-b border-slate-100 dark:border-slate-800 bg-white dark:bg-slate-900 z-20">
+      <div class="absolute left-5 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none z-30">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+      </div>
+      <div id="search-input-area" class="p-0"></div>
+      <button id="close-search-btn" class="absolute right-4 top-1/2 -translate-y-1/2 p-2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-full transition-colors z-30" aria-label="关闭搜索">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+      </button>
+    </div>
+    <div class="flex-1 overflow-hidden relative bg-slate-50/30 dark:bg-slate-900 flex flex-col">
+      <div id="default-links" class="flex-1 overflow-y-auto px-4 py-4 md:px-6 md:py-6 space-y-6">
+        <div>
+          <h3 class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-2 md:mb-3 px-2 flex items-center gap-2">
+            <span>&#x1F48E; 核心推荐</span>
+            <span class="h-px flex-1 bg-slate-100 dark:bg-slate-800"></span>
+          </h3>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-2">
+            <a href="/airport-recommendations" class="menu-item group flex items-start p-3 rounded-xl hover:bg-orange-50/50 dark:hover:bg-orange-900/20 border border-transparent hover:border-orange-100 dark:hover:border-orange-800/50 transition-all active:scale-[0.98]">
+              <div class="w-10 h-10 rounded-lg bg-orange-100 dark:bg-orange-900/40 text-orange-600 dark:text-orange-400 flex items-center justify-center mr-3 flex-shrink-0"><span class="text-xl">&#x2708;&#xFE0F;</span></div>
+              <div>
+                <div class="text-sm font-bold text-slate-800 dark:text-slate-100 group-hover:text-orange-700 dark:group-hover:text-orange-300">稳定机场推荐</div>
+                <div class="text-xs text-slate-500 dark:text-slate-400 mt-0.5 line-clamp-1">IEPL 专线，晚高峰 4K 秒开</div>
+              </div>
+            </a>
+            <a href="/vps-recommendations" class="menu-item group flex items-start p-3 rounded-xl hover:bg-blue-50/50 dark:hover:bg-blue-900/20 border border-transparent hover:border-blue-100 dark:hover:border-blue-800/50 transition-all active:scale-[0.98]">
+              <div class="w-10 h-10 rounded-lg bg-blue-100 dark:bg-blue-900/40 text-blue-600 dark:text-blue-400 flex items-center justify-center mr-3 flex-shrink-0"><span class="text-xl">&#x1F5A5;&#xFE0F;</span></div>
+              <div>
+                <div class="text-sm font-bold text-slate-800 dark:text-slate-100 group-hover:text-blue-700 dark:group-hover:text-blue-300">VPS 推荐榜单</div>
+                <div class="text-xs text-slate-500 dark:text-slate-400 mt-0.5 line-clamp-1">CN2 GIA 线路，高性价比精选</div>
+              </div>
+            </a>
+            <a href="/reviews" class="menu-item group flex items-start p-3 rounded-xl hover:bg-blue-50/50 dark:hover:bg-blue-900/20 border border-transparent hover:border-blue-100 dark:hover:border-blue-800/50 transition-all active:scale-[0.98]">
+              <div class="w-10 h-10 rounded-lg bg-blue-100 dark:bg-blue-900/40 text-blue-600 dark:text-blue-400 flex items-center justify-center mr-3 flex-shrink-0"><span class="text-xl">&#x1F9EA;</span></div>
+              <div>
+                <div class="text-sm font-bold text-slate-800 dark:text-slate-100 group-hover:text-blue-700 dark:group-hover:text-blue-300">测评中心</div>
+                <div class="text-xs text-slate-500 dark:text-slate-400 mt-0.5 line-clamp-1">VPS 与机场实测汇总</div>
+              </div>
+            </a>
+            <a href="/cloud-hosting" class="menu-item group flex items-start p-3 rounded-xl hover:bg-purple-50/50 dark:hover:bg-purple-900/20 border border-transparent hover:border-purple-100 dark:hover:border-purple-800/50 transition-all active:scale-[0.98]">
+              <div class="w-10 h-10 rounded-lg bg-purple-100 dark:bg-purple-900/40 text-purple-600 dark:text-purple-400 flex items-center justify-center mr-3 flex-shrink-0"><span class="text-xl">&#x2601;&#xFE0F;</span></div>
+              <div>
+                <div class="text-sm font-bold text-slate-800 dark:text-slate-100 group-hover:text-purple-700 dark:group-hover:text-purple-300">云主机推荐</div>
+                <div class="text-xs text-slate-500 dark:text-slate-400 mt-0.5 line-clamp-1">Hostinger, Cloudways 建站首选</div>
+              </div>
+            </a>
+            <a href="/guides" class="menu-item group flex items-start p-3 rounded-xl hover:bg-yellow-50/50 dark:hover:bg-yellow-900/20 border border-transparent hover:border-yellow-100 dark:hover:border-yellow-800/50 transition-all active:scale-[0.98]">
+              <div class="w-10 h-10 rounded-lg bg-yellow-100 dark:bg-yellow-900/40 text-yellow-600 dark:text-yellow-400 flex items-center justify-center mr-3 flex-shrink-0"><span class="text-xl">&#x1F4DA;</span></div>
+              <div>
+                <div class="text-sm font-bold text-slate-800 dark:text-slate-100 group-hover:text-yellow-700 dark:group-hover:text-yellow-300">新手保姆级教程</div>
+                <div class="text-xs text-slate-500 dark:text-slate-400 mt-0.5 line-clamp-1">从购买到搭建，手把手教你</div>
+              </div>
+            </a>
+          </div>
+        </div>
+        <div>
+          <h3 class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-2 md:mb-3 px-2 flex items-center gap-2">
+            <span>&#x1F9F0; 必备工具</span>
+            <span class="h-px flex-1 bg-slate-100 dark:bg-slate-800"></span>
+          </h3>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-2">
+            <a href="/vps-tools" class="menu-item group flex items-center p-3 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors active:bg-slate-200 dark:active:bg-slate-700">
+              <div class="w-8 h-8 rounded-md bg-green-50 dark:bg-green-900/30 text-green-500 flex items-center justify-center mr-3"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path></svg></div>
+              <div class="flex-1"><div class="text-sm font-semibold text-slate-700 dark:text-slate-200">VPS 工具箱</div><div class="text-xs text-slate-500 dark:text-slate-400">一键脚本、性能测试、探针</div></div>
+              <svg class="w-4 h-4 text-slate-300 group-hover:text-slate-500 opacity-0 group-hover:opacity-100 transition-opacity" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+            </a>
+            <a href="/proxy-tools" class="menu-item group flex items-center p-3 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors active:bg-slate-200 dark:active:bg-slate-700">
+              <div class="w-8 h-8 rounded-md bg-red-50 dark:bg-red-900/30 text-red-500 flex items-center justify-center mr-3"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg></div>
+              <div class="flex-1"><div class="text-sm font-semibold text-slate-700 dark:text-slate-200">客户端下载</div><div class="text-xs text-slate-500 dark:text-slate-400">Clash, v2rayN, Shadowrocket</div></div>
+              <svg class="w-4 h-4 text-slate-300 group-hover:text-slate-500 opacity-0 group-hover:opacity-100 transition-opacity" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+            </a>
+          </div>
+        </div>
+        <div>
+          <h3 class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-2 md:mb-3 px-2 flex items-center gap-2">
+            <span>&#x1F4DD; 精选文章</span>
+            <span class="h-px flex-1 bg-slate-100 dark:bg-slate-800"></span>
+          </h3>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-2">
+            <a href="/guides/first-vps-purchase" class="menu-item group flex items-center p-2.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+              <span class="w-6 h-6 rounded bg-slate-200 dark:bg-slate-800 text-slate-500 text-xs font-bold flex items-center justify-center mr-3 font-mono">01</span>
+              <span class="text-sm text-slate-700 dark:text-slate-300 group-hover:text-blue-600 dark:group-hover:text-blue-400 truncate">新手指南：如何购买第一台 VPS</span>
+            </a>
+            <a href="/guides/vps-basics" class="menu-item group flex items-center p-2.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+              <span class="w-6 h-6 rounded bg-slate-200 dark:bg-slate-800 text-slate-500 text-xs font-bold flex items-center justify-center mr-3 font-mono">02</span>
+              <span class="text-sm text-slate-700 dark:text-slate-300 group-hover:text-blue-600 dark:group-hover:text-blue-400 truncate">VPS 基础知识扫盲</span>
+            </a>
+            <a href="/guides/ssh-basics" class="menu-item group flex items-center p-2.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+              <span class="w-6 h-6 rounded bg-slate-200 dark:bg-slate-800 text-slate-500 text-xs font-bold flex items-center justify-center mr-3 font-mono">03</span>
+              <span class="text-sm text-slate-700 dark:text-slate-300 group-hover:text-blue-600 dark:group-hover:text-blue-400 truncate">SSH 连接保姆级教程</span>
+            </a>
+            <a href="/guides/linux-optimization" class="menu-item group flex items-center p-2.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+              <span class="w-6 h-6 rounded bg-slate-200 dark:bg-slate-800 text-slate-500 text-xs font-bold flex items-center justify-center mr-3 font-mono">04</span>
+              <span class="text-sm text-slate-700 dark:text-slate-300 group-hover:text-blue-600 dark:group-hover:text-blue-400 truncate">Linux 服务器性能优化</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="flex-none p-3 border-t border-slate-100 dark:border-slate-800 text-xs flex justify-between items-center px-4 md:px-6 bg-slate-50/80 dark:bg-slate-900/80 backdrop-blur z-20">
+      <a href="https://t.me/vpncheap" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2 text-slate-500 hover:text-blue-600 dark:text-slate-400 dark:hover:text-blue-400 transition-colors group">
+        <div class="w-5 h-5 rounded-full bg-blue-100 dark:bg-blue-900/50 text-blue-500 flex items-center justify-center group-hover:scale-110 transition-transform"><svg class="w-3 h-3" fill="currentColor" viewBox="0 0 24 24"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 11.944 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"></path></svg></div>
+        <span class="font-medium">加入 TG 群组</span>
+      </a>
+      <span class="hidden sm:flex gap-2 text-slate-400">
+        <span class="flex items-center gap-1"><kbd class="font-sans border border-slate-200 dark:border-slate-700 rounded px-1.5 bg-white dark:bg-slate-800 text-[10px]">Esc</kbd><span class="ml-1">关闭</span></span>
+      </span>
+    </div>
+  </div>
+</div>
+
+<link href="/pagefind/pagefind-ui.css" rel="stylesheet">
+<script>
+(function() {
+  function loadPagefind() {
+    if (window.pagefindLoaded || window.pagefindLoading) return;
+    window.pagefindLoading = true;
+    const script = document.createElement('script');
+    script.src = '/pagefind/pagefind-ui.js?t=' + Date.now();
+    script.async = true;
+    script.onload = function() { window.pagefindLoaded = true; };
+    document.body.appendChild(script);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', loadPagefind);
+  } else {
+    loadPagefind();
+  }
+
+  if (window.searchInitialized) return;
+  window.searchInitialized = true;
+
+  var pagefindUI = null;
+  var modal = document.getElementById('search-modal');
+
+  function focusSearchInput() {
+    requestAnimationFrame(function() {
+      if (!modal) { modal = document.getElementById('search-modal'); }
+      var input = modal ? modal.querySelector('input') : null;
+      if (input) {
+        input.removeAttribute('readonly');
+        input.focus();
+      }
+    });
+  }
+
+  function initPagefind() {
+    if (pagefindUI) return;
+    var tryInit = function() {
+      if (!window.PagefindUI) return false;
+      pagefindUI = new window.PagefindUI({
+        element: '#search-input-area',
+        showImages: false,
+        showSubResults: true,
+        translations: {
+          placeholder: '搜索文档...',
+          clear_search: '清除',
+          load_more: '加载更多...',
+          search_label: '站内搜索',
+          filters_label: '筛选',
+          zero_results: '未找到内容',
+          many_results: '找到 [COUNT] 个结果',
+          one_result: '找到 [COUNT] 个结果'
+        }
+      });
+
+      var input = document.querySelector('.pagefind-ui__search-input');
+      var defaultLinks = document.getElementById('default-links');
+      var closeBtn = document.getElementById('close-search-btn');
+
+      if (input) {
+        var toggleView = function() {
+          var isEmpty = input.value.trim() === '';
+          if (defaultLinks) defaultLinks.style.display = isEmpty ? 'block' : 'none';
+          var drawer = document.querySelector('.pagefind-ui__drawer');
+          if (drawer) drawer.style.display = isEmpty ? 'none' : 'block';
+        };
+        input.addEventListener('input', toggleView);
+        if (modal && modal.style.display !== 'none') focusSearchInput();
+
+        if (closeBtn) {
+          closeBtn.addEventListener('click', function() {
+            input.value = '';
+            toggleView();
+            window.closeSearchModal();
+          });
+        }
+      }
+      return true;
+    };
+
+    if (!tryInit()) {
+      var interval = setInterval(function() {
+        if (tryInit()) clearInterval(interval);
+      }, 50);
+    }
+  }
+
+  window.openSearchModal = function() {
+    if (!modal) { modal = document.getElementById('search-modal'); }
+    if (!modal) return;
+
+    modal.style.display = 'flex';
+    document.body.style.overflow = 'hidden';
+    modal.setAttribute('aria-hidden', 'false');
+
+    initPagefind();
+    focusSearchInput();
+    setTimeout(focusSearchInput, 120);
+    setTimeout(focusSearchInput, 320);
+  };
+
+  window.closeSearchModal = function() {
+    if (!modal) return;
+    modal.style.display = 'none';
+    document.body.style.overflow = '';
+    modal.setAttribute('aria-hidden', 'true');
+  };
+
+  if (modal) {
+    modal.addEventListener('click', function(e) {
+      if (e.target === modal) window.closeSearchModal();
+    });
+  }
+
+  document.querySelectorAll('.menu-item').forEach(function(item) {
+    item.addEventListener('click', window.closeSearchModal);
+  });
+
+  document.addEventListener('keydown', function(e) {
+    if ((e.metaKey || e.ctrlKey) && e.key === 'k') {
+      e.preventDefault();
+      if (modal && modal.style.display !== 'none') {
+        window.closeSearchModal();
+      } else {
+        window.openSearchModal();
+      }
+    }
+    if (e.key === 'Escape') {
+      if (modal && modal.style.display !== 'none') {
+        window.closeSearchModal();
+      }
+    }
+  });
+})();
+</script>

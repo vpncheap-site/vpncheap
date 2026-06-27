@@ -1,0 +1,452 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import Navbar from '../../../components/Navbar.astro';
+import Footer from '../../../components/Footer.astro';
+import SearchModal from '../../../components/SearchModal.astro';
+const title = "异地组网与虚拟局域网完全指南 (SD-WAN) - 2026 中级详解与实战教程 | 网络工具 | VPNCheap";
+const description = "无需公网 IP 和繁琐的端口转发。本指南教您使用 Tailscale、ZeroTier、Netbird、Headscale 和 WireGuard 将全球分布的 VPS、个人电脑和 NAS 组成安全的虚拟大内网，实现 P2P 极速直连与完全自托管。";
+---
+
+<Layout title={title} description={description}>
+  <Navbar />
+<div id="reading-progress" class="fixed top-0 left-0 h-1 bg-gradient-to-r from-blue-600 via-indigo-600 to-blue-700 transition-all duration-300 z-50 shadow-lg shadow-blue-500/50" style="width: 0%"></div> <div class="relative bg-gradient-to-br from-slate-50 via-blue-50/30 to-slate-50 dark:from-slate-900 dark:via-blue-950/20 dark:to-slate-900 border-b border-slate-200 dark:border-slate-800"> <div class="absolute inset-0 bg-grid-slate-100 [mask-image:linear-gradient(0deg,white,rgba(255,255,255,0.6))] dark:bg-grid-slate-700/25 dark:[mask-image:linear-gradient(0deg,rgba(255,255,255,0.1),rgba(255,255,255,0.5))]"></div> <div class="relative container max-w-7xl mx-auto pt-12 sm:pt-16 pb-16 sm:pb-20 px-4 sm:px-6 lg:px-8"> <nav class="flex items-center text-xs sm:text-sm font-medium text-slate-500 dark:text-slate-400 mb-6 sm:mb-8 overflow-x-auto pb-2 scrollbar-hide" aria-label="面包屑"> <a href="/" class="hover:text-blue-600 dark:hover:text-blue-400 transition-colors whitespace-nowrap flex-shrink-0">首页</a> <svg class="h-4 w-4 text-slate-300 dark:text-slate-600 mx-1.5 sm:mx-2 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z" clip-rule="evenodd"></path></svg> <a href="/guides" class="hover:text-blue-600 dark:hover:text-blue-400 transition-colors whitespace-nowrap flex-shrink-0">使用指南</a> <svg class="h-4 w-4 text-slate-300 dark:text-slate-600 mx-1.5 sm:mx-2 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z" clip-rule="evenodd"></path></svg> <span class="text-slate-800 dark:text-slate-200 truncate max-w-[120px] sm:max-w-[200px] md:max-w-md">异地组网与虚拟局域网完全指南 (SD-WAN)</span> </nav> <div class="max-w-4xl"> <h1 class="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold text-slate-900 dark:text-white mb-6 sm:mb-8 leading-tight tracking-tight">异地组网与虚拟局域网完全指南 (SD-WAN)</h1> <div class="flex flex-wrap items-center gap-3 sm:gap-6 text-xs sm:text-sm text-slate-600 dark:text-slate-400"> <span class="px-2.5 sm:px-3 py-1 rounded-full text-xs font-bold tracking-wide flex items-center gap-1.5 bg-amber-50 text-amber-700 ring-1 ring-amber-600/20 dark:bg-amber-900/20 dark:text-amber-400 dark:ring-amber-400/20"> <span aria-hidden="true">⚡</span> 中级 </span> <div class="flex items-center gap-1.5 sm:gap-2"> <svg class="w-4 h-4 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg> <span>45分钟</span> </div> <div class="flex items-center gap-1.5 sm:gap-2"> <svg class="w-4 h-4 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg> <time datetime="2026-06-08">2026-06-08</time> </div> </div> </div> </div> </div> <div class="container max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 flex flex-col lg:flex-row justify-center gap-8 lg:gap-12 xl:gap-16"> <article class="flex-1 min-w-0 max-w-4xl w-full prose prose-slate dark:prose-invert 
+      prose-headings:scroll-mt-28
+      prose-p:leading-relaxed prose-p:text-slate-700 dark:prose-p:text-slate-300 prose-p:text-base sm:prose-p:text-lg prose-p:mb-6
+      prose-li:text-slate-700 dark:prose-li:text-slate-300 prose-li:leading-relaxed prose-li:my-2 prose-li:text-base
+      prose-a:text-blue-600 dark:prose-a:text-blue-400 prose-a:no-underline hover:prose-a:underline prose-a:font-medium prose-a:transition-colors
+      prose-img:rounded-xl sm:prose-img:rounded-2xl prose-img:shadow-lg sm:prose-img:shadow-xl prose-img:my-8 prose-img:border prose-img:border-slate-200 dark:prose-img:border-slate-800
+      prose-pre:bg-slate-900 prose-pre:border prose-pre:border-slate-700 prose-pre:rounded-xl sm:prose-pre:rounded-2xl prose-pre:shadow-xl prose-pre:my-8 prose-pre:p-4 sm:prose-pre:p-6 prose-pre:text-sm
+      prose-code:text-sm
+      prose-strong:text-slate-900 dark:prose-strong:text-white prose-strong:font-bold
+      prose-blockquote:border-l-blue-600 dark:prose-blockquote:border-l-blue-500 prose-blockquote:bg-blue-50/50 dark:prose-blockquote:bg-blue-950/20 prose-blockquote:py-1 prose-blockquote:px-4 prose-blockquote:rounded-r-lg
+      prose-table:text-sm prose-table:table prose-table:min-w-full prose-table:bg-white dark:prose-table:bg-slate-800 prose-table:whitespace-normal
+    ">  <p class="lead text-xl text-slate-600 dark:text-slate-300 mb-12 leading-relaxed">
+在传统的网络思维里，访问内网设备需要复杂的 DDNS 或暴露风险极高的端口转发。<strong>异地组网 (SD-WAN)</strong> 彻底颠覆了这一模式：它通过加密隧道将分散在世界各地的设备拉进同一个虚拟局域网。即使你的 VPS 在伦敦，NAS 在上海，手机在路边，它们也能像连在同一台交换机上一样互相访问。
+</p> <h2 id="what-is-sdwan" class="article-h2"> <span class="text-3xl">🌐</span> 什么是异地组网？
+</h2> <div class="not-prose bg-blue-50/50 dark:bg-blue-900/10 border-l-4 border-blue-500 p-6 rounded-r-xl my-8"> <p class="m-0 text-blue-800 dark:text-blue-300 leading-relaxed"> <strong>异地组网</strong>的核心在于虚拟网卡。每台加入网络的设备都会获得一个私有的 IP 地址（如 <code class="font-mono text-sm text-green-400">100.64.x.x</code>）。这些设备之间通过基于 <strong>WireGuard</strong> 的加密协议直接通信（P2P 打洞）。如果两台设备由于复杂的防火墙无法直连，系统会自动通过中继服务器（Relay）进行转发。
+</p> </div> <h2 id="tools-compare" class="article-h2"> <span class="text-3xl">⚖️</span> 方案选型：四大组网工具对比
+</h2> <p>2026 年主流的组网方案已经相当丰富，按需求选择：</p> <div class="not-prose overflow-x-auto border border-slate-200 dark:border-slate-700 rounded-xl my-6"> <table> <thead class="bg-slate-100 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-700"> <tr> <th class="px-4 py-3 text-left font-semibold text-slate-700 dark:text-slate-300 whitespace-nowrap">工具</th> <th class="px-4 py-3 text-left font-semibold text-slate-700 dark:text-slate-300 whitespace-nowrap">底层协议</th> <th class="px-4 py-3 text-left font-semibold text-slate-700 dark:text-slate-300 whitespace-nowrap">自托管</th> <th class="px-4 py-3 text-left font-semibold text-slate-700 dark:text-slate-300 whitespace-nowrap">配置难度</th> <th class="px-4 py-3 text-left font-semibold text-slate-700 dark:text-slate-300">适合场景</th> </tr> </thead> <tbody class="divide-y divide-slate-100 dark:divide-slate-700"> <tr class="hover:bg-slate-50 dark:hover:bg-slate-700/40 transition-colors"> <td class="px-4 py-3 font-bold text-slate-900 dark:text-white text-xs whitespace-nowrap">Tailscale ⭐</td> <td class="px-4 py-3 text-xs text-slate-600 dark:text-slate-400 whitespace-nowrap">WireGuard</td> <td class="px-4 py-3 text-xs text-blue-600 dark:text-blue-400 whitespace-nowrap">Headscale 替代</td> <td class="px-4 py-3 text-xs text-slate-600 dark:text-slate-400 whitespace-nowrap">⭐ 极简</td> <td class="px-4 py-3 text-xs text-slate-600 dark:text-slate-400">个人/团队首选，一键组网，功能最丰富</td> </tr><tr class="hover:bg-slate-50 dark:hover:bg-slate-700/40 transition-colors"> <td class="px-4 py-3 font-bold text-slate-900 dark:text-white text-xs whitespace-nowrap">ZeroTier</td> <td class="px-4 py-3 text-xs text-slate-600 dark:text-slate-400 whitespace-nowrap">自研（L2层）</td> <td class="px-4 py-3 text-xs text-blue-600 dark:text-blue-400 whitespace-nowrap">ZTNet 自托管</td> <td class="px-4 py-3 text-xs text-slate-600 dark:text-slate-400 whitespace-nowrap">⭐⭐ 简单</td> <td class="px-4 py-3 text-xs text-slate-600 dark:text-slate-400">需要二层透明组网、SMB/Bonjour局域网发现</td> </tr><tr class="hover:bg-slate-50 dark:hover:bg-slate-700/40 transition-colors"> <td class="px-4 py-3 font-bold text-slate-900 dark:text-white text-xs whitespace-nowrap">Netbird</td> <td class="px-4 py-3 text-xs text-slate-600 dark:text-slate-400 whitespace-nowrap">WireGuard</td> <td class="px-4 py-3 text-xs text-blue-600 dark:text-blue-400 whitespace-nowrap">完全支持</td> <td class="px-4 py-3 text-xs text-slate-600 dark:text-slate-400 whitespace-nowrap">⭐⭐ 简单</td> <td class="px-4 py-3 text-xs text-slate-600 dark:text-slate-400">企业/团队，需要 SSO 登录和完全自托管</td> </tr><tr class="hover:bg-slate-50 dark:hover:bg-slate-700/40 transition-colors"> <td class="px-4 py-3 font-bold text-slate-900 dark:text-white text-xs whitespace-nowrap">WireGuard 原生</td> <td class="px-4 py-3 text-xs text-slate-600 dark:text-slate-400 whitespace-nowrap">WireGuard</td> <td class="px-4 py-3 text-xs text-blue-600 dark:text-blue-400 whitespace-nowrap">完全自控</td> <td class="px-4 py-3 text-xs text-slate-600 dark:text-slate-400 whitespace-nowrap">⭐⭐⭐ 手动</td> <td class="px-4 py-3 text-xs text-slate-600 dark:text-slate-400">极简两点互联，追求轻量无依赖</td> </tr> </tbody> </table> </div> <h2 id="tailscale-setup" class="article-h2"> <span class="text-3xl">🦖</span> 实战：Tailscale 极速组网
+</h2> <p><strong>Tailscale</strong> 是目前公认体验最好的组网工具。它几乎不需要任何配置，且由于基于 WireGuard，性能极其彪悍。免费版支持 100 台设备 / 3 个用户，对个人完全够用。</p> <div class="not-prose my-6"> <div class="flex items-center gap-2 mb-2 px-1"> <span class="w-3 h-3 rounded-full bg-red-500"></span> <span class="w-3 h-3 rounded-full bg-yellow-500"></span> <span class="w-3 h-3 rounded-full bg-green-500"></span> <span class="text-xs text-slate-500 ml-2 font-mono">Tailscale 安装与基础组网</span> </div> <pre class="bg-[#0f172a] p-6 rounded-xl border border-slate-700 shadow-md max-w-full overflow-x-auto">  <code class="font-mono text-sm text-green-400"># 1. 一键安装脚本 (官方支持绝大部分 Linux)
+curl -fsSL https://tailscale.com/install.sh | sh
+
+# 2. 启动并执行授权 (终端会给出登录 URL)
+sudo tailscale up
+
+# 3. 验证当前组网内的设备状态
+tailscale status
+
+# 4. 查看本机的 Tailscale IP
+tailscale ip -4</code>
+</pre> </div> <p class="text-sm text-slate-600 dark:text-slate-400">运行后点击终端给出的链接，使用 Google/GitHub 账号登录即可完成认证。此时，你的 VPS 已经拥有了一个永久不变的内网 IP（<code class="font-mono text-sm text-cyan-300">100.64.x.x</code> 段）。</p> <div class="not-prose bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl p-5 my-6"> <h4 class="font-bold text-slate-900 dark:text-white mb-3 text-sm">✨ Tailscale 核心特性速览</h4> <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-4"> <div class="p-4 bg-white dark:bg-slate-900 rounded-xl border border-slate-100 dark:border-slate-700 flex flex-col"> <span class="font-bold text-blue-600 dark:text-blue-400 text-sm mb-2">MagicDNS</span> <span class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">自动为每台设备分配 DNS 名（如 my-vps.tailnet-name.ts.net），无需记 IP</span> </div><div class="p-4 bg-white dark:bg-slate-900 rounded-xl border border-slate-100 dark:border-slate-700 flex flex-col"> <span class="font-bold text-blue-600 dark:text-blue-400 text-sm mb-2">Tailscale SSH</span> <span class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">无需管理 SSH 密钥，组网内直接 `tailscale ssh 设备名` 即可登录</span> </div><div class="p-4 bg-white dark:bg-slate-900 rounded-xl border border-slate-100 dark:border-slate-700 flex flex-col"> <span class="font-bold text-blue-600 dark:text-blue-400 text-sm mb-2">HTTPS 证书</span> <span class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">一键为组网内服务申请受信任的 HTTPS 证书（基于 Let&#39;s Encrypt）</span> </div><div class="p-4 bg-white dark:bg-slate-900 rounded-xl border border-slate-100 dark:border-slate-700 flex flex-col"> <span class="font-bold text-blue-600 dark:text-blue-400 text-sm mb-2">文件传输</span> <span class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">taildrop 功能，组网内设备间直接拖拽传文件，跨平台</span> </div> </div> </div> <h2 id="tailscale-subnet" class="article-h2"> <span class="text-3xl">🏠</span> 进阶：Subnet Router 子网路由
+</h2> <p>Subnet Router 是 Tailscale 最实用的功能之一：在家庭局域网的一台设备上运行，可以让整个家庭局域网（如 <code>192.168.1.0/24</code>）对组网内所有设备可见，无需在每台设备上安装 Tailscale。</p> <div class="not-prose my-4"> <div class="flex items-center gap-2 mb-2 px-1"> <span class="w-3 h-3 rounded-full bg-red-500"></span> <span class="w-3 h-3 rounded-full bg-yellow-500"></span> <span class="w-3 h-3 rounded-full bg-green-500"></span> <span class="text-xs text-slate-500 ml-2 font-mono">子网路由器配置（家庭局域网接入 Tailscale）</span> </div> <pre class="bg-[#0f172a] p-6 rounded-xl border border-slate-700 shadow-md max-w-full overflow-x-auto">  <code class="font-mono text-sm text-green-400"># ── Subnet Router：将整个局域网接入 Tailscale 网络 ──────────────────────────
+# 在家庭局域网网关机（如树莓派/NAS/路由器）上执行
+
+# 1. 开启 IP 转发
+echo 'net.ipv4.ip_forward = 1' | sudo tee -a /etc/sysctl.d/99-tailscale.conf
+sudo sysctl -p /etc/sysctl.d/99-tailscale.conf
+
+# 2. 广播子网路由（将 192.168.1.0/24 替换为你的局域网网段）
+sudo tailscale up --advertise-routes=192.168.1.0/24
+
+# 如果有多个子网：
+sudo tailscale up --advertise-routes=192.168.1.0/24,10.0.0.0/24
+
+# 3. 在 Tailscale 管理后台审批路由
+# https://login.tailscale.com/admin/machines → Edit route settings → 勾选子网
+
+# 4. 其他组网设备开启"Accept Routes"
+sudo tailscale up --accept-routes
+
+# 5. 验证：在任意组网设备上 ping 家里局域网的内网 IP
+ping 192.168.1.100   # 应该能 ping 通，就像人在家里一样</code>
+</pre> </div> <h2 id="tailscale-acl" class="article-h2"> <span class="text-3xl">🔒</span> 进阶：ACL 访问控制策略
+</h2> <p>默认情况下，Tailscale 组网内的所有设备可以互相访问所有端口（零信任但全开放）。在多人共用或服务器较多时，建议配置 <strong>ACL 策略</strong>：按标签（Tag）定义设备角色，精确控制"谁能访问谁的哪些端口"。</p> <div class="not-prose my-4"> <div class="flex items-center gap-2 mb-2 px-1"> <span class="w-3 h-3 rounded-full bg-red-500"></span> <span class="w-3 h-3 rounded-full bg-yellow-500"></span> <span class="w-3 h-3 rounded-full bg-green-500"></span> <span class="text-xs text-slate-500 ml-2 font-mono">Tailscale ACL 策略示例（管理后台 Access Controls 编辑）</span> </div> <pre class="bg-[#0f172a] p-6 rounded-xl border border-slate-700 shadow-md max-w-full overflow-x-auto">  <code class="font-mono text-sm text-slate-300">// Tailscale ACL 策略文件（HuJSON 格式，在管理后台 Access Controls 页面编辑）
+// 文档：https://tailscale.com/kb/1018/acls
+
+&#123;
+  // 定义标签（打标签后可以按标签而非设备名控制访问）
+  "tagOwners": &#123;
+    "tag:server":  ["autogroup:admin"],   // 服务器类设备
+    "tag:client":  ["autogroup:admin"],   // 客户端设备（手机/电脑）
+    "tag:monitor": ["autogroup:admin"],   // 监控设备
+  &#125;,
+
+  // 访问控制规则（默认全部拒绝，需显式允许）
+  "acls": [
+    // 1. 管理员可以访问所有设备
+    &#123;
+      "action": "accept",
+      "src": ["autogroup:admin"],
+      "dst": ["*:*"],
+    &#125;,
+
+    // 2. 客户端只能访问服务器的特定端口
+    &#123;
+      "action": "accept",
+      "src": ["tag:client"],
+      "dst": ["tag:server:22,80,443,3000-9999"],  // SSH + Web 服务端口
+    &#125;,
+
+    // 3. 服务器之间可以互相通信（用于数据库复制/备份等）
+    &#123;
+      "action": "accept",
+      "src": ["tag:server"],
+      "dst": ["tag:server:*"],
+    &#125;,
+
+    // 4. 监控节点只能访问各设备的监控端口
+    &#123;
+      "action": "accept",
+      "src": ["tag:monitor"],
+      "dst": ["*:9100"],   // Node Exporter 端口
+    &#125;,
+  ],
+
+  // SSH 配置：允许通过 Tailscale SSH 访问（不需要密钥文件）
+  "ssh": [
+    &#123;
+      "action": "accept",
+      "src":    ["autogroup:admin"],
+      "dst":    ["tag:server"],
+      "users":  ["autogroup:nonroot", "root"],
+    &#125;,
+  ],
+&#125;</code>
+</pre> </div> <h2 id="tailscale-advanced" class="article-h2"> <span class="text-3xl">⚙️</span> 高阶：Exit Node 与 DERP 自建
+</h2> <h3 class="article-h3">1. 出口节点 (Exit Node)</h3> <p>这是一个极其强大的功能：你可以将这台 VPS 设为"出口节点"。这样，当你在星巴克使用不安全的公共 WiFi 时，可以一键让手机的所有流量都经过这台 VPS 转发，瞬间实现<strong>全域网络加密</strong>。</p> <div class="not-prose my-4"> <div class="flex items-center gap-2 mb-2 px-1"> <span class="w-3 h-3 rounded-full bg-red-500"></span> <span class="w-3 h-3 rounded-full bg-yellow-500"></span> <span class="w-3 h-3 rounded-full bg-green-500"></span> <span class="text-xs text-slate-500 ml-2 font-mono">Exit Node 配置</span> </div> <pre class="bg-[#0f172a] p-6 rounded-xl border border-slate-700 shadow-md max-w-full overflow-x-auto">  <code class="font-mono text-sm text-blue-300"&gt;# 1. 开启系统 IP 转发功能
+echo 'net.ipv4.ip_forward = 1' | sudo tee -a /etc/sysctl.d/99-tailscale.conf
+echo 'net.ipv6.conf.all.forwarding = 1' | sudo tee -a /etc/sysctl.d/99-tailscale.conf
+sudo sysctl -p /etc/sysctl.d/99-tailscale.conf
+
+# 2. 启动时声明自己为出口节点
+sudo tailscale up --advertise-exit-node
+
+# 3. 在 Tailscale 管理后台审批该设备的 Exit Node 权限
+# 访问 https://login.tailscale.com/admin/machines → 找到设备 → Edit route settings
+
+# 4. 客户端连接时选择出口节点
+tailscale up --exit-node=&lt;exit-node-IP>    # 命令行
+# 或在手机/电脑的 Tailscale App 里图形化选择</code>
+</pre> </div> <h3 class="article-h3">2. 自建 DERP 中继服务器（国内加速）</h3> <p>国内网络环境复杂，P2P 打洞成功率有时不理想。Tailscale 官方节点在海外，延迟较高。进阶玩家通常会在国内 VPS 上部署 <strong>DERP 节点</strong>，强制让组网流量通过自己的国内服务器中继，将延迟从 300ms 降至 30ms。</p> <div class="not-prose my-4"> <div class="flex items-center gap-2 mb-2 px-1"> <span class="w-3 h-3 rounded-full bg-red-500"></span> <span class="w-3 h-3 rounded-full bg-yellow-500"></span> <span class="w-3 h-3 rounded-full bg-green-500"></span> <span class="text-xs text-slate-500 ml-2 font-mono">DERP 节点完整部署</span> </div> <pre class="bg-[#0f172a] p-6 rounded-xl border border-slate-700 shadow-md max-w-full overflow-x-auto">  <code class="font-mono text-sm text-yellow-300"&gt;# ── 在国内 VPS 上自建 DERP 中继节点 ─────────────────────────────────────────
+
+# 1. 安装 Go 环境（DERP 用 Go 编写）
+apt install golang-go -y
+# 或者用官方最新版：
+wget https://go.dev/dl/go1.22.linux-amd64.tar.gz
+tar -C /usr/local -xzf go1.22.linux-amd64.tar.gz
+export PATH=$PATH:/usr/local/go/bin
+
+# 2. 安装 derper（Tailscale DERP 服务端）
+go install tailscale.com/cmd/derper@latest
+
+# 3. 申请 SSL 证书（DERP 需要 HTTPS）
+certbot certonly --standalone -d derp.yourdomain.com
+
+# 4. 创建 systemd 服务文件
+cat > /etc/systemd/system/derper.service &lt;&lt; 'EOF'
+[Unit]
+Description=Tailscale DERP Server
+After=network.target
+
+[Service]
+Type=simple
+User=root
+ExecStart=/root/go/bin/derper \
+  --hostname=derp.yourdomain.com \
+  --certmode=manual \
+  --certdir=/etc/letsencrypt/live/derp.yourdomain.com \
+  --stun \
+  --verify-clients
+Restart=always
+
+[Install]
+WantedBy=multi-user.target
+EOF
+
+systemctl daemon-reload
+systemctl enable --now derper
+
+# 5. 在 Tailscale 管理后台配置自定义 DERP
+# 访问 https://login.tailscale.com/admin/dnsplit
+# 或在 ACL 策略中添加：
+# "derpMap": &#123;
+#   "OmitDefaultRegions": false,  // 保留官方节点作为备份
+#   "Regions": &#123;
+#     "900": &#123;
+#       "RegionID": 900,
+#       "RegionCode": "cn-custom",
+#       "RegionName": "China Custom DERP",
+#       "Nodes": [&#123;
+#         "Name": "1",
+#         "RegionID": 900,
+#         "HostName": "derp.yourdomain.com",
+#         "DERPPort": 443,
+#         "STUNPort": 3478
+#       &#125;]
+#     &#125;
+#   &#125;
+# &#125;
+
+# 6. 验证 DERP 节点可用
+tailscale netcheck</code>
+</pre> </div> <h2 id="headscale-setup" class="article-h2"> <span class="text-3xl">🖥️</span> 完全自托管：Headscale 控制器
+</h2> <p><strong>Headscale</strong> 是 Tailscale 控制平面（Coordination Server）的开源实现，100% 兼容 Tailscale 官方客户端，但控制权完全在自己手中。优势：<strong>无设备数量限制、数据不经过 Tailscale 服务器、控制服务器可以部署在国内（解决登录被墙问题）</strong>。</p> <div class="not-prose grid grid-cols-1 sm:grid-cols-3 gap-4 my-6"> <div class="p-4 bg-purple-50 dark:bg-purple-900/10 border border-purple-200 dark:border-purple-800 rounded-xl text-center"> <span class="text-2xl block mb-1">♾️</span> <h4 class="font-bold text-purple-900 dark:text-purple-200 text-xs mb-1">无设备限制</h4> <p class="text-xs text-slate-600 dark:text-slate-400">官方免费版限 100 台，Headscale 无限制</p> </div><div class="p-4 bg-purple-50 dark:bg-purple-900/10 border border-purple-200 dark:border-purple-800 rounded-xl text-center"> <span class="text-2xl block mb-1">🔒</span> <h4 class="font-bold text-purple-900 dark:text-purple-200 text-xs mb-1">数据完全自控</h4> <p class="text-xs text-slate-600 dark:text-slate-400">控制平面数据不经过 Tailscale 服务器</p> </div><div class="p-4 bg-purple-50 dark:bg-purple-900/10 border border-purple-200 dark:border-purple-800 rounded-xl text-center"> <span class="text-2xl block mb-1">🇨🇳</span> <h4 class="font-bold text-purple-900 dark:text-purple-200 text-xs mb-1">解决国内访问</h4> <p class="text-xs text-slate-600 dark:text-slate-400">控制服务器部署在国内，登录认证不被墙</p> </div> </div> <h3 class="article-h3">安装 Headscale</h3> <div class="not-prose my-4"> <div class="flex items-center gap-2 mb-2 px-1"> <span class="w-3 h-3 rounded-full bg-red-500"></span> <span class="w-3 h-3 rounded-full bg-yellow-500"></span> <span class="w-3 h-3 rounded-full bg-green-500"></span> <span class="text-xs text-slate-500 ml-2 font-mono">Headscale 安装</span> </div> <pre class="bg-[#0f172a] p-6 rounded-xl border border-slate-700 shadow-md max-w-full overflow-x-auto">  <code class="font-mono text-sm text-purple-300"&gt;# ── Headscale：完全开源的 Tailscale 自托管控制服务器 ────────────────────────
+# 官方文档：https://headscale.net
+
+# 1. 下载最新版 Headscale
+VERSION=$(curl -s https://api.github.com/repos/juanfont/headscale/releases/latest \
+  | grep '"tag_name"' | cut -d'"' -f4)
+wget "https://github.com/juanfont/headscale/releases/download/$&#123;VERSION&#125;/headscale_linux_amd64" \
+  -O /usr/local/bin/headscale
+chmod +x /usr/local/bin/headscale
+
+# 2. 创建配置目录和用户
+mkdir -p /etc/headscale /var/lib/headscale
+useradd -r -d /var/lib/headscale -s /bin/false headscale
+
+# 3. 生成默认配置文件
+headscale generate config > /etc/headscale/config.yaml</code>
+</pre> </div> <h3 class="article-h3">关键配置项</h3> <div class="not-prose my-4"> <div class="flex items-center gap-2 mb-2 px-1"> <span class="w-3 h-3 rounded-full bg-red-500"></span> <span class="w-3 h-3 rounded-full bg-yellow-500"></span> <span class="w-3 h-3 rounded-full bg-green-500"></span> <span class="text-xs text-slate-500 ml-2 font-mono">/etc/headscale/config.yaml（关键配置）</span> </div> <pre class="bg-[#0f172a] p-6 rounded-xl border border-slate-700 shadow-md max-w-full overflow-x-auto">  <code class="font-mono text-sm text-slate-300"># 文件路径：/etc/headscale/config.yaml（关键配置项）
+
+# 服务器地址（必须是 HTTPS，客户端用此地址连接）
+server_url: https://headscale.yourdomain.com:443
+
+# 监听地址
+listen_addr: 0.0.0.0:8080
+
+# 分配给设备的虚拟 IP 段
+ip_prefixes:
+  - fd7a:115c:a1e0::/48
+  - 100.64.0.0/10
+
+# DNS 配置（MagicDNS）
+dns_config:
+  magic_dns: true
+  base_domain: headscale.internal    # 设备通过此域名互访
+  nameservers:
+    - 1.1.1.1
+    - 8.8.8.8
+
+# 数据库（默认 SQLite，生产可改为 PostgreSQL）
+db_type: sqlite3
+db_path: /var/lib/headscale/db.sqlite
+
+# DERP 配置（可接入自建 DERP）
+derp:
+  server:
+    enabled: false
+  urls:
+    - https://controlplane.tailscale.com/derpmap/default</code>
+</pre> </div> <h3 class="article-h3">日常管理命令</h3> <div class="not-prose my-4"> <pre class="bg-[#0f172a] p-6 rounded-xl border border-slate-700 shadow-md max-w-full overflow-x-auto">  <code class="font-mono text-sm text-green-400"&gt;# ── Headscale 日常管理命令 ──────────────────────────────────────────────────
+
+# 创建用户命名空间（相当于 Tailscale 的 Tailnet）
+headscale users create myuser
+
+# 生成设备注册 Key（用于新设备加入）
+headscale preauthkeys create --user myuser --reusable --expiration 24h
+
+# 查看已注册设备
+headscale nodes list
+
+# 删除设备
+headscale nodes delete --identifier &lt;node-id&gt;
+
+# 客户端连接 Headscale（替换官方控制服务器地址）
+sudo tailscale up \
+  --login-server=https://headscale.yourdomain.com \
+  --authkey=&lt;上面生成的PreAuthKey&gt;
+
+# 查看路由
+headscale routes list
+headscale routes enable --route &lt;route-id></code>
+</pre> </div> <h2 id="zerotier-setup" class="article-h2"> <span class="text-3xl">🌍</span> 实战：ZeroTier 经典组网
+</h2> <p>如果您更倾向于完全自主控制网络（不依赖第三方 OAuth 登录），或者需要处理更复杂的二层网络（Layer 2）协议（如 SMB 网上邻居、游戏局域网联机），<strong>ZeroTier</strong> 是更好的选择。</p> <div class="not-prose my-4"> <div class="flex items-center gap-2 mb-2 px-1"> <span class="w-3 h-3 rounded-full bg-red-500"></span> <span class="w-3 h-3 rounded-full bg-yellow-500"></span> <span class="w-3 h-3 rounded-full bg-green-500"></span> <span class="text-xs text-slate-500 ml-2 font-mono">ZeroTier 安装与加入网络</span> </div> <pre class="bg-[#0f172a] p-6 rounded-xl border border-slate-700 shadow-md max-w-full overflow-x-auto">  <code class="font-mono text-sm text-purple-300"># 1. 一键安装 ZeroTier
+curl -s https://install.zerotier.com | sudo bash
+
+# 2. 加入虚拟网络 (将 NETWORK_ID 替换为控制台生成的 16 位 ID)
+sudo zerotier-cli join NETWORK_ID
+
+# 3. 检查连接状态
+sudo zerotier-cli listnetworks
+
+# 4. 查看当前节点信息
+sudo zerotier-cli info</code>
+</pre> </div> <div class="not-prose bg-amber-50 dark:bg-amber-900/10 border-l-4 border-amber-400 p-4 rounded-r-xl my-4"> <p class="text-sm text-amber-900 dark:text-amber-100 m-0 leading-relaxed">
+⚠️ <strong>核心提示：</strong> 加入网络后，必须登录 <a href="https://my.zerotier.com" target="_blank" class="text-amber-700 dark:text-amber-300 underline">ZeroTier Central 控制台</a>，手动勾选新加入设备的 <strong>Auth</strong> 复选框，设备才能获得 IP 并通信。这是新手最容易卡住的地方。
+</p> </div> <h2 id="zerotier-moon" class="article-h2"> <span class="text-3xl">🌙</span> 进阶：ZeroTier Moon 国内加速节点
+</h2> <p>ZeroTier 的 P2P 失败时会通过官方 Root Server 中继，但官方节点在海外，国内延迟很高。<strong>Moon 节点</strong>是用户自建的私有 Root Server，部署在国内 VPS 上后，P2P 失败时优先走国内 Moon 中继，延迟从 200ms+ 降至 30-50ms。</p> <div class="not-prose my-4"> <div class="flex items-center gap-2 mb-2 px-1"> <span class="w-3 h-3 rounded-full bg-red-500"></span> <span class="w-3 h-3 rounded-full bg-yellow-500"></span> <span class="w-3 h-3 rounded-full bg-green-500"></span> <span class="text-xs text-slate-500 ml-2 font-mono">ZeroTier Moon 节点完整部署</span> </div> <pre class="bg-[#0f172a] p-6 rounded-xl border border-slate-700 shadow-md max-w-full overflow-x-auto">  <code class="font-mono text-sm text-slate-300"&gt;# ── ZeroTier Moon 节点：国内 VPS 加速中继 ───────────────────────────────────
+# 在国内低延迟 VPS 上执行以下步骤
+
+# 1. 安装 ZeroTier（同普通节点）
+curl -s https://install.zerotier.com | sudo bash
+
+# 2. 获取当前节点 ID
+sudo zerotier-cli info
+# 输出格式：200 info &lt;节点ID&gt; &lt;版本&gt; ONLINE
+# 记录下 10位 节点ID，如：abcdef1234
+
+# 3. 生成 Moon 配置文件
+cd /var/lib/zerotier-one
+sudo zerotier-idtool initmoon identity.public &gt; moon.json
+
+# 4. 编辑 moon.json，添加服务器 IP 信息
+# 找到 "stableEndpoints" 字段，修改为：
+# "stableEndpoints": ["你的VPS公网IP/9993"]
+# 例如：
+# "stableEndpoints": ["123.45.67.89/9993"]
+
+# 5. 生成 Moon 文件（生成 .moon 后缀的文件）
+sudo zerotier-idtool genmoon moon.json
+# 会生成一个类似 000000abcdef1234.moon 的文件
+
+# 6. 将 .moon 文件放到 moons.d 目录
+sudo mkdir -p /var/lib/zerotier-one/moons.d
+sudo cp *.moon /var/lib/zerotier-one/moons.d/
+sudo systemctl restart zerotier-one
+
+# 7. 在所有其他设备上加入 Moon（执行两次是正确的）
+sudo zerotier-cli orbit &lt;节点ID&gt; &lt;节点ID>
+# 例如：sudo zerotier-cli orbit abcdef1234 abcdef1234
+
+# 8. 验证 Moon 连接
+sudo zerotier-cli listpeers | grep MOON
+# 看到 MOON 字样说明成功
+
+# 9. 防火墙开放 ZeroTier 端口
+ufw allow 9993/udp</code>
+</pre> </div> <h2 id="netbird-setup" class="article-h2"> <span class="text-3xl">🐦</span> 新兴：Netbird 全自托管组网
+</h2> <p><strong>Netbird</strong> 是 2023-2026 年快速崛起的开源 Mesh VPN，基于 WireGuard，对标 Tailscale 但<strong>完全支持自托管</strong>（包括控制平面）。支持 SSO 登录（Google/GitHub/Okta/自建 IDP），自带 Web 管理界面，非常适合需要团队协作且不想依赖 Tailscale 官方服务器的场景。</p> <div class="not-prose my-4"> <div class="flex items-center gap-2 mb-2 px-1"> <span class="w-3 h-3 rounded-full bg-red-500"></span> <span class="w-3 h-3 rounded-full bg-yellow-500"></span> <span class="w-3 h-3 rounded-full bg-green-500"></span> <span class="text-xs text-slate-500 ml-2 font-mono">Netbird 云服务 + 自托管两种方案</span> </div> <pre class="bg-[#0f172a] p-6 rounded-xl border border-slate-700 shadow-md max-w-full overflow-x-auto">  <code class="font-mono text-sm text-green-400"># ── Netbird：完全开源、可自托管的现代 Mesh VPN ──────────────────────────────
+# GitHub: https://github.com/netbirdio/netbird  (2025-2026 快速增长)
+# 特点：完全兼容 WireGuard，支持 SSO 登录，自带 Web 管理界面
+
+# ── 方案一：使用 Netbird 官方云服务（最简单）────────────────────────────────
+# 在 app.netbird.io 注册账号，支持 Google/GitHub/微软 SSO 登录
+# 免费版：5台设备，无限流量
+
+# 安装客户端（Linux）
+curl -fsSL https://pkgs.netbird.io/install.sh | sh
+
+# 登录（自动打开浏览器授权）
+netbird up
+
+# 查看组网状态
+netbird status
+
+# ── 方案二：完全自托管（Netbird Self-Hosted）────────────────────────────────
+# 前提：一台有公网 IP 的 VPS + Docker
+
+# 1. 下载 Netbird 自托管部署脚本
+curl -o docker-compose.yml \
+  https://raw.githubusercontent.com/netbirdio/netbird/main/infrastructure_files/docker-compose.yml
+
+# 2. 下载环境变量示例文件
+curl -o setup.env \
+  https://raw.githubusercontent.com/netbirdio/netbird/main/infrastructure_files/setup.env
+
+# 3. 修改 setup.env 中的关键配置：
+# NETBIRD_DOMAIN=vpn.yourdomain.com
+# NETBIRD_LETSENCRYPT_EMAIL=your@email.com
+
+# 4. 一键启动（自动申请 SSL 证书）
+docker compose up -d
+
+# 5. 客户端连接自托管服务器
+netbird up --management-url https://vpn.yourdomain.com:443</code>
+</pre> </div> <h2 id="wireguard-setup" class="article-h2"> <span class="text-3xl">🔧</span> 极简：WireGuard 原生两点组网
+</h2> <p>Tailscale/ZeroTier/Netbird 都是基于 WireGuard 的上层封装，提供了自动发现和控制平面。如果您只需要<strong>固定两台机器互联</strong>，不需要多设备管理界面，可以直接使用 WireGuard 原生——配置文件只有十几行，无任何第三方依赖，内核级加密性能最高。</p> <div class="not-prose my-4"> <div class="flex items-center gap-2 mb-2 px-1"> <span class="w-3 h-3 rounded-full bg-red-500"></span> <span class="w-3 h-3 rounded-full bg-yellow-500"></span> <span class="w-3 h-3 rounded-full bg-green-500"></span> <span class="text-xs text-slate-500 ml-2 font-mono">WireGuard 服务端 + 客户端完整配置</span> </div> <pre class="bg-[#0f172a] p-6 rounded-xl border border-slate-700 shadow-md max-w-full overflow-x-auto">  <code class="font-mono text-sm text-slate-300"&gt;# ── WireGuard 原生两点组网（最轻量，手动配置）──────────────────────────────
+# 适用场景：固定两台机器互联，不需要多设备管理界面，追求极简
+
+# ── 服务端（VPS，有公网IP）────────────────────────────────────────────────
+apt install wireguard -y
+
+# 生成服务端密钥对
+wg genkey | tee /etc/wireguard/server_private.key | wg pubkey &gt; /etc/wireguard/server_public.key
+chmod 600 /etc/wireguard/server_private.key
+
+# 查看生成的密钥（记录下来）
+cat /etc/wireguard/server_private.key   # 服务端私钥
+cat /etc/wireguard/server_public.key    # 服务端公钥
+
+# 创建服务端配置文件
+cat &gt; /etc/wireguard/wg0.conf &lt;&lt; 'WGEOF'
+[Interface]
+Address = 10.10.0.1/24         # VPN 内网地址
+ListenPort = 51820             # 监听端口
+PrivateKey = &lt;服务端私钥&gt;
+PostUp = iptables -A FORWARD -i wg0 -j ACCEPT; iptables -t nat -A POSTROUTING -o eth0 -j MASQUERADE
+PostDown = iptables -D FORWARD -i wg0 -j ACCEPT; iptables -t nat -D POSTROUTING -o eth0 -j MASQUERADE
+
+[Peer]
+PublicKey = &lt;客户端公钥&gt;         # 稍后填写
+AllowedIPs = 10.10.0.2/32       # 客户端的 VPN 内网地址
+WGEOF
+
+# 开放防火墙端口
+ufw allow 51820/udp
+
+# ── 客户端（家庭/办公网络，可以没有公网IP）──────────────────────────────────
+apt install wireguard -y
+
+# 生成客户端密钥对
+wg genkey | tee /etc/wireguard/client_private.key | wg pubkey &gt; /etc/wireguard/client_public.key
+
+# 创建客户端配置文件
+cat &gt; /etc/wireguard/wg0.conf &lt;&lt; 'WGEOF'
+[Interface]
+Address = 10.10.0.2/24         # 客户端 VPN 内网地址
+PrivateKey = &lt;客户端私钥&gt;
+
+[Peer]
+PublicKey = &lt;服务端公钥&gt;         # 服务端公钥
+Endpoint = &lt;服务端公网IP>:51820  # 服务端地址和端口
+AllowedIPs = 10.10.0.0/24       # 允许路由的网段（只走 VPN 内网）
+# AllowedIPs = 0.0.0.0/0        # 全流量走 VPN（改成这个相当于 Exit Node）
+PersistentKeepalive = 25        # 保持连接（NAT 穿透）
+WGEOF
+
+# ── 双方互相填写对方公钥后启动 ────────────────────────────────────────────
+# 将客户端公钥填入服务端 wg0.conf 的 [Peer] PublicKey
+# 将服务端公钥填入客户端 wg0.conf 的 [Peer] PublicKey
+
+# 启动并设置开机自启
+wg-quick up wg0
+systemctl enable wg-quick@wg0
+
+# 验证连接
+wg show                        # 查看握手状态
+ping 10.10.0.1                 # 客户端 ping 服务端（应该通）</code>
+</pre> </div> <h2 id="sdwan-vs-frp" class="article-h2"> <span class="text-3xl">📊</span> 架构对比：SD-WAN vs 内网穿透
+</h2> <div class="not-prose overflow-x-auto border border-slate-200 dark:border-slate-700 rounded-xl my-8"> <table> <thead class="bg-slate-50 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-700"> <tr> <th class="px-6 py-4 font-semibold text-slate-700 dark:text-slate-300 whitespace-nowrap w-1/6">维度</th> <th class="px-6 py-4 font-semibold text-slate-700 dark:text-slate-300 w-2/5">FRP / 内网穿透</th> <th class="px-6 py-4 font-semibold text-slate-700 dark:text-slate-300 w-2/5">Tailscale / SD-WAN</th> </tr> </thead> <tbody class="divide-y divide-slate-100 dark:divide-slate-700 text-slate-600 dark:text-slate-400"> <tr> <td class="px-6 py-4 font-bold text-slate-900 dark:text-white">安全性</td> <td class="px-6 py-4">需暴露端口到公网，易被扫描</td> <td class="px-6 py-4">完全不开放入站端口，零信任架构</td> </tr> <tr> <td class="px-6 py-4 font-bold text-slate-900 dark:text-white">配置难度</td> <td class="px-6 py-4">需要手动配置服务端和客户端</td> <td class="px-6 py-4">几乎零配置，一键登录</td> </tr> <tr> <td class="px-6 py-4 font-bold text-slate-900 dark:text-white">流量路径</td> <td class="px-6 py-4">所有流量必须经过 VPS 中转</td> <td class="px-6 py-4">优先 P2P 直连，速度不受 VPS 带宽限制</td> </tr> <tr> <td class="px-6 py-4 font-bold text-slate-900 dark:text-white">适用场景</td> <td class="px-6 py-4">将单个内网服务对外暴露（如 NAS 远程访问）</td> <td class="px-6 py-4">多设备互联、访问内网全部资源</td> </tr> <tr> <td class="px-6 py-4 font-bold text-slate-900 dark:text-white">需要 VPS</td> <td class="px-6 py-4">必须，且 VPS 带宽决定速度上限</td> <td class="px-6 py-4">可选（仅 DERP/Moon 中继时需要）</td> </tr> <tr> <td class="px-6 py-4 font-bold text-slate-900 dark:text-white">管理界面</td> <td class="px-6 py-4">需自建或无</td> <td class="px-6 py-4">Tailscale/Netbird 提供 Web 控制台</td> </tr> </tbody> </table> </div> <h2 id="faq" class="article-h2"><span class="text-3xl">❓</span> 常见问题解答</h2> <div class="not-prose space-y-4 my-8"> <details class="group bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl p-6 hover:shadow-md transition-all"> <summary class="font-bold text-slate-900 dark:text-white cursor-pointer flex items-center justify-between gap-4 text-sm"> <span>Tailscale 和 ZeroTier 怎么选？有什么核心区别？</span> <span class="text-slate-400 text-xl group-open:rotate-45 transition-transform">+</span> </summary> <p class="text-xs text-slate-600 dark:text-slate-400 mt-4 leading-relaxed">
+两者的核心差异：<strong>Tailscale</strong> 基于 WireGuard，配置极简（一键登录），P2P 打洞能力最强，个人免费版支持 3 个用户 / 100 台设备，最适合快速搭建、无需深度定制的场景。<strong>ZeroTier</strong> 工作在二层（Layer 2），能模拟真实以太网，支持广播/组播协议（如 SMB 网上邻居、Bonjour 局域网发现），更适合需要局域网级别透明互通（如 NAS 发现、游戏联机）的场景；控制权完全在自己手中，可完全自托管（ZeroTier Self-Hosted）。<strong>2026 年推荐选择</strong>：大多数人用 Tailscale 就够了；如果需要二层透明组网或企业级自托管控制，选 ZeroTier；如果需要 SSO + 完全自托管，考虑 Netbird；只需两点互联且追求极简，直接用 WireGuard 原生。
+</p> </details> <details class="group bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl p-6 hover:shadow-md transition-all"> <summary class="font-bold text-slate-900 dark:text-white cursor-pointer flex items-center justify-between gap-4 text-sm"> <span>Tailscale 组网后两台机器延迟很高，如何判断是 P2P 直连还是中继？</span> <span class="text-slate-400 text-xl group-open:rotate-45 transition-transform">+</span> </summary> <p class="text-xs text-slate-600 dark:text-slate-400 mt-4 leading-relaxed">
+执行 <code>tailscale status</code>，在输出中找到对方设备，查看连接状态：<code>direct</code> 表示 P2P 直连（延迟等于物理延迟），<code>relay</code> 表示通过 DERP 中继（延迟 = 物理延迟 × 2 + 中继节点延迟）。更详细的诊断用 <code>tailscale netcheck</code>，它会列出所有 DERP 节点的延迟并显示 UDP 打洞是否可用。<strong>打洞失败的常见原因</strong>：① 双方都在对称 NAT 后面（企业网络/运营商 NAT）；② 防火墙拦截了 UDP 41641 端口；③ IPv6 未正确配置。<strong>解决方案</strong>：在延迟低的国内 VPS 上自建 DERP 节点，将中继延迟从 200-300ms 降至 30-50ms，即使无法直连也能有较好体验。
+</p> </details> <details class="group bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl p-6 hover:shadow-md transition-all"> <summary class="font-bold text-slate-900 dark:text-white cursor-pointer flex items-center justify-between gap-4 text-sm"> <span>如何将整个局域网（而非单台机器）接入 Tailscale 网络？</span> <span class="text-slate-400 text-xl group-open:rotate-45 transition-transform">+</span> </summary> <p class="text-xs text-slate-600 dark:text-slate-400 mt-4 leading-relaxed">
+使用 <strong>Subnet Router（子网路由器）</strong>功能（见本文章节）：在局域网中选一台安装了 Tailscale 的设备（如 NAS 或树莓派），以该设备为网关，让整个子网的流量通过它路由到 Tailscale 网络中。步骤：① 开启 IP 转发；② 执行 <code>sudo tailscale up --advertise-routes=192.168.1.0/24</code>（替换为你的局域网网段）；③ 在 Tailscale 管理后台审批该子网路由；④ 其他组网设备在"设置"中开启"使用子网路由"（<code>--accept-routes</code>）。完成后，您在世界任何地方都可以直接访问家里局域网内的设备（如 <code>192.168.1.100</code>），就像人在家一样。
+</p> </details> <details class="group bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl p-6 hover:shadow-md transition-all"> <summary class="font-bold text-slate-900 dark:text-white cursor-pointer flex items-center justify-between gap-4 text-sm"> <span>Tailscale 免费版有什么限制？超过限制怎么办？</span> <span class="text-slate-400 text-xl group-open:rotate-45 transition-transform">+</span> </summary> <p class="text-xs text-slate-600 dark:text-slate-400 mt-4 leading-relaxed">
+Tailscale 免费版（Personal）：100 台设备、3 个用户（共享同一 Tailnet）、1 个子网路由器、无 ACL 策略限制。对个人用户来说完全够用。超出限制的方案：① <strong>付费升级</strong>：Personal Pro $6/月，支持更多用户和高级功能；② <strong>Headscale（开源替代品）</strong>（见本文章节）：完全兼容 Tailscale 协议的自托管控制服务器，无任何设备数量限制。在一台 VPS 上部署 Headscale 后，客户端将控制服务器指向自建服务器而非 Tailscale 官方，所有设备数据不经过 Tailscale 服务器，适合对隐私有高要求或需要 100+ 设备组网的场景；③ <strong>改用 ZeroTier 自托管</strong>：ZeroTier 的 Moon 节点 + 自托管控制器，完全开源且无设备限制。
+</p> </details> <details class="group bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl p-6 hover:shadow-md transition-all"> <summary class="font-bold text-slate-900 dark:text-white cursor-pointer flex items-center justify-between gap-4 text-sm"> <span>组网后如何访问组网内其他设备上的 Docker 容器？</span> <span class="text-slate-400 text-xl group-open:rotate-45 transition-transform">+</span> </summary> <p class="text-xs text-slate-600 dark:text-slate-400 mt-4 leading-relaxed">
+直接用 <strong>Tailscale IP + 容器映射的端口</strong>访问即可。例如对方 Tailscale IP 是 <code>100.64.1.2</code>，容器端口映射为 <code>-p 8080:80</code>，则访问 <code>http://100.64.1.2:8080</code>。注意：容器端口必须绑定到 <code>0.0.0.0</code>（默认）而非 <code>127.0.0.1</code>，否则只监听本机。进阶用法：在对方机器上部署 Nginx 反代，将各容器服务统一用子域名暴露（如 <code>nextcloud.internal.yourdomain.com</code>），并在 Tailscale 网络内的 AdGuard Home（见第26篇）配置 DNS 重写，实现组网内的 DNS 服务发现——无需记忆端口号。
+</p> </details> <details class="group bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl p-6 hover:shadow-md transition-all"> <summary class="font-bold text-slate-900 dark:text-white cursor-pointer flex items-center justify-between gap-4 text-sm"> <span>ZeroTier 加入网络后一直显示 REQUESTING_CONFIGURATION，无法获得 IP？</span> <span class="text-slate-400 text-xl group-open:rotate-45 transition-transform">+</span> </summary> <p class="text-xs text-slate-600 dark:text-slate-400 mt-4 leading-relaxed">
+这是 ZeroTier 新手最常见的问题。ZeroTier 默认网络是<strong>私有网络</strong>，新设备加入后需要管理员手动授权，否则设备永远处于等待状态。解决步骤：① 登录 <a href="https://my.zerotier.com" target="_blank" class="text-blue-600 hover:underline">my.zerotier.com</a>；② 点击您的网络 Network ID；③ 下滑到 Members 列表，找到新加入的设备（通过 Node ID 识别）；④ 勾选该设备行左侧的 <strong>Auth</strong> 复选框；⑤ 稍等几秒，设备会自动获得分配的 IP 地址。如果自动分配的 IP 不在您期望的网段，在 Advanced → Managed Routes 中修改 IP 分配范围。
+</p> </details> <details class="group bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl p-6 hover:shadow-md transition-all"> <summary class="font-bold text-slate-900 dark:text-white cursor-pointer flex items-center justify-between gap-4 text-sm"> <span>异地组网和 VPN 有什么区别？能替代 VPN 吗？</span> <span class="text-slate-400 text-xl group-open:rotate-45 transition-transform">+</span> </summary> <p class="text-xs text-slate-600 dark:text-slate-400 mt-4 leading-relaxed">
+技术上，Tailscale/ZeroTier 本质上也是 VPN（虚拟私有网络）的一种形式，但使用场景不同：<strong>传统 VPN</strong>（OpenVPN/WireGuard 原生）通常是将所有流量通过一台 VPS 出口，用于翻墙或企业远程接入；<strong>异地组网（Mesh VPN）</strong>的设计目标是多设备互联，流量优先 P2P 直连，不走单一出口节点（除非开启 Exit Node）。能否替代传统 VPN？<strong>部分场景可以</strong>：通过 Exit Node 功能，Tailscale 可以实现"全流量走 VPS 出口"，效果类似传统 VPN；但 Tailscale 和 ZeroTier 本身并不具备流量混淆能力，在 GFW 面前容易被识别和封锁，<strong>不适合作为翻墙工具</strong>（需要用第25篇的代理工具）。
+</p> </details> <details class="group bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl p-6 hover:shadow-md transition-all"> <summary class="font-bold text-slate-900 dark:text-white cursor-pointer flex items-center justify-between gap-4 text-sm"> <span>组网设备之间的流量有加密吗？安全性如何？</span> <span class="text-slate-400 text-xl group-open:rotate-45 transition-transform">+</span> </summary> <p class="text-xs text-slate-600 dark:text-slate-400 mt-4 leading-relaxed"> <strong>Tailscale</strong>：基于 WireGuard 协议，所有流量使用 ChaCha20-Poly1305 加密，密钥交换用 Curve25519 椭圆曲线，每次会话密钥唯一，安全性极高（军用级别）。即使流量经过 DERP 中继服务器，Tailscale 的服务器也<strong>无法解密</strong>内容（端对端加密）。<strong>ZeroTier</strong>：使用 Salsa20/Poly1305 加密，也是端对端加密。ZeroTier 的控制平面走中央服务器，流量平面是端对端加密，两者分离。<strong>WireGuard 原生</strong>：同样是 ChaCha20-Poly1305 + Curve25519，由于没有中间服务器介入，隐私性理论上最高。<strong>Headscale 自托管</strong>将控制平面也纳入自己掌控，隐私程度最高。
+</p> </details> <details class="group bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl p-6 hover:shadow-md transition-all"> <summary class="font-bold text-slate-900 dark:text-white cursor-pointer flex items-center justify-between gap-4 text-sm"> <span>Tailscale 在国内连接很慢甚至无法使用，有没有解决方案？</span> <span class="text-slate-400 text-xl group-open:rotate-45 transition-transform">+</span> </summary> <p class="text-xs text-slate-600 dark:text-slate-400 mt-4 leading-relaxed">
+Tailscale 在国内的主要问题是：① <strong>控制平面（login.tailscale.com）</strong>有时被墙，导致设备无法完成注册授权；② <strong>DERP 中继节点在海外</strong>，P2P 打洞失败时延迟极高。解决方案组合：① <strong>自建 DERP 节点</strong>（见本文章节）：在国内 VPS 上部署 DERP，在 Tailscale ACL 配置中将其设为优先 DERP 区域，打洞失败时走国内中继，延迟大幅下降；② <strong>迁移到 Headscale</strong>（见本文章节）：自托管控制服务器，访问控制平面变为访问自己的 VPS，彻底规避 Tailscale 官方域名被墙的问题；③ <strong>使用 ZeroTier + Moon 节点</strong>（见本文章节）：在国内 VPS 上搭建 ZeroTier Moon 节点，P2P 失败时优先走国内节点中继。
+</p> </details> <details class="group bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl p-6 hover:shadow-md transition-all"> <summary class="font-bold text-slate-900 dark:text-white cursor-pointer flex items-center justify-between gap-4 text-sm"> <span>完成异地组网后，下一步应该做什么？</span> <span class="text-slate-400 text-xl group-open:rotate-45 transition-transform">+</span> </summary> <p class="text-xs text-slate-600 dark:text-slate-400 mt-4 leading-relaxed">
+组网完成后，您的设备形成了一个安全的私密网络，按 30 篇路径的自然延伸：① <strong>代理服务器搭建</strong>（第25篇）：组网提供内网互通，代理解决出站流量问题，两者是互补关系——VPS 上的代理可以设置为只允许 Tailscale 内网 IP 访问，安全性大幅提升，参见<a href="/guides/proxy-server" class="text-blue-600 hover:underline ml-1">代理服务器搭建</a>；② <strong>私有 DNS 服务</strong>（第26篇）：在组网内的某台 VPS 上部署 AdGuard Home，为所有组网设备提供去广告、防污染的 DNS 解析，通过 Tailscale 的 Magic DNS 功能还能实现组网内的服务发现，参见<a href="/guides/dns-server-setup" class="text-blue-600 hover:underline ml-1">DNS 服务器搭建</a>；③ <strong>监控组网节点状态</strong>：在 Uptime Kuma 中添加各组网节点的内网 IP 监控，实时掌握所有机器的在线状态，参见<a href="/guides/server-monitoring" class="text-blue-600 hover:underline ml-1">服务器监控指南</a>。
+</p> </details> </div>  <div class="not-prose mt-16 border-t border-slate-200 dark:border-slate-800 pt-10"> <h2 id="next-steps" class="article-h2 !mt-0"> <span class="text-3xl">🚀</span> 下一步行动
+</h2> <p class="text-slate-600 dark:text-slate-400 mb-8 text-base leading-relaxed"> 虚拟内网搭好了，接下来延伸网络能力： </p> <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5 my-8"> <a href="/guides/proxy-server" class="group relative overflow-hidden flex min-h-[150px] items-start gap-4 rounded-2xl border border-slate-200/80 dark:border-slate-700/80 bg-white/95 dark:bg-slate-900/90 p-5 shadow-sm shadow-slate-200/50 dark:shadow-black/10 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-slate-200/70 dark:hover:shadow-black/20 hover:border-purple-500 dark:hover:border-purple-500"> <span class="pointer-events-none absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-purple-500 to-indigo-400"></span> <span class="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-2xl text-2xl shadow-sm ring-1 ring-inset ring-white/60 dark:ring-white/10 bg-gradient-to-br dark:to-purple-950/10 to-purple-50/30 dark:from-slate-800 transition-transform duration-300 group-hover:scale-105"> 🔐 </span> <div class="flex min-w-0 flex-1 flex-col"> <h4 class="mb-2 text-base sm:text-lg font-extrabold leading-snug text-slate-900 dark:text-white group-hover:text-purple-600 transition-colors">代理服务器搭建</h4> <p class="m-0 flex-1 text-sm leading-relaxed text-slate-600 dark:text-slate-400">Xray REALITY 防探测代理搭建，流量伪装与客户端配置全攻略。</p> <div class="mt-4 inline-flex items-center gap-2 text-xs font-bold dark:group-hover:text-purple-400 text-purple-600 dark:text-purple-400"> <span>开始学习</span> <svg class="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"></path></svg> </div> </div> </a><a href="/guides/dns-server-setup" class="group relative overflow-hidden flex min-h-[150px] items-start gap-4 rounded-2xl border border-slate-200/80 dark:border-slate-700/80 bg-white/95 dark:bg-slate-900/90 p-5 shadow-sm shadow-slate-200/50 dark:shadow-black/10 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-slate-200/70 dark:hover:shadow-black/20 hover:border-blue-500 dark:hover:border-blue-500"> <span class="pointer-events-none absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-blue-500 to-indigo-500"></span> <span class="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-2xl text-2xl shadow-sm ring-1 ring-inset ring-white/60 dark:ring-white/10 bg-gradient-to-br dark:to-blue-950/10 to-blue-50/30 dark:from-slate-800 transition-transform duration-300 group-hover:scale-105"> 📡 </span> <div class="flex min-w-0 flex-1 flex-col"> <h4 class="mb-2 text-base sm:text-lg font-extrabold leading-snug text-slate-900 dark:text-white group-hover:text-blue-600 transition-colors">DNS 服务器搭建</h4> <p class="m-0 flex-1 text-sm leading-relaxed text-slate-600 dark:text-slate-400">AdGuard Home 私有 DNS，组网设备共享去广告与防污染解析。</p> <div class="mt-4 inline-flex items-center gap-2 text-xs font-bold dark:group-hover:text-blue-400 text-blue-600 dark:text-blue-400"> <span>开始学习</span> <svg class="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"></path></svg> </div> </div> </a><a href="/vps-recommendations" class="group relative overflow-hidden flex min-h-[150px] items-start gap-4 rounded-2xl border border-slate-200/80 dark:border-slate-700/80 bg-white/95 dark:bg-slate-900/90 p-5 shadow-sm shadow-slate-200/50 dark:shadow-black/10 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-slate-200/70 dark:hover:shadow-black/20 hover:border-green-500 dark:hover:border-green-500"> <span class="pointer-events-none absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-green-500 to-emerald-400"></span> <span class="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-2xl text-2xl shadow-sm ring-1 ring-inset ring-white/60 dark:ring-white/10 bg-gradient-to-br dark:to-green-950/10 to-green-50/30 dark:from-slate-800 transition-transform duration-300 group-hover:scale-105"> ⭐ </span> <div class="flex min-w-0 flex-1 flex-col"> <h4 class="mb-2 text-base sm:text-lg font-extrabold leading-snug text-slate-900 dark:text-white group-hover:text-green-600 transition-colors">VPS 推荐榜单</h4> <p class="m-0 flex-1 text-sm leading-relaxed text-slate-600 dark:text-slate-400">查看已测评和待测候选 VPS 商家，先看结论再去官网。</p> <div class="mt-4 inline-flex items-center gap-2 text-xs font-bold dark:group-hover:text-green-400 text-green-600 dark:text-green-400"> <span>查看推荐</span> <svg class="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"></path></svg> </div> </div> </a><a href="/guides" class="group relative overflow-hidden flex min-h-[150px] items-start gap-4 rounded-2xl border border-slate-200/80 dark:border-slate-700/80 bg-white/95 dark:bg-slate-900/90 p-5 shadow-sm shadow-slate-200/50 dark:shadow-black/10 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-slate-200/70 dark:hover:shadow-black/20 hover:border-orange-500 dark:hover:border-orange-500"> <span class="pointer-events-none absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-orange-500 to-amber-400"></span> <span class="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-2xl text-2xl shadow-sm ring-1 ring-inset ring-white/60 dark:ring-white/10 bg-gradient-to-br dark:to-orange-950/10 to-orange-50/30 dark:from-slate-800 transition-transform duration-300 group-hover:scale-105"> 📚 </span> <div class="flex min-w-0 flex-1 flex-col"> <h4 class="mb-2 text-base sm:text-lg font-extrabold leading-snug text-slate-900 dark:text-white group-hover:text-orange-600 transition-colors">浏览更多教程</h4> <p class="m-0 flex-1 text-sm leading-relaxed text-slate-600 dark:text-slate-400">继续探索服务器安全、网站搭建、性能优化和 AI 环境主题。</p> <div class="mt-4 inline-flex items-center gap-2 text-xs font-bold dark:group-hover:text-orange-400 text-orange-600 dark:text-orange-400"> <span>探索教程</span> <svg class="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"></path></svg> </div> </div> </a> </div> <div class="mt-10 mb-4 overflow-hidden rounded-2xl border border-slate-200 bg-white dark:border-slate-700 dark:bg-slate-900"> <div class="h-1 bg-gradient-to-r from-blue-600 via-cyan-500 to-emerald-500"></div> <div class="grid gap-5 p-5 sm:p-6 lg:grid-cols-[minmax(0,1fr)_minmax(280px,360px)] lg:items-center"> <div class="min-w-0"> <div class="mb-3 flex flex-wrap gap-2"> <span class="inline-flex items-center gap-1.5 rounded-full bg-blue-50 px-3 py-1 text-xs font-bold text-blue-700 ring-1 ring-blue-100 dark:bg-blue-950/30 dark:text-blue-300 dark:ring-blue-900/60"> <svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4" aria-hidden="true"> <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"></path> </svg>
+先看证据
+</span> <span class="inline-flex items-center rounded-full bg-slate-50 px-3 py-1 text-xs font-bold text-slate-600 ring-1 ring-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:ring-slate-700">再决定是否下单</span> </div> <h3 class="m-0 text-lg font-extrabold leading-snug text-slate-900 dark:text-white sm:text-xl">下一步怎么走更稳？</h3> <p class="mt-2 max-w-3xl text-sm leading-relaxed text-slate-600 dark:text-slate-400 sm:text-base">准备选服务时，先看推荐榜单和真实测评，把线路、价格、用途和风险确认清楚；还在学习阶段，就回到教程索引继续按主题推进。</p> </div> <div class="grid w-full gap-2.5 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2"> <a href="/vps-recommendations" class="group/ctabtn1 inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-blue-600 px-5 py-3 text-sm font-bold text-white transition-all duration-200 hover:-translate-y-0.5 hover:bg-blue-700 hover:shadow-md hover:shadow-blue-600/20"> <svg class="h-4 w-4 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2" aria-hidden="true"> <path stroke-linecap="round" stroke-linejoin="round" d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"></path> </svg> <span>查看推荐榜单</span> <svg class="h-4 w-4 flex-shrink-0 transition-transform group-hover/ctabtn1:translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"></path></svg> </a> <a href="/guides" class="group/ctabtn2 inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-slate-200 bg-slate-50 px-5 py-3 text-sm font-semibold text-slate-700 transition-all duration-200 hover:-translate-y-0.5 hover:bg-white hover:shadow-md dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"> <svg class="h-4 w-4 flex-shrink-0 text-blue-600 dark:text-blue-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2" aria-hidden="true"> <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13M6.5 4.75A2.25 2.25 0 0 0 4.25 7v11.25A1.75 1.75 0 0 1 6 16.5h6m5.5-11.75A2.25 2.25 0 0 1 19.75 7v11.25A1.75 1.75 0 0 0 18 16.5h-6m0-10.247c1.07-.795 2.63-1.503 5.5-1.503"></path> </svg> <span>回到教程索引</span> <svg class="h-4 w-4 flex-shrink-0 transition-transform group-hover/ctabtn2:translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"></path></svg> </a> </div> </div> </div> </div> </article> <aside class="hidden lg:block w-64 xl:w-72 flex-shrink-0"> <div class="sticky top-24 space-y-8"> <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 shadow-md border border-slate-200 dark:border-slate-800"> <div class="flex justify-between text-xs font-medium text-slate-600 dark:text-slate-400 mb-2"> <span>阅读进度</span> <span id="progress-percent">0%</span> </div> <div class="h-2 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden"> <div id="progress-bar" class="h-full bg-gradient-to-r from-blue-600 to-indigo-600 transition-all duration-300 rounded-full" style="width: 0%"></div> </div> </div> <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 shadow-md border border-slate-200 dark:border-slate-800"> <h3 class="font-bold text-slate-900 dark:text-white mb-4 flex items-center gap-2 text-sm"> <svg class="w-4 h-4 text-blue-600 dark:text-blue-400" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h7"></path></svg>
+文章目录
+</h3> <nav class="toc-nav space-y-1" aria-label="文章目录"> <a href="#what-is-sdwan" data-toc-link="what-is-sdwan" class="block py-2 px-3 text-sm text-slate-600 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-950/30 rounded-lg transition-all border-l-2 border-transparent hover:border-blue-600 dark:hover:border-blue-500 -ml-px"> 什么是异地组网 (SD-WAN)？ </a><a href="#tools-compare" data-toc-link="tools-compare" class="block py-2 px-3 text-sm text-slate-600 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-950/30 rounded-lg transition-all border-l-2 border-transparent hover:border-blue-600 dark:hover:border-blue-500 -ml-px"> 方案选型：四大组网工具对比 </a><a href="#tailscale-setup" data-toc-link="tailscale-setup" class="block py-2 px-3 text-sm text-slate-600 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-950/30 rounded-lg transition-all border-l-2 border-transparent hover:border-blue-600 dark:hover:border-blue-500 -ml-px"> 实战：Tailscale 极速组网 </a><a href="#tailscale-subnet" data-toc-link="tailscale-subnet" class="block py-2 px-3 text-sm text-slate-600 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-950/30 rounded-lg transition-all border-l-2 border-transparent hover:border-blue-600 dark:hover:border-blue-500 -ml-px"> 进阶：Subnet Router 子网路由 </a><a href="#tailscale-acl" data-toc-link="tailscale-acl" class="block py-2 px-3 text-sm text-slate-600 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-950/30 rounded-lg transition-all border-l-2 border-transparent hover:border-blue-600 dark:hover:border-blue-500 -ml-px"> 进阶：ACL 访问控制策略 </a><a href="#tailscale-advanced" data-toc-link="tailscale-advanced" class="block py-2 px-3 text-sm text-slate-600 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-950/30 rounded-lg transition-all border-l-2 border-transparent hover:border-blue-600 dark:hover:border-blue-500 -ml-px"> 高阶：Exit Node 与 DERP 自建 </a><a href="#headscale-setup" data-toc-link="headscale-setup" class="block py-2 px-3 text-sm text-slate-600 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-950/30 rounded-lg transition-all border-l-2 border-transparent hover:border-blue-600 dark:hover:border-blue-500 -ml-px"> 完全自托管：Headscale 控制器 </a><a href="#zerotier-setup" data-toc-link="zerotier-setup" class="block py-2 px-3 text-sm text-slate-600 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-950/30 rounded-lg transition-all border-l-2 border-transparent hover:border-blue-600 dark:hover:border-blue-500 -ml-px"> 实战：ZeroTier 经典组网 </a><a href="#zerotier-moon" data-toc-link="zerotier-moon" class="block py-2 px-3 text-sm text-slate-600 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-950/30 rounded-lg transition-all border-l-2 border-transparent hover:border-blue-600 dark:hover:border-blue-500 -ml-px"> 进阶：ZeroTier Moon 国内加速节点 </a><a href="#netbird-setup" data-toc-link="netbird-setup" class="block py-2 px-3 text-sm text-slate-600 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-950/30 rounded-lg transition-all border-l-2 border-transparent hover:border-blue-600 dark:hover:border-blue-500 -ml-px"> 新兴：Netbird 全自托管组网 </a><a href="#wireguard-setup" data-toc-link="wireguard-setup" class="block py-2 px-3 text-sm text-slate-600 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-950/30 rounded-lg transition-all border-l-2 border-transparent hover:border-blue-600 dark:hover:border-blue-500 -ml-px"> 极简：WireGuard 原生两点组网 </a><a href="#sdwan-vs-frp" data-toc-link="sdwan-vs-frp" class="block py-2 px-3 text-sm text-slate-600 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-950/30 rounded-lg transition-all border-l-2 border-transparent hover:border-blue-600 dark:hover:border-blue-500 -ml-px"> 架构对比：SD-WAN vs 内网穿透 </a><a href="#faq" data-toc-link="faq" class="block py-2 px-3 text-sm text-slate-600 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-950/30 rounded-lg transition-all border-l-2 border-transparent hover:border-blue-600 dark:hover:border-blue-500 -ml-px"> 常见问题解答 </a><a href="#next-steps" data-toc-link="next-steps" class="block py-2 px-3 text-sm text-slate-600 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-950/30 rounded-lg transition-all border-l-2 border-transparent hover:border-blue-600 dark:hover:border-blue-500 -ml-px"> 下一步行动 </a> </nav> </div> <div class="rounded-2xl bg-gradient-to-br from-blue-600 via-blue-700 to-indigo-700 dark:from-blue-700 dark:via-blue-800 dark:to-indigo-900 p-6 shadow-xl shadow-blue-900/20 relative overflow-hidden"> <div class="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAwIiBoZWlnaHQ9IjIwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48ZGVmcz48cGF0dGVybiBpZD0iZ3JpZCIgd2lkdGg9IjQwIiBoZWlnaHQ9IjQwIiBwYXR0ZXJuVW5pdHM9InVzZXJTcGFjZU9uVXNlIj48cGF0aCBkPSJNIDQwIDAgTCAwIDAgMCA0MCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJ3aGl0ZSIgc3Ryb2tlLW9wYWNpdHk9IjAuMDUiIHN0cm9rZS13aWR0aD0iMSIvPjwvcGF0dGVybj48L2RlZnM+PHJlY3Qgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgZmlsbD0idXJsKCNncmlkKSIvPjwvc3ZnPg==')] opacity-30"></div> <div class="relative"> <div class="flex items-center gap-3 mb-3"> <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-white/20 backdrop-blur-sm text-white shadow-lg"> <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg> </span> <h4 class="font-bold text-white text-base">推荐 VPS</h4> </div> <p class="text-sm text-blue-100 mb-5 leading-relaxed"> <strong class="text-white">Hostinger</strong> - 新手建站首选<br> <strong class="text-white">DMIT</strong> - 追求极致线路
+</p> <a href="/vps-recommendations" class="flex w-full items-center justify-center gap-2 rounded-xl bg-white hover:bg-blue-50 px-4 py-3 text-sm font-bold text-blue-700 shadow-lg hover:shadow-xl transition-all group">
+查看完整榜单
+<svg class="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"></path></svg> </a> </div> </div> </div> </aside> </div> <button id="mobile-toc-btn" class="lg:hidden fixed bottom-20 right-4 z-40 p-4 bg-gradient-to-br from-blue-600 to-indigo-600 text-white rounded-full shadow-2xl shadow-blue-900/30 hover:scale-110 active:scale-95 transition-all backdrop-blur-sm border border-blue-500/50" aria-label="打开目录"> <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"> <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h7"></path> </svg> </button> <div id="mobile-toc" class="lg:hidden fixed inset-0 z-50 hidden" role="dialog" aria-modal="true" aria-labelledby="mobile-toc-title"> <div class="absolute inset-0 bg-black/60 backdrop-blur-sm" id="mobile-toc-backdrop"></div> <div class="absolute right-0 top-0 bottom-0 w-full max-w-sm bg-white dark:bg-slate-900 shadow-2xl transform transition-transform"> <div class="flex flex-col h-full"> <div class="flex items-center justify-between p-4 border-b border-slate-200 dark:border-slate-800"> <h3 id="mobile-toc-title" class="font-bold text-slate-900 dark:text-white flex items-center gap-2"> <svg class="w-5 h-5 text-blue-600 dark:text-blue-400" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h7"></path></svg>
+目录导航
+</h3> <button id="mobile-toc-close" class="p-2 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg transition-colors" aria-label="关闭目录"> <svg class="w-6 h-6 text-slate-600 dark:text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor"> <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path> </svg> </button> </div> <div class="p-4 border-b border-slate-200 dark:border-slate-800"> <div class="flex justify-between text-xs font-medium text-slate-600 dark:text-slate-400 mb-2"> <span>阅读进度</span> <span id="mobile-progress-percent">0%</span> </div> <div class="h-2 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden"> <div id="mobile-progress-bar" class="h-full bg-gradient-to-r from-blue-600 to-indigo-600 transition-all duration-300 rounded-full" style="width: 0%"></div> </div> </div> <nav class="flex-1 overflow-y-auto p-4 space-y-1" aria-label="移动端文章目录"> <a href="#what-is-sdwan" data-mobile-toc-link="what-is-sdwan" class="mobile-toc-link block py-3 px-4 text-slate-700 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-950/30 rounded-lg transition-all border-l-4 border-transparent hover:border-blue-600 dark:hover:border-blue-500"> 什么是异地组网 (SD-WAN)？ </a><a href="#tools-compare" data-mobile-toc-link="tools-compare" class="mobile-toc-link block py-3 px-4 text-slate-700 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-950/30 rounded-lg transition-all border-l-4 border-transparent hover:border-blue-600 dark:hover:border-blue-500"> 方案选型：四大组网工具对比 </a><a href="#tailscale-setup" data-mobile-toc-link="tailscale-setup" class="mobile-toc-link block py-3 px-4 text-slate-700 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-950/30 rounded-lg transition-all border-l-4 border-transparent hover:border-blue-600 dark:hover:border-blue-500"> 实战：Tailscale 极速组网 </a><a href="#tailscale-subnet" data-mobile-toc-link="tailscale-subnet" class="mobile-toc-link block py-3 px-4 text-slate-700 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-950/30 rounded-lg transition-all border-l-4 border-transparent hover:border-blue-600 dark:hover:border-blue-500"> 进阶：Subnet Router 子网路由 </a><a href="#tailscale-acl" data-mobile-toc-link="tailscale-acl" class="mobile-toc-link block py-3 px-4 text-slate-700 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-950/30 rounded-lg transition-all border-l-4 border-transparent hover:border-blue-600 dark:hover:border-blue-500"> 进阶：ACL 访问控制策略 </a><a href="#tailscale-advanced" data-mobile-toc-link="tailscale-advanced" class="mobile-toc-link block py-3 px-4 text-slate-700 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-950/30 rounded-lg transition-all border-l-4 border-transparent hover:border-blue-600 dark:hover:border-blue-500"> 高阶：Exit Node 与 DERP 自建 </a><a href="#headscale-setup" data-mobile-toc-link="headscale-setup" class="mobile-toc-link block py-3 px-4 text-slate-700 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-950/30 rounded-lg transition-all border-l-4 border-transparent hover:border-blue-600 dark:hover:border-blue-500"> 完全自托管：Headscale 控制器 </a><a href="#zerotier-setup" data-mobile-toc-link="zerotier-setup" class="mobile-toc-link block py-3 px-4 text-slate-700 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-950/30 rounded-lg transition-all border-l-4 border-transparent hover:border-blue-600 dark:hover:border-blue-500"> 实战：ZeroTier 经典组网 </a><a href="#zerotier-moon" data-mobile-toc-link="zerotier-moon" class="mobile-toc-link block py-3 px-4 text-slate-700 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-950/30 rounded-lg transition-all border-l-4 border-transparent hover:border-blue-600 dark:hover:border-blue-500"> 进阶：ZeroTier Moon 国内加速节点 </a><a href="#netbird-setup" data-mobile-toc-link="netbird-setup" class="mobile-toc-link block py-3 px-4 text-slate-700 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-950/30 rounded-lg transition-all border-l-4 border-transparent hover:border-blue-600 dark:hover:border-blue-500"> 新兴：Netbird 全自托管组网 </a><a href="#wireguard-setup" data-mobile-toc-link="wireguard-setup" class="mobile-toc-link block py-3 px-4 text-slate-700 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-950/30 rounded-lg transition-all border-l-4 border-transparent hover:border-blue-600 dark:hover:border-blue-500"> 极简：WireGuard 原生两点组网 </a><a href="#sdwan-vs-frp" data-mobile-toc-link="sdwan-vs-frp" class="mobile-toc-link block py-3 px-4 text-slate-700 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-950/30 rounded-lg transition-all border-l-4 border-transparent hover:border-blue-600 dark:hover:border-blue-500"> 架构对比：SD-WAN vs 内网穿透 </a><a href="#faq" data-mobile-toc-link="faq" class="mobile-toc-link block py-3 px-4 text-slate-700 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-950/30 rounded-lg transition-all border-l-4 border-transparent hover:border-blue-600 dark:hover:border-blue-500"> 常见问题解答 </a><a href="#next-steps" data-mobile-toc-link="next-steps" class="mobile-toc-link block py-3 px-4 text-slate-700 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-950/30 rounded-lg transition-all border-l-4 border-transparent hover:border-blue-600 dark:hover:border-blue-500"> 下一步行动 </a> </nav> </div> </div> </div> <div class="border-t border-slate-200 dark:border-slate-800 bg-gradient-to-br from-slate-50 to-blue-50/30 dark:from-slate-950 dark:to-blue-950/20 py-12 sm:py-16 mt-16 sm:mt-24"> <div class="container max-w-7xl mx-auto px-4 sm:px-6"> <h4 class="text-center text-xs sm:text-sm font-bold text-slate-400 dark:text-slate-500 mb-8 sm:mb-10 uppercase tracking-wider">
+探索更多
+</h4> <div class="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6 max-w-5xl mx-auto"> <a href="/vps-recommendations" class="group flex flex-col items-center justify-center p-6 sm:p-8 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl sm:rounded-3xl hover:border-blue-500 hover:shadow-lg hover:shadow-blue-500/10 transition-all"> <span class="text-3xl sm:text-4xl mb-3 sm:mb-4 group-hover:scale-110 transition-transform" aria-hidden="true">🖥️</span> <span class="text-sm sm:text-base font-bold text-slate-700 dark:text-slate-200">VPS 推荐</span> </a> <a href="/vps-tools" class="group flex flex-col items-center justify-center p-6 sm:p-8 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl sm:rounded-3xl hover:border-cyan-500 hover:shadow-lg hover:shadow-cyan-500/10 transition-all"> <span class="text-3xl sm:text-4xl mb-3 sm:mb-4 group-hover:scale-110 transition-transform" aria-hidden="true">🛠️</span> <span class="text-sm sm:text-base font-bold text-slate-700 dark:text-slate-200">VPS 工具</span> </a> <a href="/airport-recommendations" class="group flex flex-col items-center justify-center p-6 sm:p-8 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl sm:rounded-3xl hover:border-emerald-500 hover:shadow-lg hover:shadow-emerald-500/10 transition-all"> <span class="text-3xl sm:text-4xl mb-3 sm:mb-4 group-hover:scale-110 transition-transform" aria-hidden="true">✈️</span> <span class="text-sm sm:text-base font-bold text-slate-700 dark:text-slate-200">机场推荐</span> </a> <a href="/proxy-tools" class="group flex flex-col items-center justify-center p-6 sm:p-8 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl sm:rounded-3xl hover:border-purple-500 hover:shadow-lg hover:shadow-purple-500/10 transition-all"> <span class="text-3xl sm:text-4xl mb-3 sm:mb-4 group-hover:scale-110 transition-transform" aria-hidden="true">📥</span> <span class="text-sm sm:text-base font-bold text-slate-700 dark:text-slate-200">软件下载</span> </a> </div> </div> </div>
+  <Footer />
+</Layout>

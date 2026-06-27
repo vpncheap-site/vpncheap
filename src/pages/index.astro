@@ -1,0 +1,254 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Navbar from '../components/Navbar.astro';
+import Footer from '../components/Footer.astro';
+import SearchModal from '../components/SearchModal.astro';
+---
+
+<Layout title="VPNCheap - 专业的全球云服务器与网络工具指南" description="VPNCheap提供2026年最新云主机推荐、VPS服务商对比、稳定机场推荐、代理客户端下载及服务器管理硬核教程。">
+  <Navbar />
+  <main data-pagefind-body class="flex-1 w-full max-w-7xl mx-auto px-4 py-6 md:pt-8 transition-colors duration-300 mt-[60px] xl:mt-0">
+    <div class="max-w-7xl mx-auto px-4 md:px-6 w-full mb-16 mt-8">
+      <section class="relative overflow-hidden rounded-2xl bg-gradient-to-br from-blue-900 to-blue-600 px-6 py-20 text-center text-white shadow-2xl dark:from-slate-900 dark:to-slate-800">
+        <div class="absolute inset-0 bg-[radial-gradient(circle_at_20%_150%,rgba(255,255,255,0.1)_0%,transparent_50%)] pointer-events-none"></div>
+        <div class="relative z-10 max-w-4xl mx-auto">
+          <h1 class="text-4xl md:text-6xl font-extrabold mb-4 tracking-tight">
+            <span class="text-blue-200">VPNCheap</span> 知识库
+          </h1>
+          <p class="text-xl md:text-2xl font-medium text-blue-100 mb-8">
+            专业的全球云服务器与网络工具指南
+          </p>
+          <p class="text-lg text-blue-100/90 mb-10 leading-relaxed mx-auto max-w-3xl" style="text-wrap: balance;">
+            汇集 2026 年最新 VPS 评测、稳定机场推荐、全平台代理工具下载及硬核运维教程。
+            无论您是建站新手、科学上网用户还是运维专家，这里都有您需要的解决方案。
+          </p>
+          <div class="flex flex-col sm:flex-row gap-4 justify-center">
+            <a href="#features" class="btn bg-white text-blue-600 hover:bg-blue-50 border-transparent shadow-lg shadow-blue-900/20">开始探索</a>
+            <a href="/reviews" class="btn bg-white/10 text-white border-white/20 hover:bg-white/20 backdrop-blur-sm">查看测评</a>
+            <a href="/guides" class="btn bg-white/10 text-white border-white/20 hover:bg-white/20 backdrop-blur-sm">浏览教程</a>
+            <a href="https://t.me/vpncheap" target="_blank" rel="noopener noreferrer" class="btn bg-[#2AABEE]/10 text-white border-[#2AABEE]/30 hover:bg-[#2AABEE]/20 backdrop-blur-sm flex items-center justify-center gap-2">
+              <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 11.944 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"></path></svg>
+              TG 交流群
+            </a>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <section id="features" aria-labelledby="features-title" class="max-w-7xl mx-auto px-4 md:px-6 w-full mb-20">
+      <h2 id="features-title" class="text-3xl font-bold text-center text-slate-800 dark:text-white mb-12">探索 VPNCheap</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8">
+        <article class="card group hover:border-blue-200 dark:hover:border-blue-800 hover:-translate-y-1 transition-all duration-300">
+          <div class="w-12 h-12 rounded-xl bg-blue-50 dark:bg-blue-900/30 flex items-center justify-center text-2xl mb-5 group-hover:scale-110 transition-transform">&#x2601;&#xFE0F;</div>
+          <h3 class="text-xl font-bold mb-2 text-slate-900 dark:text-white">
+            <a href="/cloud-hosting" class="hover:text-blue-600 dark:hover:text-blue-400 transition-colors before:absolute before:inset-0">云主机推荐</a>
+          </h3>
+          <p class="text-sm text-slate-600 dark:text-slate-400">精选 Hostinger, Cloudways 等优质服务商，建站首选方案。</p>
+        </article>
+        <article class="card group hover:border-green-200 dark:hover:border-green-800 hover:-translate-y-1 transition-all duration-300">
+          <div class="w-12 h-12 rounded-xl bg-green-50 dark:bg-green-900/30 flex items-center justify-center text-2xl mb-5 group-hover:scale-110 transition-transform">&#x1F5A5;&#xFE0F;</div>
+          <h3 class="text-xl font-bold mb-2 text-slate-900 dark:text-white">
+            <a href="/vps-recommendations" class="hover:text-blue-600 dark:hover:text-blue-400 transition-colors before:absolute before:inset-0">VPS 推荐榜单</a>
+          </h3>
+          <p class="text-sm text-slate-600 dark:text-slate-400">汇集 DMIT, Bandwagon, Racknerd 等全球高性价比 VPS。</p>
+        </article>
+        <article class="card group hover:border-purple-200 dark:hover:border-purple-800 hover:-translate-y-1 transition-all duration-300">
+          <div class="w-12 h-12 rounded-xl bg-purple-50 dark:bg-purple-900/30 flex items-center justify-center text-2xl mb-5 group-hover:scale-110 transition-transform">&#x1F6E0;&#xFE0F;</div>
+          <h3 class="text-xl font-bold mb-2 text-slate-900 dark:text-white">
+            <a href="/vps-tools" class="hover:text-blue-600 dark:hover:text-blue-400 transition-colors before:absolute before:inset-0">VPS 工具箱</a>
+          </h3>
+          <p class="text-sm text-slate-600 dark:text-slate-400">一键脚本、性能测试、探针监控，运维必备效率神器。</p>
+        </article>
+        <article class="card group hover:border-cyan-200 dark:hover:border-cyan-800 hover:-translate-y-1 transition-all duration-300">
+          <div class="w-12 h-12 rounded-xl bg-cyan-50 dark:bg-cyan-900/30 flex items-center justify-center text-2xl mb-5 group-hover:scale-110 transition-transform">&#x1F50D;</div>
+          <h3 class="text-xl font-bold mb-2 text-slate-900 dark:text-white">
+            <a href="/ip-check" class="hover:text-cyan-600 dark:hover:text-cyan-400 transition-colors before:absolute before:inset-0">IP 工具箱</a>
+          </h3>
+          <p class="text-sm text-slate-600 dark:text-slate-400">IP 纯净度检测、欺诈分数查询、DNS 泄露及路由追踪工具。</p>
+        </article>
+        <article class="card group hover:border-indigo-200 dark:hover:border-indigo-800 hover:-translate-y-1 transition-all duration-300">
+          <div class="w-12 h-12 rounded-xl bg-indigo-50 dark:bg-indigo-900/30 flex items-center justify-center text-2xl mb-5 group-hover:scale-110 transition-transform">&#x1F3E0;</div>
+          <h3 class="text-xl font-bold mb-2 text-slate-900 dark:text-white">
+            <a href="/business-ips" class="hover:text-blue-600 dark:hover:text-blue-400 transition-colors before:absolute before:inset-0">静态住宅IP</a>
+          </h3>
+          <p class="text-sm text-slate-600 dark:text-slate-400">跨境网络环境工具，ISP代理与指纹浏览器完全指南。</p>
+        </article>
+        <article class="card group hover:border-orange-200 dark:hover:border-orange-800 hover:-translate-y-1 transition-all duration-300">
+          <div class="w-12 h-12 rounded-xl bg-orange-50 dark:bg-orange-900/30 flex items-center justify-center text-2xl mb-5 group-hover:scale-110 transition-transform">&#x2708;&#xFE0F;</div>
+          <h3 class="text-xl font-bold mb-2 text-slate-900 dark:text-white">
+            <a href="/airport-recommendations" class="hover:text-blue-600 dark:hover:text-blue-400 transition-colors before:absolute before:inset-0">机场推荐 (梯子)</a>
+          </h3>
+          <p class="text-sm text-slate-600 dark:text-slate-400">精选稳定可靠的 IEPL 专线与高性价比机场，畅游全球网络。</p>
+        </article>
+        <article class="card group hover:border-red-200 dark:hover:border-red-800 hover:-translate-y-1 transition-all duration-300">
+          <div class="w-12 h-12 rounded-xl bg-red-50 dark:bg-red-900/30 flex items-center justify-center text-2xl mb-5 group-hover:scale-110 transition-transform">&#x1F4E5;</div>
+          <h3 class="text-xl font-bold mb-2 text-slate-900 dark:text-white">
+            <a href="/proxy-tools" class="hover:text-blue-600 dark:hover:text-blue-400 transition-colors before:absolute before:inset-0">代理软件</a>
+          </h3>
+          <p class="text-sm text-slate-600 dark:text-slate-400">Clash, Shadowrocket, v2rayN 等全平台客户端下载与配置。</p>
+        </article>
+        <article class="card group hover:border-yellow-200 dark:hover:border-yellow-800 hover:-translate-y-1 transition-all duration-300">
+          <div class="w-12 h-12 rounded-xl bg-yellow-50 dark:bg-yellow-900/30 flex items-center justify-center text-2xl mb-5 group-hover:scale-110 transition-transform">&#x1F4DA;</div>
+          <h3 class="text-xl font-bold mb-2 text-slate-900 dark:text-white">
+            <a href="/guides" class="hover:text-blue-600 dark:hover:text-blue-400 transition-colors before:absolute before:inset-0">使用教程</a>
+          </h3>
+          <p class="text-sm text-slate-600 dark:text-slate-400">从 SSH 连接到 Docker 部署，手把手教您玩转服务器。</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="reviews" aria-labelledby="reviews-title" class="max-w-7xl mx-auto px-4 md:px-6 w-full mb-20">
+      <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-4 mb-8">
+        <div>
+          <p class="text-sm font-semibold text-blue-600 dark:text-blue-400 mb-2">新增测评入口</p>
+          <h2 id="reviews-title" class="text-3xl font-bold text-slate-800 dark:text-white">VPS 与机场测评</h2>
+        </div>
+        <p class="text-sm text-slate-500 dark:text-slate-400 max-w-2xl">
+          测评汇总页负责索引真实证据，单篇页负责购买判断。当前已补充 LisaHost、DMIT、搬瓦工、VMRACK、VMISS、RackNerd 等 VPS 测评与 MESL 机场首轮实测，后续会按统一标准持续更新。
+        </p>
+      </div>
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8">
+        <a href="/reviews/vps/" class="group bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-2xl p-6 hover:shadow-lg hover:-translate-y-1 hover:border-blue-400 dark:hover:border-blue-700 transition-all">
+          <div class="flex items-start justify-between gap-4 mb-5">
+            <div class="w-12 h-12 rounded-xl bg-blue-50 dark:bg-blue-900/30 flex items-center justify-center text-2xl group-hover:scale-110 transition-transform">&#x1F9EA;</div>
+            <span class="px-2.5 py-1 rounded-full bg-blue-50 dark:bg-blue-900/20 text-blue-700 dark:text-blue-300 text-xs font-bold border border-blue-100 dark:border-blue-900/40">首轮实测</span>
+          </div>
+          <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-3 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">VPS 测评汇总</h3>
+          <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-5">
+            固化 VPS 测评结构：套餐、性能、三网回程、晚高峰、建站体验、价格风险和替代选择。
+          </p>
+          <span class="inline-flex items-center text-sm font-bold text-blue-600 dark:text-blue-400">查看 VPS 测评汇总 &rarr;</span>
+        </a>
+        <a href="/reviews/airports/" class="group bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-2xl p-6 hover:shadow-lg hover:-translate-y-1 hover:border-orange-400 dark:hover:border-orange-700 transition-all">
+          <div class="flex items-start justify-between gap-4 mb-5">
+            <div class="w-12 h-12 rounded-xl bg-orange-50 dark:bg-orange-900/30 flex items-center justify-center text-2xl group-hover:scale-110 transition-transform">&#x2708;&#xFE0F;</div>
+            <span class="px-2.5 py-1 rounded-full bg-orange-50 dark:bg-orange-900/20 text-orange-700 dark:text-orange-300 text-xs font-bold border border-orange-100 dark:border-orange-900/40">首轮实测</span>
+          </div>
+          <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-3 group-hover:text-orange-600 dark:group-hover:text-orange-400 transition-colors">机场测评汇总</h3>
+          <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-5">
+            固化机场测评结构：套餐、晚高峰、流媒体解锁、客户端兼容、售后风险和备用方案。
+          </p>
+          <span class="inline-flex items-center text-sm font-bold text-orange-600 dark:text-orange-400">查看机场测评汇总 &rarr;</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="max-w-7xl mx-auto px-4 md:px-6 w-full mb-20">
+      <h2 class="text-3xl font-bold text-center text-slate-800 dark:text-white mb-12">新手快速通道</h2>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
+        <div class="card hover:shadow-lg transition-all hover:-translate-y-1 duration-300">
+          <div class="flex items-center gap-3 mb-4">
+            <span class="text-2xl">&#x1F680;</span>
+            <h3 class="text-xl font-bold text-slate-900 dark:text-white">我是新手</h3>
+          </div>
+          <p class="text-slate-600 dark:text-slate-400 mb-6 text-sm">第一次接触 VPS？从基础概念开始学习。</p>
+          <ul class="space-y-3">
+            <li><a href="/guides/vps-basics" class="flex items-center text-slate-700 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400 transition-colors"><span class="text-blue-500 mr-2">&rarr;</span>什么是 VPS？</a></li>
+            <li><a href="/guides/first-vps-purchase" class="flex items-center text-slate-700 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400 transition-colors"><span class="text-blue-500 mr-2">&rarr;</span>如何购买第一台 VPS</a></li>
+            <li><a href="/guides/ssh-basics" class="flex items-center text-slate-700 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400 transition-colors"><span class="text-blue-500 mr-2">&rarr;</span>SSH 连接教程</a></li>
+          </ul>
+        </div>
+        <div class="card hover:shadow-lg transition-all hover:-translate-y-1 duration-300">
+          <div class="flex items-center gap-3 mb-4">
+            <span class="text-2xl">&#x26A1;</span>
+            <h3 class="text-xl font-bold text-slate-900 dark:text-white">我要优化</h3>
+          </div>
+          <p class="text-slate-600 dark:text-slate-400 mb-6 text-sm">让您的服务器跑得更快、更稳。</p>
+          <ul class="space-y-3">
+            <li><a href="/vps-tools" class="flex items-center text-slate-700 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400 transition-colors"><span class="text-blue-500 mr-2">&rarr;</span>跑分与测速工具</a></li>
+            <li><a href="/guides/network-performance-and-optimization" class="flex items-center text-slate-700 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400 transition-colors"><span class="text-blue-500 mr-2">&rarr;</span>开启 BBR 加速</a></li>
+            <li><a href="/guides/linux-optimization" class="flex items-center text-slate-700 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400 transition-colors"><span class="text-blue-500 mr-2">&rarr;</span>系统性能优化</a></li>
+          </ul>
+        </div>
+        <div class="card hover:shadow-lg transition-all hover:-translate-y-1 duration-300">
+          <div class="flex items-center gap-3 mb-4">
+            <span class="text-2xl">&#x1F310;</span>
+            <h3 class="text-xl font-bold text-slate-900 dark:text-white">科学上网</h3>
+          </div>
+          <p class="text-slate-600 dark:text-slate-400 mb-6 text-sm">搭建或选择最适合您的网络访问方案。</p>
+          <ul class="space-y-3">
+            <li><a href="/airport-recommendations" class="flex items-center text-slate-700 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400 transition-colors"><span class="text-blue-500 mr-2">&rarr;</span>稳定机场推荐 (梯子)</a></li>
+            <li><a href="/proxy-tools" class="flex items-center text-slate-700 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400 transition-colors"><span class="text-blue-500 mr-2">&rarr;</span>全平台代理客户端下载</a></li>
+            <li><a href="/guides/proxy-server" class="flex items-center text-slate-700 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400 transition-colors"><span class="text-blue-500 mr-2">&rarr;</span>自建节点保姆级教程</a></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <div class="max-w-7xl mx-auto px-4 md:px-6 w-full mb-12">
+      <section class="card bg-white dark:bg-slate-900 overflow-hidden">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+          <div>
+            <h2 class="text-2xl font-bold mb-4 text-slate-900 dark:text-white">关于 VPNCheap</h2>
+            <p class="text-slate-600 dark:text-slate-400 leading-relaxed mb-6">
+              <strong>VPNCheap</strong>（VPS知识库）致力于消除信息差，为用户提供<strong>最专业、最全面</strong>的 VPS 知识、服务器工具及网络加速服务推荐。我们不仅关注 VPS 硬件性能，只推荐<strong>优质机场梯子</strong>，为不同需求用户提供精准的避坑指南与技术支持。
+            </p>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <div class="bg-slate-50 dark:bg-slate-800 p-4 rounded-lg">
+                <div class="text-2xl mb-2">&#x1F3AF;</div>
+                <h4 class="font-bold text-slate-900 dark:text-white text-sm mb-1">严选推荐</h4>
+                <p class="text-xs text-slate-500 dark:text-slate-400">VPS与梯子真实评测</p>
+              </div>
+              <div class="bg-slate-50 dark:bg-slate-800 p-4 rounded-lg">
+                <div class="text-2xl mb-2">&#x1F504;</div>
+                <h4 class="font-bold text-slate-900 dark:text-white text-sm mb-1">工具集成</h4>
+                <p class="text-xs text-slate-500 dark:text-slate-400">一站式代理脚本</p>
+              </div>
+              <div class="bg-slate-50 dark:bg-slate-800 p-4 rounded-lg">
+                <div class="text-2xl mb-2">&#x1F193;</div>
+                <h4 class="font-bold text-slate-900 dark:text-white text-sm mb-1">完全免费</h4>
+                <p class="text-xs text-slate-500 dark:text-slate-400">内容永久开放</p>
+              </div>
+            </div>
+          </div>
+          <div class="flex flex-col gap-8 border-t lg:border-t-0 lg:border-l border-slate-100 dark:border-slate-800 pt-8 lg:pt-0 lg:pl-12">
+            <div>
+              <h3 class="font-bold text-slate-900 dark:text-white mb-4 flex items-center gap-2">&#x1F525; 热门资源导航</h3>
+              <div class="flex flex-wrap gap-2">
+                <a href="/vps-recommendations" class="px-3 py-1.5 bg-blue-50 text-blue-600 rounded-lg text-sm font-medium hover:bg-blue-600 hover:text-white transition-all dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-blue-600 dark:hover:text-white"> 2026年VPS推荐榜单 </a>
+                <a href="/reviews" class="px-3 py-1.5 bg-blue-50 text-blue-600 rounded-lg text-sm font-medium hover:bg-blue-600 hover:text-white transition-all dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-blue-600 dark:hover:text-white"> VPS与机场测评中心 </a>
+                <a href="/cloud-hosting" class="px-3 py-1.5 bg-blue-50 text-blue-600 rounded-lg text-sm font-medium hover:bg-blue-600 hover:text-white transition-all dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-blue-600 dark:hover:text-white"> 云主机选择指南 </a>
+                <a href="/airport-recommendations" class="px-3 py-1.5 bg-blue-50 text-blue-600 rounded-lg text-sm font-medium hover:bg-blue-600 hover:text-white transition-all dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-blue-600 dark:hover:text-white"> 稳定机场梯子推荐 </a>
+                <a href="/proxy-tools" class="px-3 py-1.5 bg-blue-50 text-blue-600 rounded-lg text-sm font-medium hover:bg-blue-600 hover:text-white transition-all dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-blue-600 dark:hover:text-white"> 代理软件/客户端下载 </a>
+                <a href="/vps-tools" class="px-3 py-1.5 bg-blue-50 text-blue-600 rounded-lg text-sm font-medium hover:bg-blue-600 hover:text-white transition-all dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-blue-600 dark:hover:text-white"> VPS性能测试工具 </a>
+                <a href="/ip-check" class="px-3 py-1.5 bg-blue-50 text-blue-600 rounded-lg text-sm font-medium hover:bg-blue-600 hover:text-white transition-all dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-blue-600 dark:hover:text-white"> IP查询/工具箱 </a>
+                <a href="/guides" class="px-3 py-1.5 bg-blue-50 text-blue-600 rounded-lg text-sm font-medium hover:bg-blue-600 hover:text-white transition-all dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-blue-600 dark:hover:text-white"> VPS新手入门教程 </a>
+              </div>
+            </div>
+            <div>
+              <h3 class="font-bold text-slate-900 dark:text-white mb-4 flex items-center gap-2">&#x1F91D; 关联站点 &amp; 社区</h3>
+              <div class="flex flex-wrap gap-3">
+                <a href="https://nodeloc.com" target="_blank" class="flex items-center gap-2 px-4 py-2 bg-slate-100 dark:bg-slate-800 rounded-lg text-sm text-slate-700 dark:text-slate-300 hover:bg-slate-800 hover:text-white transition-colors">
+                  <span>&#x1F4AC;</span> NodeLoc 论坛
+                </a>
+                <a href="https://seedloc.com" target="_blank" class="flex items-center gap-2 px-4 py-2 bg-slate-100 dark:bg-slate-800 rounded-lg text-sm text-slate-700 dark:text-slate-300 hover:bg-slate-800 hover:text-white transition-colors">
+                  <span>&#x1F4DD;</span> SeedLoc 博客
+                </a>
+                <a href="https://github.com/everett7623" target="_blank" class="flex items-center gap-2 px-4 py-2 bg-slate-100 dark:bg-slate-800 rounded-lg text-sm text-slate-700 dark:text-slate-300 hover:bg-slate-900 hover:text-white transition-colors">
+                  <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 16 16"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.012 8.012 0 0 0 16 8c0-4.42-3.58-8-8-8z"></path></svg>
+                  GitHub
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <Footer />
+  <SearchModal />
+
+  <button id="back-to-top" class="back-to-top group" aria-label="回到顶部">
+    <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 transition-transform duration-300 group-hover:-translate-y-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 19V5M5 12l7-7 7 7"></path>
+    </svg>
+  </button>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const e = document.getElementById("back-to-top");
+      e && (window.addEventListener("scroll", () => { window.scrollY > 500 ? e.classList.add("show") : e.classList.remove("show"); }, { passive: true }), e.addEventListener("click", () => { window.scrollTo({ top: 0, behavior: "smooth" }); }));
+    });
+  </script>
+</Layout>

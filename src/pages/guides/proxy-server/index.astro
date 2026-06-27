@@ -1,0 +1,444 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import Navbar from '../../../components/Navbar.astro';
+import Footer from '../../../components/Footer.astro';
+import SearchModal from '../../../components/SearchModal.astro';
+const title = "代理服务器搭建完整指南 - 2026 高级详解与实战教程 | 网络工具 | VPNCheap";
+const description = "本指南详细介绍如何在 VPS 上搭建各类代理服务器：最前沿的 Xray REALITY、Hysteria2（QUIC）、Sing-box 多协议、V2Ray、Shadowsocks、Trojan，以及 CF CDN 中转、DNS 防泄露、订阅转换与全平台客户端配置。";
+---
+
+<Layout title={title} description={description}>
+  <Navbar />
+  <main data-pagefind-body class="flex-1 w-full max-w-7xl mx-auto px-4 py-6 md:pt-8 transition-colors duration-300 mt-[60px] xl:mt-0">
+<div id="reading-progress" class="fixed top-0 left-0 h-1 bg-gradient-to-r from-blue-600 via-indigo-600 to-blue-700 transition-all duration-300 z-50 shadow-lg shadow-blue-500/50" style="width: 0%"></div> <div class="relative bg-gradient-to-br from-slate-50 via-blue-50/30 to-slate-50 dark:from-slate-900 dark:via-blue-950/20 dark:to-slate-900 border-b border-slate-200 dark:border-slate-800"> <div class="absolute inset-0 bg-grid-slate-100 [mask-image:linear-gradient(0deg,white,rgba(255,255,255,0.6))] dark:bg-grid-slate-700/25 dark:[mask-image:linear-gradient(0deg,rgba(255,255,255,0.1),rgba(255,255,255,0.5))]"></div> <div class="relative container max-w-7xl mx-auto pt-12 sm:pt-16 pb-16 sm:pb-20 px-4 sm:px-6 lg:px-8"> <nav class="flex items-center text-xs sm:text-sm font-medium text-slate-500 dark:text-slate-400 mb-6 sm:mb-8 overflow-x-auto pb-2 scrollbar-hide" aria-label="面包屑"> <a href="/" class="hover:text-blue-600 dark:hover:text-blue-400 transition-colors whitespace-nowrap flex-shrink-0">首页</a> <svg class="h-4 w-4 text-slate-300 dark:text-slate-600 mx-1.5 sm:mx-2 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z" clip-rule="evenodd"></path></svg> <a href="/guides/port-forwarding-and-nat-traversal" class="hover:text-blue-600 dark:hover:text-blue-400 transition-colors whitespace-nowrap flex-shrink-0">使用指南</a> <svg class="h-4 w-4 text-slate-300 dark:text-slate-600 mx-1.5 sm:mx-2 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z" clip-rule="evenodd"></path></svg> <span class="text-slate-800 dark:text-slate-200 truncate max-w-[120px] sm:max-w-[200px] md:max-w-md">代理服务器搭建完整指南</span> </nav> <div class="max-w-4xl"> <h1 class="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold text-slate-900 dark:text-white mb-6 sm:mb-8 leading-tight tracking-tight">代理服务器搭建完整指南</h1> <div class="flex flex-wrap items-center gap-3 sm:gap-6 text-xs sm:text-sm text-slate-600 dark:text-slate-400"> <span class="px-2.5 sm:px-3 py-1 rounded-full text-xs font-bold tracking-wide flex items-center gap-1.5 bg-rose-50 text-rose-700 ring-1 ring-rose-600/20 dark:bg-rose-900/20 dark:text-rose-400 dark:ring-rose-400/20"> <span aria-hidden="true">🚀</span> 高级 </span> <div class="flex items-center gap-1.5 sm:gap-2"> <svg class="w-4 h-4 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg> <span>50分钟</span> </div> <div class="flex items-center gap-1.5 sm:gap-2"> <svg class="w-4 h-4 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg> <time datetime="2026-06-16">2026-06-16</time> </div> </div> </div> </div> </div> <div class="container max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 flex flex-col lg:flex-row justify-center gap-8 lg:gap-12 xl:gap-16"> <article class="flex-1 min-w-0 max-w-4xl w-full prose prose-slate dark:prose-invert 
+      prose-headings:scroll-mt-28
+      prose-p:leading-relaxed prose-p:text-slate-700 dark:prose-p:text-slate-300 prose-p:text-base sm:prose-p:text-lg prose-p:mb-6
+      prose-li:text-slate-700 dark:prose-li:text-slate-300 prose-li:leading-relaxed prose-li:my-2 prose-li:text-base
+      prose-a:text-blue-600 dark:prose-a:text-blue-400 prose-a:no-underline hover:prose-a:underline prose-a:font-medium prose-a:transition-colors
+      prose-img:rounded-xl sm:prose-img:rounded-2xl prose-img:shadow-lg sm:prose-img:shadow-xl prose-img:my-8 prose-img:border prose-img:border-slate-200 dark:prose-img:border-slate-800
+      prose-pre:bg-slate-900 prose-pre:border prose-pre:border-slate-700 prose-pre:rounded-xl sm:prose-pre:rounded-2xl prose-pre:shadow-xl prose-pre:my-8 prose-pre:p-4 sm:prose-pre:p-6 prose-pre:text-sm
+      prose-code:text-sm
+      prose-strong:text-slate-900 dark:prose-strong:text-white prose-strong:font-bold
+      prose-blockquote:border-l-blue-600 dark:prose-blockquote:border-l-blue-500 prose-blockquote:bg-blue-50/50 dark:prose-blockquote:bg-blue-950/20 prose-blockquote:py-1 prose-blockquote:px-4 prose-blockquote:rounded-r-lg
+      prose-table:text-sm prose-table:table prose-table:min-w-full prose-table:bg-white dark:prose-table:bg-slate-800 prose-table:whitespace-normal
+    ">  <p class="lead text-xl text-slate-600 dark:text-slate-300 mb-12 leading-relaxed">
+搭建私有代理服务器不仅能保护隐私，还能突破网络限制。本指南带您了解 2026 年主流代理协议（含最新 REALITY、Hysteria2 防封技术），并提供详细的搭建、CF CDN 中转、DNS 防泄露与客户端配置全攻略。
+</p>  <h2 id="what-is-proxy" class="article-h2"> <span class="text-3xl">🌐</span> 什么是代理服务器
+</h2> <div class="not-prose bg-blue-50/50 dark:bg-blue-900/10 border-l-4 border-blue-500 p-6 rounded-r-xl my-8"> <p class="m-0 text-blue-800 dark:text-blue-300 leading-relaxed"> <strong>代理服务器</strong>是位于客户端和目标服务器之间的中间服务器。它接收客户端的请求，转发给目标服务器，再将响应返回给客户端。通过这种方式，它可以隐藏您的真实 IP，加密您的网络流量，并绕过地理限制或防火墙封锁。
+</p> </div>  <h2 id="proxy-types" class="article-h2"> <span class="text-3xl">📊</span> 代理协议全景对比（2026）
+</h2> <div class="not-prose grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 my-8"> <div class="relative bg-white dark:bg-slate-800 border rounded-2xl p-6 hover:shadow-md transition-all border-green-500/50 ring-4 ring-green-500/5 dark:ring-green-500/10"> <span class="absolute -top-3 right-6 bg-green-500 text-white text-[10px] px-3 py-1 rounded-full font-bold tracking-wide uppercase">首选推荐</span> <h4 class="text-base font-bold text-slate-900 dark:text-white mb-4">Xray (VLESS+REALITY)</h4> <div class="space-y-3 text-sm text-slate-600 dark:text-slate-400"> <div class="flex justify-between border-b border-slate-100 dark:border-slate-700/50 pb-2"> <span>安全性</span> <span class="text-yellow-500 tracking-widest text-xs">★★★★★</span> </div> <div class="flex justify-between border-b border-slate-100 dark:border-slate-700/50 pb-2"> <span>速度</span> <span class="text-yellow-500 tracking-widest text-xs">★★★★★</span> </div> <div class="flex justify-between pb-2"> <span>难度</span> <span class="font-medium text-slate-700 dark:text-slate-300 text-xs">中等</span> </div> </div> <div class="mt-4 pt-4 border-t border-slate-100 dark:border-slate-700/50"> <p class="text-xs text-slate-500 mb-2 font-bold">主要特点:</p> <ul class="text-xs text-slate-500 space-y-1 list-disc pl-4"> <li>无需购买域名</li><li>极强抗封锁(偷SNI)</li><li>全端口伪装</li><li>延迟极低</li> </ul> </div> </div><div class="relative bg-white dark:bg-slate-800 border rounded-2xl p-6 hover:shadow-md transition-all border-green-500/50 ring-4 ring-green-500/5 dark:ring-green-500/10"> <span class="absolute -top-3 right-6 bg-green-500 text-white text-[10px] px-3 py-1 rounded-full font-bold tracking-wide uppercase">首选推荐</span> <h4 class="text-base font-bold text-slate-900 dark:text-white mb-4">Hysteria2 (QUIC/UDP)</h4> <div class="space-y-3 text-sm text-slate-600 dark:text-slate-400"> <div class="flex justify-between border-b border-slate-100 dark:border-slate-700/50 pb-2"> <span>安全性</span> <span class="text-yellow-500 tracking-widest text-xs">★★★★☆</span> </div> <div class="flex justify-between border-b border-slate-100 dark:border-slate-700/50 pb-2"> <span>速度</span> <span class="text-yellow-500 tracking-widest text-xs">★★★★★</span> </div> <div class="flex justify-between pb-2"> <span>难度</span> <span class="font-medium text-slate-700 dark:text-slate-300 text-xs">中等</span> </div> </div> <div class="mt-4 pt-4 border-t border-slate-100 dark:border-slate-700/50"> <p class="text-xs text-slate-500 mb-2 font-bold">主要特点:</p> <ul class="text-xs text-slate-500 space-y-1 list-disc pl-4"> <li>UDP极速传输</li><li>高丢包环境适用</li><li>BBR拥塞控制</li><li>内置流量混淆</li> </ul> </div> </div><div class="relative bg-white dark:bg-slate-800 border rounded-2xl p-6 hover:shadow-md transition-all border-slate-200 dark:border-slate-700">  <h4 class="text-base font-bold text-slate-900 dark:text-white mb-4">V2Ray (VMess+WS+TLS)</h4> <div class="space-y-3 text-sm text-slate-600 dark:text-slate-400"> <div class="flex justify-between border-b border-slate-100 dark:border-slate-700/50 pb-2"> <span>安全性</span> <span class="text-yellow-500 tracking-widest text-xs">★★★★☆</span> </div> <div class="flex justify-between border-b border-slate-100 dark:border-slate-700/50 pb-2"> <span>速度</span> <span class="text-yellow-500 tracking-widest text-xs">★★★★☆</span> </div> <div class="flex justify-between pb-2"> <span>难度</span> <span class="font-medium text-slate-700 dark:text-slate-300 text-xs">中等</span> </div> </div> <div class="mt-4 pt-4 border-t border-slate-100 dark:border-slate-700/50"> <p class="text-xs text-slate-500 mb-2 font-bold">主要特点:</p> <ul class="text-xs text-slate-500 space-y-1 list-disc pl-4"> <li>多协议支持</li><li>强大的路由功能</li><li>流量伪装</li><li>CDN 中转</li> </ul> </div> </div><div class="relative bg-white dark:bg-slate-800 border rounded-2xl p-6 hover:shadow-md transition-all border-slate-200 dark:border-slate-700">  <h4 class="text-base font-bold text-slate-900 dark:text-white mb-4">Shadowsocks</h4> <div class="space-y-3 text-sm text-slate-600 dark:text-slate-400"> <div class="flex justify-between border-b border-slate-100 dark:border-slate-700/50 pb-2"> <span>安全性</span> <span class="text-yellow-500 tracking-widest text-xs">★★★☆☆</span> </div> <div class="flex justify-between border-b border-slate-100 dark:border-slate-700/50 pb-2"> <span>速度</span> <span class="text-yellow-500 tracking-widest text-xs">★★★★★</span> </div> <div class="flex justify-between pb-2"> <span>难度</span> <span class="font-medium text-slate-700 dark:text-slate-300 text-xs">简单</span> </div> </div> <div class="mt-4 pt-4 border-t border-slate-100 dark:border-slate-700/50"> <p class="text-xs text-slate-500 mb-2 font-bold">主要特点:</p> <ul class="text-xs text-slate-500 space-y-1 list-disc pl-4"> <li>轻量级</li><li>速度快</li><li>配置简单</li><li>广泛支持</li> </ul> </div> </div><div class="relative bg-white dark:bg-slate-800 border rounded-2xl p-6 hover:shadow-md transition-all border-slate-200 dark:border-slate-700">  <h4 class="text-base font-bold text-slate-900 dark:text-white mb-4">Trojan</h4> <div class="space-y-3 text-sm text-slate-600 dark:text-slate-400"> <div class="flex justify-between border-b border-slate-100 dark:border-slate-700/50 pb-2"> <span>安全性</span> <span class="text-yellow-500 tracking-widest text-xs">★★★★☆</span> </div> <div class="flex justify-between border-b border-slate-100 dark:border-slate-700/50 pb-2"> <span>速度</span> <span class="text-yellow-500 tracking-widest text-xs">★★★★☆</span> </div> <div class="flex justify-between pb-2"> <span>难度</span> <span class="font-medium text-slate-700 dark:text-slate-300 text-xs">中等</span> </div> </div> <div class="mt-4 pt-4 border-t border-slate-100 dark:border-slate-700/50"> <p class="text-xs text-slate-500 mb-2 font-bold">主要特点:</p> <ul class="text-xs text-slate-500 space-y-1 list-disc pl-4"> <li>伪装 HTTPS</li><li>难以检测</li><li>稳定性高</li><li>穿透力强</li> </ul> </div> </div><div class="relative bg-white dark:bg-slate-800 border rounded-2xl p-6 hover:shadow-md transition-all border-slate-200 dark:border-slate-700">  <h4 class="text-base font-bold text-slate-900 dark:text-white mb-4">TUIC v5</h4> <div class="space-y-3 text-sm text-slate-600 dark:text-slate-400"> <div class="flex justify-between border-b border-slate-100 dark:border-slate-700/50 pb-2"> <span>安全性</span> <span class="text-yellow-500 tracking-widest text-xs">★★★★☆</span> </div> <div class="flex justify-between border-b border-slate-100 dark:border-slate-700/50 pb-2"> <span>速度</span> <span class="text-yellow-500 tracking-widest text-xs">★★★★★</span> </div> <div class="flex justify-between pb-2"> <span>难度</span> <span class="font-medium text-slate-700 dark:text-slate-300 text-xs">中等</span> </div> </div> <div class="mt-4 pt-4 border-t border-slate-100 dark:border-slate-700/50"> <p class="text-xs text-slate-500 mb-2 font-bold">主要特点:</p> <ul class="text-xs text-slate-500 space-y-1 list-disc pl-4"> <li>基于 QUIC</li><li>0-RTT 握手</li><li>多路复用</li><li>低延迟</li> </ul> </div> </div> </div>  <h2 id="xray-reality-setup" class="article-h2"> <span class="text-3xl">🔮</span> 首选：Xray REALITY 完整部署
+</h2> <p>在 2026 年，REALITY 是目前<strong>抗封锁能力最强</strong>的代理方案。它不需要域名，直接"偷"大型网站（如 Apple、Microsoft）的 TLS 证书来伪装流量，GFW 主动探测时会连接到真实的目标网站，无法区分真假代理流量。</p> <h3 class="article-h3">方式一：一键脚本（推荐新手）</h3> <div class="not-prose my-4"> <div class="flex items-center gap-2 mb-2 px-1"> <span class="w-3 h-3 rounded-full bg-red-500"></span> <span class="w-3 h-3 rounded-full bg-yellow-500"></span> <span class="w-3 h-3 rounded-full bg-green-500"></span> <span class="text-xs text-slate-500 ml-2 font-mono">mack-a 八合一脚本</span> </div> <pre class="bg-[#0f172a] p-6 rounded-xl border border-slate-700 shadow-md max-w-full overflow-x-auto">  <code class="font-mono text-sm text-green-400"># 推荐使用 mack-a 大佬的八合一脚本 (支持 VLESS+TCP+XTLS+REALITY)
+wget -P /root -N --no-check-certificate   "https://raw.githubusercontent.com/mack-a/v2ray-agent/master/install.sh"   && chmod 700 /root/install.sh && /root/install.sh</code>
+</pre> </div> <p class="text-sm text-slate-600 dark:text-slate-400">运行脚本后，跟随全中文的交互式菜单，选择安装 <strong>VLESS+TCP+XTLS+REALITY</strong> 选项。安装完成后，脚本会输出订阅链接或分享二维码，直接导入客户端即可使用。</p> <h3 class="article-h3">方式二：手动配置（了解原理）</h3> <div class="not-prose my-4"> <div class="flex items-center gap-2 mb-2 px-1"> <span class="w-3 h-3 rounded-full bg-red-500"></span> <span class="w-3 h-3 rounded-full bg-yellow-500"></span> <span class="w-3 h-3 rounded-full bg-green-500"></span> <span class="text-xs text-slate-500 ml-2 font-mono">生成密钥 + 启动 Xray</span> </div> <pre class="bg-[#0f172a] p-6 rounded-xl border border-slate-700 shadow-md max-w-full overflow-x-auto">  <code class="font-mono text-sm text-slate-300"># 安装 Xray（官方脚本）
+bash -c "$(curl -L https://github.com/XTLS/Xray-install/raw/main/install-release.sh)" @ install
+
+# 生成 UUID
+xray uuid
+# 输出：xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx
+
+# 生成 x25519 密钥对（REALITY 专用）
+xray x25519
+# 输出：
+# Private key: 你的私钥（填入 config.json 的 privateKey）
+# Public key:  你的公钥（填入客户端配置）
+
+# 启动 Xray
+systemctl start xray && systemctl enable xray
+systemctl status xray</code>
+</pre> </div> <h3 class="article-h3">REALITY 完整配置文件</h3> <div class="not-prose my-4"> <div class="flex items-center gap-2 mb-2 px-1"> <span class="w-3 h-3 rounded-full bg-red-500"></span> <span class="w-3 h-3 rounded-full bg-yellow-500"></span> <span class="w-3 h-3 rounded-full bg-green-500"></span> <span class="text-xs text-slate-500 ml-2 font-mono">/usr/local/etc/xray/config.json</span> </div> <pre class="bg-[#0f172a] p-6 rounded-xl border border-slate-700 shadow-md max-w-full overflow-x-auto">  <code class="font-mono text-sm text-cyan-300">// Xray 服务端配置文件：/usr/local/etc/xray/config.json
+// VLESS + TCP + XTLS + REALITY 完整配置
+
+&#123;
+  "log": &#123; "loglevel": "warning" &#125;,
+  "inbounds": [
+    &#123;
+      "listen": "0.0.0.0",
+      "port": 443,                         // 使用 443 端口，最难被封
+      "protocol": "vless",
+      "settings": &#123;
+        "clients": [
+          &#123;
+            "id": "你的UUID",               // 用 xray uuid 生成
+            "flow": "xtls-rprx-vision"     // XTLS Vision 模式，最新最强
+          &#125;
+        ],
+        "decryption": "none"
+      &#125;,
+      "streamSettings": &#123;
+        "network": "tcp",
+        "security": "reality",
+        "realitySettings": &#123;
+          "show": false,
+          "dest": "www.apple.com:443",     // 目标域名（"偷" Apple 的 TLS 证书）
+          "xver": 0,
+          "serverNames": [
+            "www.apple.com"
+          ],
+          "privateKey": "你的私钥",         // xray x25519 生成
+          "shortIds": [""]
+        &#125;
+      &#125;,
+      "sniffing": &#123;
+        "enabled": true,
+        "destOverride": ["http", "tls", "quic"]
+      &#125;
+    &#125;
+  ],
+  "outbounds": [
+    &#123; "protocol": "freedom", "tag": "direct" &#125;,
+    &#123; "protocol": "blackhole", "tag": "block" &#125;
+  ]
+&#125;</code>
+</pre> </div>  <h2 id="hysteria2-setup" class="article-h2"> <span class="text-3xl">⚡</span> 新兴：Hysteria2 高速 UDP 代理
+</h2> <p><strong>Hysteria2</strong> 是 2024-2026 年快速崛起的新一代代理协议，基于 QUIC（UDP）。在 TCP 遭受严重 QoS 限速的晚高峰，Hysteria2 的 UDP 通道往往能绕过拥塞，取得远优于 TCP 代理的速度。适合对速度极度敏感的用户作为<strong>备用/补充</strong>方案。</p> <div class="not-prose grid grid-cols-1 md:grid-cols-3 gap-4 my-6"> <div class="p-4 bg-blue-50 dark:bg-blue-900/10 border border-blue-200 dark:border-blue-800 rounded-xl text-center"> <span class="text-2xl block mb-1">🚀</span> <h4 class="font-bold text-blue-900 dark:text-blue-200 text-xs mb-1">QUIC 协议底层</h4> <p class="text-xs text-slate-600 dark:text-slate-400">基于 UDP，绕过 TCP 拥塞控制，晚高峰速度优势明显</p> </div><div class="p-4 bg-blue-50 dark:bg-blue-900/10 border border-blue-200 dark:border-blue-800 rounded-xl text-center"> <span class="text-2xl block mb-1">🔒</span> <h4 class="font-bold text-blue-900 dark:text-blue-200 text-xs mb-1">TLS 1.3 加密</h4> <p class="text-xs text-slate-600 dark:text-slate-400">全程 TLS 加密 + 内置伪装，连接被识别概率低</p> </div><div class="p-4 bg-blue-50 dark:bg-blue-900/10 border border-blue-200 dark:border-blue-800 rounded-xl text-center"> <span class="text-2xl block mb-1">⚡</span> <h4 class="font-bold text-blue-900 dark:text-blue-200 text-xs mb-1">多路复用</h4> <p class="text-xs text-slate-600 dark:text-slate-400">单个连接承载多个请求流，减少握手开销</p> </div> </div> <h3 class="article-h3">安装 Hysteria2</h3> <div class="not-prose my-4"> <div class="flex items-center gap-2 mb-2 px-1"> <span class="w-3 h-3 rounded-full bg-red-500"></span> <span class="w-3 h-3 rounded-full bg-yellow-500"></span> <span class="w-3 h-3 rounded-full bg-green-500"></span> <span class="text-xs text-slate-500 ml-2 font-mono">Hysteria2 一键安装</span> </div> <pre class="bg-[#0f172a] p-6 rounded-xl border border-slate-700 shadow-md max-w-full overflow-x-auto">  <code class="font-mono text-sm text-green-400"># ── 安装 Hysteria2 ───────────────────────────────────────────────────────────
+bash &lt;(curl -fsSL https://get.hy2.sh/)
+
+# 安装完成后，配置文件路径：/etc/hysteria/config.yaml
+# 启动命令：systemctl start hysteria-server.service</code>
+</pre> </div> <h3 class="article-h3">服务端配置文件</h3> <div class="not-prose my-4"> <div class="flex items-center gap-2 mb-2 px-1"> <span class="w-3 h-3 rounded-full bg-red-500"></span> <span class="w-3 h-3 rounded-full bg-yellow-500"></span> <span class="w-3 h-3 rounded-full bg-green-500"></span> <span class="text-xs text-slate-500 ml-2 font-mono">/etc/hysteria/config.yaml</span> </div> <pre class="bg-[#0f172a] p-6 rounded-xl border border-slate-700 shadow-md max-w-full overflow-x-auto">  <code class="font-mono text-sm text-slate-300"># 文件路径：/etc/hysteria/config.yaml
+# Hysteria2 服务端完整配置
+
+listen: :443          # 监听端口（UDP，443 端口抗封效果最好）
+
+# TLS 证书配置（两种方式选一）
+# 方式一：使用 Let's Encrypt 自动申请（需要域名）
+acme:
+  domains:
+    - hy2.yourdomain.com
+  email: your@email.com
+
+# 方式二：使用现有证书文件
+# tls:
+#   cert: /path/to/cert.pem
+#   key: /path/to/key.pem
+
+# 认证配置
+auth:
+  type: password
+  password: "你的强密码"         # 建议 16 位以上随机密码
+
+# 伪装配置（访问时返回正常网站内容，防主动探测）
+masquerade:
+  type: proxy
+  proxy:
+    url: https://www.bing.com   # 伪装成 Bing，被探测时返回 Bing 内容
+    rewriteHost: true
+
+# 带宽限制（可选，防止滥用）
+# bandwidth:
+#   up: 1 gbps
+#   down: 1 gbps
+
+# QUIC 参数优化
+quic:
+  initStreamReceiveWindow: 26843545
+  maxStreamReceiveWindow: 26843545
+  initConnReceiveWindow: 67108864
+  maxConnReceiveWindow: 67108864</code>
+</pre> </div> <h3 class="article-h3">服务管理与防火墙</h3> <div class="not-prose my-4"> <pre class="bg-[#0f172a] p-6 rounded-xl border border-slate-700 shadow-md max-w-full overflow-x-auto">  <code class="font-mono text-sm text-yellow-300"># Hysteria2 服务管理
+systemctl start hysteria-server.service    # 启动
+systemctl enable hysteria-server.service   # 开机自启
+systemctl status hysteria-server.service   # 查看状态
+journalctl -u hysteria-server.service -f   # 查看实时日志
+
+# 更新 Hysteria2
+bash &lt;(curl -fsSL https://get.hy2.sh/)
+
+# 防火墙开放 UDP 443 端口（重要！Hysteria2 使用 UDP）
+ufw allow 443/udp
+# 注意：443/tcp 不受影响，可以继续运行其他 TCP 服务</code>
+</pre> </div> <div class="not-prose bg-amber-50 dark:bg-amber-900/10 border-l-4 border-amber-400 p-4 rounded-r-xl my-4"> <p class="text-sm text-amber-900 dark:text-amber-100 m-0 leading-relaxed">
+⚠️ <strong>Hysteria2 的局限性：</strong> UDP 协议在某些网络环境下（部分企业网/学校网/运营商）会被 QoS 或完全封锁，此时 Hysteria2 无法使用。<strong>推荐策略</strong>：REALITY（TCP）作为主节点，Hysteria2（UDP）作为备用，客户端配置自动故障切换。
+</p> </div>  <h2 id="cf-cdn-relay" class="article-h2"> <span class="text-3xl">☁️</span> 进阶：VLESS + WS + TLS + CF CDN 中转
+</h2> <p>当 VPS 的 IP 被 GFW 封锁时，可以通过 Cloudflare CDN 中转来"救活"节点。流量走 <strong>客户端 → Cloudflare（未被封）→ 你的 VPS</strong>，VPS 的 IP 不直接暴露给客户端，即使 VPS IP 被封也能正常使用。</p> <h3 class="article-h3">Nginx 反代配置</h3> <div class="not-prose my-4"> <div class="flex items-center gap-2 mb-2 px-1"> <span class="w-3 h-3 rounded-full bg-red-500"></span> <span class="w-3 h-3 rounded-full bg-yellow-500"></span> <span class="w-3 h-3 rounded-full bg-green-500"></span> <span class="text-xs text-slate-500 ml-2 font-mono">/etc/nginx/conf.d/vless-ws.conf</span> </div> <pre class="bg-[#0f172a] p-6 rounded-xl border border-slate-700 shadow-md max-w-full overflow-x-auto">  <code class="font-mono text-sm text-slate-300"># 文件路径：/etc/nginx/conf.d/vless-ws.conf
+# VLESS + WebSocket + TLS + Nginx 反代（配合 Cloudflare CDN 使用）
+
+server &#123;
+    listen 443 ssl;
+    http2 on;
+    server_name proxy.yourdomain.com;    # 你的代理域名（需在 CF 上解析）
+
+    ssl_certificate     /etc/letsencrypt/live/proxy.yourdomain.com/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/proxy.yourdomain.com/privkey.pem;
+
+    # SSL 安全配置
+    ssl_protocols TLSv1.2 TLSv1.3;
+    ssl_ciphers ECDHE-ECDSA-AES128-GCM-SHA256:ECDHE-RSA-AES128-GCM-SHA256:ECDHE-ECDSA-CHACHA20-POLY1305;
+    ssl_prefer_server_ciphers off;
+
+    # 默认返回正常网站（防探测）
+    location / &#123;
+        root /var/www/html;
+        index index.html;
+    &#125;
+
+    # 代理路径（只有客户端知道这个路径）
+    location /你的随机路径/ &#123;                      # 如 /ws-xray/
+        proxy_redirect off;
+        proxy_pass http://127.0.0.1:10086;         # Xray 监听本地端口
+        proxy_http_version 1.1;
+        proxy_set_header Upgrade $http_upgrade;
+        proxy_set_header Connection "upgrade";
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_read_timeout 86400s;
+        proxy_send_timeout 86400s;
+    &#125;
+&#125;
+
+server &#123;
+    listen 80;
+    server_name proxy.yourdomain.com;
+    return 301 https://$host$request_uri;
+&#125;</code>
+</pre> </div> <h3 class="article-h3">Xray WebSocket 模式配置</h3> <div class="not-prose my-4"> <div class="flex items-center gap-2 mb-2 px-1"> <span class="w-3 h-3 rounded-full bg-red-500"></span> <span class="w-3 h-3 rounded-full bg-yellow-500"></span> <span class="w-3 h-3 rounded-full bg-green-500"></span> <span class="text-xs text-slate-500 ml-2 font-mono">/usr/local/etc/xray/config.json（WebSocket 模式）</span> </div> <pre class="bg-[#0f172a] p-6 rounded-xl border border-slate-700 shadow-md max-w-full overflow-x-auto">  <code class="font-mono text-sm text-cyan-300">// Xray 配置（WebSocket 模式，搭配 Nginx 反代）
+// 文件路径：/usr/local/etc/xray/config.json
+
+&#123;
+  "inbounds": [
+    &#123;
+      "listen": "127.0.0.1",           // 只监听本地，由 Nginx 接入
+      "port": 10086,
+      "protocol": "vless",
+      "settings": &#123;
+        "clients": [
+          &#123; "id": "你的UUID" &#125;
+        ],
+        "decryption": "none"
+      &#125;,
+      "streamSettings": &#123;
+        "network": "ws",
+        "wsSettings": &#123;
+          "path": "/你的随机路径/"      // 必须与 Nginx 配置一致
+        &#125;
+      &#125;
+    &#125;
+  ],
+  "outbounds": [&#123; "protocol": "freedom" &#125;]
+&#125;</code>
+</pre> </div> <div class="not-prose bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl p-5 my-4"> <h4 class="font-bold text-slate-900 dark:text-white mb-2 text-sm">📋 CF CDN 中转配置清单</h4> <ol class="text-xs text-slate-600 dark:text-slate-400 space-y-1.5 list-decimal pl-4"> <li>域名在 Cloudflare 解析，A 记录指向 VPS IP，橙色云朵（代理开启）</li> <li>CF SSL/TLS 模式设为 <strong>Full</strong>（非 Strict，因为 Nginx 证书自签也行）</li> <li>CF 面板 Network → WebSocket 设为<strong>开启</strong></li> <li>客户端使用的端口必须是 CF 支持的端口（443/2053/2083/2087/2096/8443）</li> <li>客户端配置：TLS 开启，Host 填域名，path 填 <code>/你的随机路径/</code></li> </ol> </div>  <h2 id="singbox-setup" class="article-h2"> <span class="text-3xl">📦</span> 进阶：Sing-box 服务端多协议配置
+</h2> <p><strong>Sing-box</strong> 是 2024-2026 年活跃度最高的新一代统一代理平台，单一二进制同时支持 VLESS/REALITY/Hysteria2/Trojan/SS 等所有主流协议，配置格式统一（JSON），性能优异。使用 Sing-box 服务端可以同时开启多个协议入站，让不同设备选择最适合的协议。</p> <h3 class="article-h3">安装 Sing-box</h3> <div class="not-prose my-4"> <div class="flex items-center gap-2 mb-2 px-1"> <span class="w-3 h-3 rounded-full bg-red-500"></span> <span class="w-3 h-3 rounded-full bg-yellow-500"></span> <span class="w-3 h-3 rounded-full bg-green-500"></span> <span class="text-xs text-slate-500 ml-2 font-mono">Sing-box 安装</span> </div> <pre class="bg-[#0f172a] p-6 rounded-xl border border-slate-700 shadow-md max-w-full overflow-x-auto">  <code class="font-mono text-sm text-green-400"># 安装 Sing-box（官方脚本）
+bash &lt;(curl -fsSL https://sing-box.app/deb-install.sh)
+
+# 或手动下载最新版
+VERSION=$(curl -s https://api.github.com/repos/SagerNet/sing-box/releases/latest   | grep '"tag_name"' | cut -d'"' -f4)
+wget "https://github.com/SagerNet/sing-box/releases/download/$&#123;VERSION&#125;/sing-box-$&#123;VERSION#v&#125;-linux-amd64.tar.gz"
+tar xzf sing-box-*.tar.gz
+mv sing-box-*/sing-box /usr/local/bin/
+
+# 配置文件路径（创建目录）
+mkdir -p /etc/sing-box
+
+# 启动
+systemctl start sing-box
+systemctl enable sing-box
+systemctl status sing-box</code>
+</pre> </div> <h3 class="article-h3">多协议服务端配置（REALITY + Hysteria2）</h3> <div class="not-prose my-4"> <div class="flex items-center gap-2 mb-2 px-1"> <span class="w-3 h-3 rounded-full bg-red-500"></span> <span class="w-3 h-3 rounded-full bg-yellow-500"></span> <span class="w-3 h-3 rounded-full bg-green-500"></span> <span class="text-xs text-slate-500 ml-2 font-mono">/etc/sing-box/config.json</span> </div> <pre class="bg-[#0f172a] p-6 rounded-xl border border-slate-700 shadow-md max-w-full overflow-x-auto">  <code class="font-mono text-sm text-slate-300"># 文件路径：/etc/sing-box/config.json
+# Sing-box 服务端：同时支持 VLESS+REALITY 和 Hysteria2 两种协议
+
+&#123;
+  "log": &#123;
+    "level": "info",
+    "timestamp": true
+  &#125;,
+  "inbounds": [
+    // ── VLESS + REALITY 入站 ──────────────────────────────────────────────
+    &#123;
+      "type": "vless",
+      "tag": "vless-in",
+      "listen": "::",
+      "listen_port": 443,
+      "users": [
+        &#123;
+          "uuid": "你的UUID",
+          "flow": "xtls-rprx-vision"
+        &#125;
+      ],
+      "tls": &#123;
+        "enabled": true,
+        "server_name": "www.apple.com",
+        "reality": &#123;
+          "enabled": true,
+          "handshake": &#123;
+            "server": "www.apple.com",
+            "server_port": 443
+          &#125;,
+          "private_key": "你的REALITY私钥",
+          "short_id": [""]
+        &#125;
+      &#125;
+    &#125;,
+    // ── Hysteria2 入站 ────────────────────────────────────────────────────
+    &#123;
+      "type": "hysteria2",
+      "tag": "hy2-in",
+      "listen": "::",
+      "listen_port": 8443,           // 使用不同端口区分两个协议
+      "up_mbps": 1000,
+      "down_mbps": 1000,
+      "users": [
+        &#123; "password": "你的Hysteria2密码" &#125;
+      ],
+      "tls": &#123;
+        "enabled": true,
+        "acme": &#123;
+          "domain": "hy2.yourdomain.com",
+          "email": "your@email.com"
+        &#125;
+      &#125;,
+      "masquerade": "https://www.bing.com"
+    &#125;
+  ],
+  "outbounds": [
+    &#123; "type": "direct", "tag": "direct" &#125;,
+    &#123; "type": "block", "tag": "block" &#125;
+  ]
+&#125;</code>
+</pre> </div>  <h2 id="v2ray-setup" class="article-h2"> <span class="text-3xl">🚀</span> 经典：V2Ray 搭建
+</h2> <p>V2Ray (VMess) 是经典的代理工具，配合 WebSocket + TLS + Nginx 反向代理（需要购买域名）依然是一种非常稳健的建站伪装方案，生态成熟、客户端支持最广。</p> <h3 class="article-h3">1. 安装 V2Ray</h3> <div class="not-prose my-4"> <div class="flex items-center gap-2 mb-2 px-1"> <span class="w-3 h-3 rounded-full bg-red-500"></span> <span class="w-3 h-3 rounded-full bg-yellow-500"></span> <span class="w-3 h-3 rounded-full bg-green-500"></span> </div> <pre class="bg-[#0f172a] p-6 rounded-xl border border-slate-700 shadow-md max-w-full overflow-x-auto">  <code class="font-mono text-sm text-green-400">bash &lt;(curl -L https://raw.githubusercontent.com/v2fly/fhs-install-v2ray/master/install-release.sh)</code>
+</pre> </div> <h3 class="article-h3">2. 配置文件</h3> <p>编辑 <code>/usr/local/etc/v2ray/config.json</code>：</p> <div class="not-prose my-4"> <pre class="bg-[#0f172a] p-6 rounded-xl border border-slate-700 shadow-md max-w-full overflow-x-auto">  <code class="font-mono text-sm text-slate-300">&#123;
+  "inbounds": [&#123;
+    "port": 10086,
+    "protocol": "vmess",
+    "settings": &#123;
+      "clients": [&#123; "id": "YOUR_UUID", "alterId": 0 &#125;]
+    &#125;
+  &#125;],
+  "outbounds": [&#123; "protocol": "freedom" &#125;]
+&#125;</code>
+</pre> </div> <h3 class="article-h3">3. 启动服务</h3> <div class="not-prose my-4"> <pre class="bg-[#0f172a] p-4 rounded-xl border border-slate-700 shadow-md max-w-full overflow-x-auto">  <code class="font-mono text-sm text-green-400">systemctl start v2ray && systemctl enable v2ray</code>
+</pre> </div>  <h2 id="shadowsocks-setup" class="article-h2"> <span class="text-3xl">🔐</span> 经典：Shadowsocks 部署
+</h2> <h3 class="article-h3">安装 Shadowsocks-libev</h3> <div class="not-prose my-4"> <pre class="bg-[#0f172a] p-4 rounded-xl border border-slate-700 shadow-md max-w-full overflow-x-auto">  <code class="font-mono text-sm text-green-400">apt update && apt install shadowsocks-libev -y</code>
+</pre> </div> <h3 class="article-h3">配置</h3> <p>编辑 <code>/etc/shadowsocks-libev/config.json</code>：</p> <div class="not-prose my-4"> <pre class="bg-[#0f172a] p-6 rounded-xl border border-slate-700 shadow-md max-w-full overflow-x-auto">  <code class="font-mono text-sm text-slate-300">&#123;
+    "server":"0.0.0.0",
+    "server_port":8388,
+    "password":"your_password",
+    "timeout":300,
+    "method":"aes-256-gcm"
+&#125;</code>
+</pre> </div>  <h2 id="trojan-setup" class="article-h2"> <span class="text-3xl">🛡️</span> 经典：Trojan 配置
+</h2> <p>Trojan 将流量伪装成正常的 HTTPS 流量，抗干扰能力极强。前提是您需要一个真实的域名并申请 SSL 证书。</p> <h3 class="article-h3">一键安装脚本</h3> <div class="not-prose my-4"> <pre class="bg-[#0f172a] p-4 rounded-xl border border-slate-700 shadow-md max-w-full overflow-x-auto">  <code class="font-mono text-sm text-green-400">source &lt;(curl -sL https://git.io/trojan-install)</code>
+</pre> </div>  <h2 id="one-click-scripts" class="article-h2"> <span class="text-3xl">⚡</span> 一键安装脚本
+</h2> <p>对于新手，以下是 2026 年最实用的一键脚本，复制粘贴即可运行：</p> <div class="not-prose space-y-6 my-8"> <div> <div class="flex items-center justify-between mb-2"> <h3 class="font-bold text-slate-900 dark:text-white text-sm">Sing-box 全家桶 <span class="ml-2 text-xs font-normal text-slate-500 dark:text-slate-400">— 支持 REALITY / Hysteria2 / TUIC，2026 首选</span></h3> <span class="text-xs text-amber-600 dark:text-amber-400 font-semibold">⭐ 推荐</span> </div> <pre class="bg-[#0f172a] p-4 rounded-xl border border-slate-700 shadow-none max-w-full overflow-x-auto">  <code class="font-mono text-sm text-green-400">bash &lt;(wget -qO- https://raw.githubusercontent.com/fscarmen/sing-box/main/sing-box.sh)</code>
+</pre> </div> <div> <div class="flex items-center justify-between mb-2"> <h3 class="font-bold text-slate-900 dark:text-white text-sm">3X-UI 面板 <span class="ml-2 text-xs font-normal text-slate-500 dark:text-slate-400">— Web 可视化管理，多用户流量统计，Xray 内核</span></h3> </div> <pre class="bg-[#0f172a] p-4 rounded-xl border border-slate-700 shadow-none max-w-full overflow-x-auto">  <code class="font-mono text-sm text-green-400">bash &lt;(curl -Ls https://raw.githubusercontent.com/mhsanaei/3x-ui/master/install.sh)</code>
+</pre> </div> <div> <div class="flex items-center justify-between mb-2"> <h3 class="font-bold text-slate-900 dark:text-white text-sm">Hysteria2 官方脚本 <span class="ml-2 text-xs font-normal text-slate-500 dark:text-slate-400">— QUIC/UDP 协议，自动申请证书，5 分钟完成</span></h3> </div> <pre class="bg-[#0f172a] p-4 rounded-xl border border-slate-700 shadow-none max-w-full overflow-x-auto">  <code class="font-mono text-sm text-green-400">bash &lt;(curl -fsSL https://get.hy2.sh/)</code>
+</pre> </div> <div> <div class="flex items-center justify-between mb-2"> <h3 class="font-bold text-slate-900 dark:text-white text-sm">mack-a 八合一脚本 <span class="ml-2 text-xs font-normal text-slate-500 dark:text-slate-400">— VLESS + REALITY / WS+TLS 多方案交互选择</span></h3> </div> <pre class="bg-[#0f172a] p-4 rounded-xl border border-slate-700 shadow-none max-w-full overflow-x-auto">  <code class="font-mono text-sm text-green-400">wget -P /root -N --no-check-certificate https://raw.githubusercontent.com/mack-a/v2ray-agent/master/install.sh && chmod 700 /root/install.sh && /root/install.sh</code>
+</pre> </div> </div>  <h2 id="dns-leak-protection" class="article-h2"> <span class="text-3xl">🔍</span> 必读：DNS 防泄露配置
+</h2> <p>这是代理使用中<strong>最容易被忽略的安全盲点</strong>：即使代理连接成功，如果 DNS 查询没有走代理，您的 ISP 仍然能看到您访问了哪些域名（通过 DNS 请求），这叫 <strong>DNS 泄露</strong>。在某些防火墙环境下，DNS 泄露会导致特定域名被 DNS 污染而无法访问。</p> <div class="not-prose my-4"> <div class="flex items-center gap-2 mb-2 px-1"> <span class="w-3 h-3 rounded-full bg-red-500"></span> <span class="w-3 h-3 rounded-full bg-yellow-500"></span> <span class="w-3 h-3 rounded-full bg-green-500"></span> <span class="text-xs text-slate-500 ml-2 font-mono">DNS 防泄露检测与配置</span> </div> <pre class="bg-[#0f172a] p-6 rounded-xl border border-slate-700 shadow-md max-w-full overflow-x-auto">  <code class="font-mono text-sm text-slate-300"># ── 检测 DNS 泄露（访问这些网站查看你的 DNS 服务器）────────────────────────
+# https://dnsleaktest.com
+# https://browserleaks.com/dns
+# 如果 DNS 服务器显示的是你的 ISP（国内电信/联通/移动），说明存在 DNS 泄露
+
+# ── 方法一：在 Clash/Sing-box 客户端配置 DNS ─────────────────────────────────
+# Clash 配置（config.yaml）：
+# dns:
+#   enable: true
+#   enhanced-mode: fake-ip            # 或 redir-host
+#   nameserver:
+#     - https://1.1.1.1/dns-query    # 通过代理请求 Cloudflare DoH
+#     - https://8.8.8.8/dns-query    # 通过代理请求 Google DoH
+#   nameserver-policy:
+#     "+.cn": [223.5.5.5, 119.29.29.29]  # 国内域名走国内 DNS
+
+# ── 方法二：服务端启用 FakeDNS（Xray 配置）──────────────────────────────────
+# 在 Xray config.json 的 inbounds 中开启 sniffing：
+# "sniffing": &#123;
+#   "enabled": true,
+#   "destOverride": ["http", "tls", "quic"],
+#   "routeOnly": false
+# &#125;
+
+# ── 方法三：在 VPS 上部署 AdGuard Home（见第26篇）────────────────────────────
+# 最彻底的方案：将 DNS 解析完全交给自己服务器的 AdGuard Home
+# 客户端 DNS 指向 Tailscale 内网的 AdGuard Home IP（100.64.x.x）
+# 所有 DNS 查询走加密隧道，完全不泄露
+
+# ── 验证 DNS 不泄露的客户端配置（以 Clash 为例）────────────────────────────
+# 确保以下设置：
+# 1. clash-tun 模式开启（接管系统所有流量，包括 UDP DNS）
+# 2. DNS 模式设为 fake-ip
+# 3. nameserver 只使用走代理的 DoH 地址（非国内 DNS 地址）
+# 4. 关闭系统 IPv6（有时 IPv6 DNS 会绕过代理）</code>
+</pre> </div>  <h2 id="subscription-convert" class="article-h2"> <span class="text-3xl">🔄</span> 订阅转换与分流规则
+</h2> <p>服务端搭建好后，通常会生成一个节点链接或订阅链接。但不同客户端（Clash/Sing-box/Shadowrocket）需要不同格式，且默认节点不含分流规则。<strong>subconverter 订阅转换</strong>解决这两个问题——一键转换格式 + 自动注入分流规则。</p> <div class="not-prose my-4"> <div class="flex items-center gap-2 mb-2 px-1"> <span class="w-3 h-3 rounded-full bg-red-500"></span> <span class="w-3 h-3 rounded-full bg-yellow-500"></span> <span class="w-3 h-3 rounded-full bg-green-500"></span> <span class="text-xs text-slate-500 ml-2 font-mono">subconverter 部署与分流规则配置</span> </div> <pre class="bg-[#0f172a] p-6 rounded-xl border border-slate-700 shadow-md max-w-full overflow-x-auto">  <code class="font-mono text-sm text-slate-300"&gt;# ── subconverter：将单节点/订阅链接转换为各客户端格式 ──────────────────────
+# GitHub: https://github.com/tindy2013/subconverter
+# 在线转换（无需自建）：https://sub.xeton.dev
+
+# ── 自建 subconverter（Docker）────────────────────────────────────────────────
+docker run -d   --name subconverter   --restart always   -p 25500:25500   tindy2013/subconverter:latest
+
+# 使用方法（将原始订阅链接转换为 Clash 格式 + 带分流规则）：
+# http://你的VPS:25500/sub?target=clash&url=&lt;原始订阅URL编码&gt;&config=&lt;规则集URL>
+
+# ── 推荐分流规则集 ────────────────────────────────────────────────────────────
+# 1. blackmatrix7/ios_rule_script（GitHub 上维护最积极的规则集）
+#    https://github.com/blackmatrix7/ios_rule_script
+#    包含：流媒体分流/广告过滤/App专属规则/国内直连
+
+# 2. MetaCubeX/meta-rules-dat（Mihomo/Clash Meta 规则数据库）
+#    https://github.com/MetaCubeX/meta-rules-dat
+
+# ── 示例：Clash 配置中使用规则集 ─────────────────────────────────────────────
+# rule-providers:
+#   netflix:
+#     type: http
+#     behavior: classical
+#     url: "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Netflix/Netflix.yaml"
+#     interval: 86400
+#   direct:
+#     type: http
+#     behavior: domain
+#     url: "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/China/China_Domain.yaml"
+#     interval: 86400
+
+# rules:
+#   - RULE-SET,netflix,🎬 Netflix
+#   - RULE-SET,direct,DIRECT
+#   - GEOIP,CN,DIRECT
+#   - MATCH,🚀 节点选择</code>
+</pre> </div>  <h2 id="speed-optimization" class="article-h2"> <span class="text-3xl">🚀</span> 进阶：BBR 速度优化
+</h2> <p>搭建好服务端后，如果在晚高峰发现速度不理想，一定要检查是否开启了 <strong>BBR 拥塞控制算法</strong>。开启 BBR 后，跨国传输的速度通常可以提升 30% 到 200% 不等。</p> <div class="not-prose my-4"> <div class="flex items-center gap-2 mb-2 px-1"> <span class="w-3 h-3 rounded-full bg-red-500"></span> <span class="w-3 h-3 rounded-full bg-yellow-500"></span> <span class="w-3 h-3 rounded-full bg-green-500"></span> </div> <pre class="bg-[#0f172a] p-6 rounded-xl border border-slate-700 shadow-md max-w-full overflow-x-auto">  <code class="font-mono text-sm text-green-400"&gt;# 开启 Linux 内核自带的 BBR 加速算法
+echo "net.core.default_qdisc=fq" &gt;&gt; /etc/sysctl.conf
+echo "net.ipv4.tcp_congestion_control=bbr" &gt;> /etc/sysctl.conf
+sysctl -p
+
+# 验证是否开启成功 (有输出说明成功)
+lsmod | grep bbr</code>
+</pre> </div>  <h2 id="client-setup" class="article-h2"> <span class="text-3xl">📱</span> 附录：全平台客户端推荐（2026）
+</h2> <p>服务端搭建好后，您需要在设备上安装客户端并导入配置。2026 年客户端生态已发生较大变化，以下是各平台最新推荐：</p> <div class="not-prose grid grid-cols-1 md:grid-cols-2 gap-4 my-6"> <div class="p-5 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl"> <h4 class="font-bold text-slate-900 dark:text-white mb-3 flex items-center gap-1 text-sm">🪟 Windows</h4> <ul class="text-xs text-slate-600 dark:text-slate-400 space-y-2"> <li class="flex gap-1.5"> <span class="font-bold text-slate-800 dark:text-slate-200 whitespace-nowrap">Clash Verge Rev ⭐：</span> <span>2024-2026 首选，Mihomo 内核，支持所有新协议，UI 极美，持续更新</span> </li><li class="flex gap-1.5"> <span class="font-bold text-slate-800 dark:text-slate-200 whitespace-nowrap">Hiddify Next：</span> <span>新兴客户端，Sing-box 内核，界面简洁，支持 REALITY+Hysteria2</span> </li><li class="flex gap-1.5"> <span class="font-bold text-slate-800 dark:text-slate-200 whitespace-nowrap">v2rayN：</span> <span>老牌经典，Xray 内核，操作简单，占用极小，适合轻量用户</span> </li> </ul> </div><div class="p-5 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl"> <h4 class="font-bold text-slate-900 dark:text-white mb-3 flex items-center gap-1 text-sm">🍎 macOS</h4> <ul class="text-xs text-slate-600 dark:text-slate-400 space-y-2"> <li class="flex gap-1.5"> <span class="font-bold text-slate-800 dark:text-slate-200 whitespace-nowrap">Clash Verge Rev ⭐：</span> <span>同 Windows，跨平台支持，是目前 macOS 最活跃的免费客户端</span> </li><li class="flex gap-1.5"> <span class="font-bold text-slate-800 dark:text-slate-200 whitespace-nowrap">Surge Mac：</span> <span>终极神器，功能无敌，但价格极高（$49.99+），专业用户首选</span> </li><li class="flex gap-1.5"> <span class="font-bold text-slate-800 dark:text-slate-200 whitespace-nowrap">Stash：</span> <span>Clash 生态，界面精致，年费订阅制</span> </li> </ul> </div><div class="p-5 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl"> <h4 class="font-bold text-slate-900 dark:text-white mb-3 flex items-center gap-1 text-sm">📱 iOS（需非国区 ID）</h4> <ul class="text-xs text-slate-600 dark:text-slate-400 space-y-2"> <li class="flex gap-1.5"> <span class="font-bold text-slate-800 dark:text-slate-200 whitespace-nowrap">Shadowrocket ⭐：</span> <span>&quot;小火箭&quot;，$2.99，性价比最高，万能兼容，几乎支持所有协议</span> </li><li class="flex gap-1.5"> <span class="font-bold text-slate-800 dark:text-slate-200 whitespace-nowrap">Quantumult X：</span> <span>高端玩家首选，MitM/重写能力最强，$7.99</span> </li><li class="flex gap-1.5"> <span class="font-bold text-slate-800 dark:text-slate-200 whitespace-nowrap">Sing-box（官方）：</span> <span>免费开源，Sing-box 核心，支持最新协议，但界面较朴素</span> </li> </ul> </div><div class="p-5 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl"> <h4 class="font-bold text-slate-900 dark:text-white mb-3 flex items-center gap-1 text-sm">🤖 Android</h4> <ul class="text-xs text-slate-600 dark:text-slate-400 space-y-2"> <li class="flex gap-1.5"> <span class="font-bold text-slate-800 dark:text-slate-200 whitespace-nowrap">Karing ⭐：</span> <span>2024新兴，Sing-box 内核，界面现代，开源免费，快速迭代</span> </li><li class="flex gap-1.5"> <span class="font-bold text-slate-800 dark:text-slate-200 whitespace-nowrap">Hiddify：</span> <span>跨平台，Sing-box 内核，支持 REALITY/Hysteria2，界面简洁</span> </li><li class="flex gap-1.5"> <span class="font-bold text-slate-800 dark:text-slate-200 whitespace-nowrap">v2rayNG：</span> <span>老牌稳定，Xray 内核，操作简单，适合轻量需求</span> </li><li class="flex gap-1.5"> <span class="font-bold text-slate-800 dark:text-slate-200 whitespace-nowrap">NekoBox for Android：</span> <span>Sing-box 内核，功能强大，类 PC 端操作体验</span> </li> </ul> </div><div class="p-5 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl"> <h4 class="font-bold text-slate-900 dark:text-white mb-3 flex items-center gap-1 text-sm">🐧 Linux</h4> <ul class="text-xs text-slate-600 dark:text-slate-400 space-y-2"> <li class="flex gap-1.5"> <span class="font-bold text-slate-800 dark:text-slate-200 whitespace-nowrap">Clash Verge Rev：</span> <span>跨平台支持 Linux，图形界面，开箱即用</span> </li><li class="flex gap-1.5"> <span class="font-bold text-slate-800 dark:text-slate-200 whitespace-nowrap">sing-box（CLI）：</span> <span>命令行模式，资源极省，配合 systemd 后台运行，服务器端理想</span> </li><li class="flex gap-1.5"> <span class="font-bold text-slate-800 dark:text-slate-200 whitespace-nowrap">Mihomo（Clash Meta）：</span> <span>Clash Meta 内核直接运行，搭配 yacd-meta Web 面板管理</span> </li> </ul> </div><div class="p-5 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl"> <h4 class="font-bold text-slate-900 dark:text-white mb-3 flex items-center gap-1 text-sm">📺 路由器/软路由</h4> <ul class="text-xs text-slate-600 dark:text-slate-400 space-y-2"> <li class="flex gap-1.5"> <span class="font-bold text-slate-800 dark:text-slate-200 whitespace-nowrap">OpenClash（OpenWRT）：</span> <span>路由器级全局代理，家庭网络设备无需各自安装客户端</span> </li><li class="flex gap-1.5"> <span class="font-bold text-slate-800 dark:text-slate-200 whitespace-nowrap">PassWall / SSR Plus+：</span> <span>OpenWRT 插件，支持多种内核，适合玩 OpenWRT 路由器的用户</span> </li><li class="flex gap-1.5"> <span class="font-bold text-slate-800 dark:text-slate-200 whitespace-nowrap">Mihomo（iStoreOS）：</span> <span>软路由友好，配合 OpenWRT 使用，家庭全屋透明代理首选</span> </li> </ul> </div> </div>  <h2 id="faq" class="article-h2"><span class="text-3xl">❓</span> 常见问题解答</h2> <div class="not-prose space-y-4 my-8"> <details class="group bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl p-6 hover:shadow-md transition-all"> <summary class="font-bold text-slate-900 dark:text-white cursor-pointer flex items-center justify-between gap-4"> <span>REALITY、Trojan、VMess 三者怎么选？各有什么适用场景？</span> <svg class="w-5 h-5 text-slate-400 flex-shrink-0 group-open:rotate-180 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg> </summary> <p class="text-sm text-slate-600 dark:text-slate-400 mt-4 leading-relaxed m-0">
+2026 年的现实选择：① <strong>REALITY（首选）</strong>：无需域名，直接用 IP 即可部署，"偷"大型网站的 TLS 指纹来伪装，GFW 主动探测会连到真实的目标网站（如 Apple CDN），无法区分真假——这是目前抗封锁能力最强的方案，新部署首选；② <strong>Hysteria2</strong>：UDP 协议，晚高峰 TCP 拥塞时速度优势明显，与 REALITY 互为补充；③ <strong>Trojan / VLESS+WS+TLS</strong>：需要域名 + SSL 证书，将流量完全伪装成 HTTPS，适合已有域名或需要搭配 Cloudflare CDN 使用（CDN 中转可拯救被墙 IP）的场景；④ <strong>VMess</strong>：历史经典，生态最成熟，客户端支持最广，但流量特征相对容易被识别，适合需要兼容老客户端的场景；⑤ <strong>Shadowsocks</strong>：最简单最快，但抗封锁能力最弱，适合对速度极度敏感、封锁环境宽松的场景。
+</p> </details> <details class="group bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl p-6 hover:shadow-md transition-all"> <summary class="font-bold text-slate-900 dark:text-white cursor-pointer flex items-center justify-between gap-4"> <span>节点配置好后连接成功但访问速度很慢，怎么排查？</span> <svg class="w-5 h-5 text-slate-400 flex-shrink-0 group-open:rotate-180 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg> </summary> <p class="text-sm text-slate-600 dark:text-slate-400 mt-4 leading-relaxed m-0">
+按层次排查：① <strong>服务器本身网络是否正常</strong>：SSH 登录 VPS，用 speedtest 测试服务端出口速度；② <strong>BBR 是否开启</strong>：<code>sysctl net.ipv4.tcp_congestion_control</code>，未开启时尤其影响高延迟跨国链路；③ <strong>回程路由是否拥堵</strong>：用 NextTrace 检查回程路由，是否走了 163 骨干网在晚高峰限速——这是物理问题，只能换线路（见第22篇）；④ <strong>服务器负载</strong>：<code>top</code> 查看 CPU/内存；⑤ <strong>客户端问题</strong>：测试不同客户端是否有差异；⑥ <strong>协议切换</strong>：TCP 慢时尝试切换 Hysteria2（UDP），绕过 TCP QoS 拥塞。
+</p> </details> <details class="group bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl p-6 hover:shadow-md transition-all"> <summary class="font-bold text-slate-900 dark:text-white cursor-pointer flex items-center justify-between gap-4"> <span>节点搭好没多久就被封了，有没有防封建议？</span> <svg class="w-5 h-5 text-slate-400 flex-shrink-0 group-open:rotate-180 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg> </summary> <p class="text-sm text-slate-600 dark:text-slate-400 mt-4 leading-relaxed m-0">
+IP 被封的常见原因和对策：① <strong>IP 质量差</strong>：购机前用 scamalytics.com 检测 IP 纯净度，高风险 IP 更容易被盯上；② <strong>协议特征明显</strong>：2026 年 VMess、SS 在 DPI 检测下特征明显，迁移到 REALITY 或 Trojan（HTTPS 伪装）；③ <strong>公共 IP 泄露</strong>：不要在 Telegram/论坛公开分享节点，被大量扫描器检测后会触发封锁；④ <strong>Cloudflare CDN 中转</strong>：VLESS+WS+TLS 配合 CF CDN，用 CF 的 IP 作为前置（见本文 CF CDN 章节）；⑤ <strong>端口选择</strong>：避免 1080/8080/10086 等知名代理端口，换用 443/8443；⑥ <strong>流量混淆</strong>：REALITY 的 uTLS 指纹设置为 chrome/firefox，让流量更像真实浏览器。
+</p> </details> <details class="group bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl p-6 hover:shadow-md transition-all"> <summary class="font-bold text-slate-900 dark:text-white cursor-pointer flex items-center justify-between gap-4"> <span>3X-UI 面板和直接用命令行配置相比有什么优劣？</span> <svg class="w-5 h-5 text-slate-400 flex-shrink-0 group-open:rotate-180 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg> </summary> <p class="text-sm text-slate-600 dark:text-slate-400 mt-4 leading-relaxed m-0"> <strong>3X-UI 优势</strong>：图形界面管理入站规则，可视化查看流量统计和在线用户；多用户管理（每人独立 UUID 和流量限额）；订阅链接一键生成，分享给他人方便；支持 Telegram 机器人通知流量到期。<strong>3X-UI 劣势</strong>：面板本身是一个 Web 服务，增加了攻击面（需要修改默认端口和账号）；历史上出现过安全漏洞，需要及时更新；占用额外的端口和内存；面板密码泄露可能导致配置被篡改。<strong>命令行方案优势</strong>：零额外攻击面，配置直接写在 JSON 文件里；一次配置、长期稳定，无需登录维护；资源占用极小。<strong>建议</strong>：个人自用选命令行（更简洁安全）；需要多用户管理或经常分享节点选 3X-UI（便捷性碾压）。
+</p> </details> <details class="group bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl p-6 hover:shadow-md transition-all"> <summary class="font-bold text-slate-900 dark:text-white cursor-pointer flex items-center justify-between gap-4"> <span>Sing-box 和 Xray 有什么区别？为什么说 Sing-box 是"新一代"？</span> <svg class="w-5 h-5 text-slate-400 flex-shrink-0 group-open:rotate-180 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg> </summary> <p class="text-sm text-slate-600 dark:text-slate-400 mt-4 leading-relaxed m-0">
+两者都是代理核心（执行引擎），区别在设计理念：<strong>Xray</strong>：Project X 出品，是 V2Ray 的分支，功能经典稳定，VLESS + REALITY 协议的原创出处，拥有最广泛的生态和文档；<strong>Sing-box</strong>：新一代统一代理平台，单一二进制文件同时支持几乎所有协议（VLESS/Trojan/SS/Hysteria2/NaïveProxy/TUIC 等），客户端和服务端通用，配置文件格式更一致，性能更优（Go 语言重写，内存占用更低），是目前活跃度最高的新项目。<strong>如何选择</strong>：服务端两者均可，功能基本对等；<strong>客户端</strong>推荐使用基于 Sing-box 内核的客户端（如 Clash Verge Rev、Karing、Hiddify），因为 Sing-box 客户端支持 REALITY + Hysteria2 等最新协议，而老 V2Ray 内核客户端对新协议支持滞后。
+</p> </details> <details class="group bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl p-6 hover:shadow-md transition-all"> <summary class="font-bold text-slate-900 dark:text-white cursor-pointer flex items-center justify-between gap-4"> <span>代理服务器搭建后，如何配置分流规则（国内直连，国外走代理）？</span> <svg class="w-5 h-5 text-slate-400 flex-shrink-0 group-open:rotate-180 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg> </summary> <p class="text-sm text-slate-600 dark:text-slate-400 mt-4 leading-relaxed m-0">
+分流规则（Rule-Based）在客户端配置，而非服务端。主要在 Clash/Sing-box 客户端的配置文件中定义规则集：① <strong>Clash（YAML 格式）</strong>：在 <code>rules</code> 段落添加 GEOIP、DOMAIN-SUFFIX、IP-CIDR 等规则，匹配中国 IP 和域名直连，其他流量走代理；常用规则集：<code>blackmatrix7/ios_rule_script</code>（GitHub 上有完整维护的规则集）；② <strong>Sing-box（JSON 格式）</strong>：在 <code>route.rules</code> 中定义，逻辑相同；③ <strong>推荐预设订阅</strong>：使用 subconverter（见本文订阅转换章节）配合支持"白名单模式"的转换服务，自动生成带分流规则的配置文件，无需手动编写。
+</p> </details> <details class="group bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl p-6 hover:shadow-md transition-all"> <summary class="font-bold text-slate-900 dark:text-white cursor-pointer flex items-center justify-between gap-4"> <span>服务端端口被封了（无法连接），但 SSH 还能用，怎么快速恢复？</span> <svg class="w-5 h-5 text-slate-400 flex-shrink-0 group-open:rotate-180 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg> </summary> <p class="text-sm text-slate-600 dark:text-slate-400 mt-4 leading-relaxed m-0">
+端口被封但 SSH 正常说明 IP 未被封（只是特定端口被 GFW 阻断），处理方案：① <strong>换端口</strong>：最快的方法——修改配置文件将监听端口改为 443 或其他随机高位端口，重启服务；② <strong>多端口监听</strong>：3X-UI 面板可以同时开多个入站，不同端口监听相同配置，某端口被封后客户端切换另一个端口；③ <strong>套 CDN 中转</strong>：配置 VLESS+WS+TLS 并通过 Cloudflare CDN 中转（参见本文 CF CDN 章节），之后流量走 CF IP 的 443 端口，即使 VPS 端口被封也不受影响；④ <strong>切换 Hysteria2（UDP）</strong>：如果只有 TCP 端口被封，切换 UDP 的 Hysteria2 可以继续使用；⑤ 如果只是临时被封（有时 24-48 小时后自动解封），可以等待观察，同时准备备用方案。
+</p> </details> <details class="group bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl p-6 hover:shadow-md transition-all"> <summary class="font-bold text-slate-900 dark:text-white cursor-pointer flex items-center justify-between gap-4"> <span>Hysteria2 是什么？和 REALITY 相比有什么区别？</span> <svg class="w-5 h-5 text-slate-400 flex-shrink-0 group-open:rotate-180 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg> </summary> <p class="text-sm text-slate-600 dark:text-slate-400 mt-4 leading-relaxed m-0">
+Hysteria2 是基于 <strong>QUIC（UDP）协议</strong>的新一代代理工具，特别适合高丢包、高延迟的恶劣网络环境（如移动网络、拥塞时段）。核心区别：<strong>Hysteria2</strong> 使用 UDP，在 TCP 拥塞时能绕过拥塞控制取得更高速度，但 UDP 更容易被 QoS 限速或 ISP 封锁，且在某些网络环境下不稳定；<strong>REALITY</strong> 基于 TCP，更稳定，普适性更强，但在极端拥塞环境下速度不如 Hysteria2。<strong>实用建议</strong>：日常使用以 REALITY（TCP）为主，在某些特定时段（晚高峰 TCP 严重拥堵）可以切换到 Hysteria2（UDP）获得更好速度。Sing-box 同时支持两种协议，可以在客户端配置备用节点自动切换。
+</p> </details> <details class="group bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl p-6 hover:shadow-md transition-all"> <summary class="font-bold text-slate-900 dark:text-white cursor-pointer flex items-center justify-between gap-4"> <span>iOS 没有非国区 Apple ID，有没有其他方法安装代理客户端？</span> <svg class="w-5 h-5 text-slate-400 flex-shrink-0 group-open:rotate-180 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg> </summary> <p class="text-sm text-slate-600 dark:text-slate-400 mt-4 leading-relaxed m-0">
+几种替代方案：① <strong>注册一个美区/港区 Apple ID</strong>（推荐）：国外信用卡或礼品卡充值，买一次 Shadowrocket（$2.99）终身使用，是最干净的方案；② <strong>AltStore / SideStore</strong>：通过 PC 侧载方式在国区账号下安装未上架 App Store 的 IPA 文件，每 7 天需要重新签名（免费开发者证书限制）；③ <strong>苹果企业证书签名版</strong>（不推荐）：不稳定，容易证书被吊销失效，且存在安全风险；④ <strong>路由器级代理</strong>：在家庭路由器（OpenWRT）或软路由上部署代理，iPhone 连接 WiFi 时自动走代理，无需在 iPhone 上安装任何 App——这是最优雅的家庭网络方案；⑤ <strong>Sing-box 官方 iOS App</strong>：已于 2024 年上架 App Store（需非国区），免费开源，是目前国区外最好的免费选择。
+</p> </details> <details class="group bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl p-6 hover:shadow-md transition-all"> <summary class="font-bold text-slate-900 dark:text-white cursor-pointer flex items-center justify-between gap-4"> <span>搭建代理服务器后，下一步应该做什么来完善网络工具体系？</span> <svg class="w-5 h-5 text-slate-400 flex-shrink-0 group-open:rotate-180 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg> </summary> <p class="text-sm text-slate-600 dark:text-slate-400 mt-4 leading-relaxed m-0">
+代理解决了出站流量，按 30 篇路径继续完善网络基础设施：① <strong>DNS 服务器搭建</strong>（第26篇）：在 VPS 上部署 AdGuard Home，接管 DNS 解析——去广告、防污染、DoH 加密，并为代理客户端提供干净的 DNS（防止 DNS 泄露暴露真实访问记录），参见<a href="/guides/dns-server-setup" class="text-blue-600 hover:underline ml-1">DNS 服务器搭建</a>；② <strong>端口转发与内网穿透</strong>（第27篇）：将代理服务器与 frp 内网穿透结合，把家庭内网服务安全发布到公网，并通过代理节点中转实现全球访问，参见<a href="/guides/port-forwarding-and-nat-traversal" class="text-blue-600 hover:underline ml-1">端口转发与内网穿透</a>；③ <strong>与异地组网结合</strong>：在 Tailscale 组网内的设备上，将代理服务配置为只允许内网 IP 访问（Tailscale 100.x.x.x 网段），既保证安全又方便组网内所有设备共用一个出口节点。
+</p> </details> </div>   <div class="not-prose mt-16 border-t border-slate-200 dark:border-slate-800 pt-10"> <h2 id="next-steps" class="article-h2 !mt-0"> <span class="text-3xl">🚀</span> 下一步行动
+</h2> <p class="text-slate-600 dark:text-slate-400 mb-8 text-base leading-relaxed"> 代理服务器搭好了，接下来完善网络工具体系： </p> <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5 my-8"> <a href="/guides/dns-server-setup" class="group relative overflow-hidden flex min-h-[150px] items-start gap-4 rounded-2xl border border-slate-200/80 dark:border-slate-700/80 bg-white/95 dark:bg-slate-900/90 p-5 shadow-sm shadow-slate-200/50 dark:shadow-black/10 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-slate-200/70 dark:hover:shadow-black/20 hover:border-blue-500 dark:hover:border-blue-500"> <span class="pointer-events-none absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-blue-500 to-indigo-500"></span> <span class="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-2xl text-2xl shadow-sm ring-1 ring-inset ring-white/60 dark:ring-white/10 bg-gradient-to-br dark:to-blue-950/10 to-blue-50/30 dark:from-slate-800 transition-transform duration-300 group-hover:scale-105"> 📡 </span> <div class="flex min-w-0 flex-1 flex-col"> <h4 class="mb-2 text-base sm:text-lg font-extrabold leading-snug text-slate-900 dark:text-white group-hover:text-blue-600 transition-colors">DNS 服务器搭建</h4> <p class="m-0 flex-1 text-sm leading-relaxed text-slate-600 dark:text-slate-400">AdGuard Home 私有 DNS，全局去广告、防污染解析与 DoH/DoT 加密。</p> <div class="mt-4 inline-flex items-center gap-2 text-xs font-bold dark:group-hover:text-blue-400 text-blue-600 dark:text-blue-400"> <span>开始学习</span> <svg class="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"></path></svg> </div> </div> </a><a href="/guides/port-forwarding-and-nat-traversal" class="group relative overflow-hidden flex min-h-[150px] items-start gap-4 rounded-2xl border border-slate-200/80 dark:border-slate-700/80 bg-white/95 dark:bg-slate-900/90 p-5 shadow-sm shadow-slate-200/50 dark:shadow-black/10 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-slate-200/70 dark:hover:shadow-black/20 hover:border-indigo-500 dark:hover:border-indigo-500"> <span class="pointer-events-none absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-blue-500 to-indigo-500"></span> <span class="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-2xl text-2xl shadow-sm ring-1 ring-inset ring-white/60 dark:ring-white/10 bg-gradient-to-br dark:to-indigo-950/10 to-indigo-50/30 dark:from-slate-800 transition-transform duration-300 group-hover:scale-105"> 🔁 </span> <div class="flex min-w-0 flex-1 flex-col"> <h4 class="mb-2 text-base sm:text-lg font-extrabold leading-snug text-slate-900 dark:text-white group-hover:text-indigo-600 transition-colors">端口转发与内网穿透</h4> <p class="m-0 flex-1 text-sm leading-relaxed text-slate-600 dark:text-slate-400">frp + Cloudflare Tunnel，将内网服务安全发布到公网。</p> <div class="mt-4 inline-flex items-center gap-2 text-xs font-bold dark:group-hover:text-indigo-400 text-indigo-600 dark:text-indigo-400"> <span>开始学习</span> <svg class="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"></path></svg> </div> </div> </a><a href="/vps-recommendations" class="group relative overflow-hidden flex min-h-[150px] items-start gap-4 rounded-2xl border border-slate-200/80 dark:border-slate-700/80 bg-white/95 dark:bg-slate-900/90 p-5 shadow-sm shadow-slate-200/50 dark:shadow-black/10 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-slate-200/70 dark:hover:shadow-black/20 hover:border-green-500 dark:hover:border-green-500"> <span class="pointer-events-none absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-green-500 to-emerald-400"></span> <span class="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-2xl text-2xl shadow-sm ring-1 ring-inset ring-white/60 dark:ring-white/10 bg-gradient-to-br dark:to-green-950/10 to-green-50/30 dark:from-slate-800 transition-transform duration-300 group-hover:scale-105"> ⭐ </span> <div class="flex min-w-0 flex-1 flex-col"> <h4 class="mb-2 text-base sm:text-lg font-extrabold leading-snug text-slate-900 dark:text-white group-hover:text-green-600 transition-colors">VPS 推荐榜单</h4> <p class="m-0 flex-1 text-sm leading-relaxed text-slate-600 dark:text-slate-400">查看已测评和待测候选 VPS 商家，先看结论再去官网。</p> <div class="mt-4 inline-flex items-center gap-2 text-xs font-bold dark:group-hover:text-green-400 text-green-600 dark:text-green-400"> <span>查看推荐</span> <svg class="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"></path></svg> </div> </div> </a><a href="/guides" class="group relative overflow-hidden flex min-h-[150px] items-start gap-4 rounded-2xl border border-slate-200/80 dark:border-slate-700/80 bg-white/95 dark:bg-slate-900/90 p-5 shadow-sm shadow-slate-200/50 dark:shadow-black/10 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-slate-200/70 dark:hover:shadow-black/20 hover:border-orange-500 dark:hover:border-orange-500"> <span class="pointer-events-none absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-orange-500 to-amber-400"></span> <span class="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-2xl text-2xl shadow-sm ring-1 ring-inset ring-white/60 dark:ring-white/10 bg-gradient-to-br dark:to-orange-950/10 to-orange-50/30 dark:from-slate-800 transition-transform duration-300 group-hover:scale-105"> 📚 </span> <div class="flex min-w-0 flex-1 flex-col"> <h4 class="mb-2 text-base sm:text-lg font-extrabold leading-snug text-slate-900 dark:text-white group-hover:text-orange-600 transition-colors">浏览更多教程</h4> <p class="m-0 flex-1 text-sm leading-relaxed text-slate-600 dark:text-slate-400">继续探索服务器安全、网站搭建、性能优化和 AI 环境主题。</p> <div class="mt-4 inline-flex items-center gap-2 text-xs font-bold dark:group-hover:text-orange-400 text-orange-600 dark:text-orange-400"> <span>探索教程</span> <svg class="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"></path></svg> </div> </div> </a> </div> <div class="mt-10 mb-4 overflow-hidden rounded-2xl border border-slate-200 bg-white dark:border-slate-700 dark:bg-slate-900"> <div class="h-1 bg-gradient-to-r from-blue-600 via-cyan-500 to-emerald-500"></div> <div class="grid gap-5 p-5 sm:p-6 lg:grid-cols-[minmax(0,1fr)_minmax(280px,360px)] lg:items-center"> <div class="min-w-0"> <div class="mb-3 flex flex-wrap gap-2"> <span class="inline-flex items-center gap-1.5 rounded-full bg-blue-50 px-3 py-1 text-xs font-bold text-blue-700 ring-1 ring-blue-100 dark:bg-blue-950/30 dark:text-blue-300 dark:ring-blue-900/60"> <svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4" aria-hidden="true"> <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"></path> </svg>
+先看证据
+</span> <span class="inline-flex items-center rounded-full bg-slate-50 px-3 py-1 text-xs font-bold text-slate-600 ring-1 ring-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:ring-slate-700">再决定是否下单</span> </div> <h3 class="m-0 text-lg font-extrabold leading-snug text-slate-900 dark:text-white sm:text-xl">下一步怎么走更稳？</h3> <p class="mt-2 max-w-3xl text-sm leading-relaxed text-slate-600 dark:text-slate-400 sm:text-base">准备选服务时，先看推荐榜单和真实测评，把线路、价格、用途和风险确认清楚；还在学习阶段，就回到教程索引继续按主题推进。</p> </div> <div class="grid w-full gap-2.5 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2"> <a href="/vps-recommendations" class="group/ctabtn1 inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-blue-600 px-5 py-3 text-sm font-bold text-white transition-all duration-200 hover:-translate-y-0.5 hover:bg-blue-700 hover:shadow-md hover:shadow-blue-600/20"> <svg class="h-4 w-4 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2" aria-hidden="true"> <path stroke-linecap="round" stroke-linejoin="round" d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"></path> </svg> <span>查看推荐榜单</span> <svg class="h-4 w-4 flex-shrink-0 transition-transform group-hover/ctabtn1:translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"></path></svg> </a> <a href="/guides" class="group/ctabtn2 inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-slate-200 bg-slate-50 px-5 py-3 text-sm font-semibold text-slate-700 transition-all duration-200 hover:-translate-y-0.5 hover:bg-white hover:shadow-md dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"> <svg class="h-4 w-4 flex-shrink-0 text-blue-600 dark:text-blue-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2" aria-hidden="true"> <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13M6.5 4.75A2.25 2.25 0 0 0 4.25 7v11.25A1.75 1.75 0 0 1 6 16.5h6m5.5-11.75A2.25 2.25 0 0 1 19.75 7v11.25A1.75 1.75 0 0 0 18 16.5h-6m0-10.247c1.07-.795 2.63-1.503 5.5-1.503"></path> </svg> <span>回到教程索引</span> <svg class="h-4 w-4 flex-shrink-0 transition-transform group-hover/ctabtn2:translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"></path></svg> </a> </div> </div> </div> </div> </article> <aside class="hidden lg:block w-64 xl:w-72 flex-shrink-0"> <div class="sticky top-24 space-y-8"> <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 shadow-md border border-slate-200 dark:border-slate-800"> <div class="flex justify-between text-xs font-medium text-slate-600 dark:text-slate-400 mb-2"> <span>阅读进度</span> <span id="progress-percent">0%</span> </div> <div class="h-2 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden"> <div id="progress-bar" class="h-full bg-gradient-to-r from-blue-600 to-indigo-600 transition-all duration-300 rounded-full" style="width: 0%"></div> </div> </div> <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 shadow-md border border-slate-200 dark:border-slate-800"> <h3 class="font-bold text-slate-900 dark:text-white mb-4 flex items-center gap-2 text-sm"> <svg class="w-4 h-4 text-blue-600 dark:text-blue-400" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h7"></path></svg>
+文章目录
+</h3> <nav class="toc-nav space-y-1" aria-label="文章目录"> <a href="#what-is-proxy" data-toc-link="what-is-proxy" class="block py-2 px-3 text-sm text-slate-600 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-950/30 rounded-lg transition-all border-l-2 border-transparent hover:border-blue-600 dark:hover:border-blue-500 -ml-px"> 什么是代理服务器 </a><a href="#proxy-types" data-toc-link="proxy-types" class="block py-2 px-3 text-sm text-slate-600 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-950/30 rounded-lg transition-all border-l-2 border-transparent hover:border-blue-600 dark:hover:border-blue-500 -ml-px"> 代理协议全景对比（2026） </a><a href="#xray-reality-setup" data-toc-link="xray-reality-setup" class="block py-2 px-3 text-sm text-slate-600 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-950/30 rounded-lg transition-all border-l-2 border-transparent hover:border-blue-600 dark:hover:border-blue-500 -ml-px"> 首选：Xray REALITY 完整部署 </a><a href="#hysteria2-setup" data-toc-link="hysteria2-setup" class="block py-2 px-3 text-sm text-slate-600 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-950/30 rounded-lg transition-all border-l-2 border-transparent hover:border-blue-600 dark:hover:border-blue-500 -ml-px"> 新兴：Hysteria2 高速 UDP 代理 </a><a href="#cf-cdn-relay" data-toc-link="cf-cdn-relay" class="block py-2 px-3 text-sm text-slate-600 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-950/30 rounded-lg transition-all border-l-2 border-transparent hover:border-blue-600 dark:hover:border-blue-500 -ml-px"> 进阶：VLESS + WS + TLS + CF CDN 中转 </a><a href="#singbox-setup" data-toc-link="singbox-setup" class="block py-2 px-3 text-sm text-slate-600 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-950/30 rounded-lg transition-all border-l-2 border-transparent hover:border-blue-600 dark:hover:border-blue-500 -ml-px"> 进阶：Sing-box 服务端多协议配置 </a><a href="#v2ray-setup" data-toc-link="v2ray-setup" class="block py-2 px-3 text-sm text-slate-600 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-950/30 rounded-lg transition-all border-l-2 border-transparent hover:border-blue-600 dark:hover:border-blue-500 -ml-px"> 经典：V2Ray 搭建 </a><a href="#shadowsocks-setup" data-toc-link="shadowsocks-setup" class="block py-2 px-3 text-sm text-slate-600 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-950/30 rounded-lg transition-all border-l-2 border-transparent hover:border-blue-600 dark:hover:border-blue-500 -ml-px"> 经典：Shadowsocks 部署 </a><a href="#trojan-setup" data-toc-link="trojan-setup" class="block py-2 px-3 text-sm text-slate-600 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-950/30 rounded-lg transition-all border-l-2 border-transparent hover:border-blue-600 dark:hover:border-blue-500 -ml-px"> 经典：Trojan 配置 </a><a href="#one-click-scripts" data-toc-link="one-click-scripts" class="block py-2 px-3 text-sm text-slate-600 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-950/30 rounded-lg transition-all border-l-2 border-transparent hover:border-blue-600 dark:hover:border-blue-500 -ml-px"> 一键安装脚本 </a><a href="#dns-leak-protection" data-toc-link="dns-leak-protection" class="block py-2 px-3 text-sm text-slate-600 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-950/30 rounded-lg transition-all border-l-2 border-transparent hover:border-blue-600 dark:hover:border-blue-500 -ml-px"> 必读：DNS 防泄露配置 </a><a href="#subscription-convert" data-toc-link="subscription-convert" class="block py-2 px-3 text-sm text-slate-600 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-950/30 rounded-lg transition-all border-l-2 border-transparent hover:border-blue-600 dark:hover:border-blue-500 -ml-px"> 订阅转换与分流规则 </a><a href="#speed-optimization" data-toc-link="speed-optimization" class="block py-2 px-3 text-sm text-slate-600 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-950/30 rounded-lg transition-all border-l-2 border-transparent hover:border-blue-600 dark:hover:border-blue-500 -ml-px"> 进阶：BBR 速度优化 </a><a href="#client-setup" data-toc-link="client-setup" class="block py-2 px-3 text-sm text-slate-600 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-950/30 rounded-lg transition-all border-l-2 border-transparent hover:border-blue-600 dark:hover:border-blue-500 -ml-px"> 附录：全平台客户端推荐（2026） </a><a href="#faq" data-toc-link="faq" class="block py-2 px-3 text-sm text-slate-600 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-950/30 rounded-lg transition-all border-l-2 border-transparent hover:border-blue-600 dark:hover:border-blue-500 -ml-px"> 常见问题解答 </a><a href="#next-steps" data-toc-link="next-steps" class="block py-2 px-3 text-sm text-slate-600 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-950/30 rounded-lg transition-all border-l-2 border-transparent hover:border-blue-600 dark:hover:border-blue-500 -ml-px"> 下一步行动 </a> </nav> </div> <div class="rounded-2xl bg-gradient-to-br from-blue-600 via-blue-700 to-indigo-700 dark:from-blue-700 dark:via-blue-800 dark:to-indigo-900 p-6 shadow-xl shadow-blue-900/20 relative overflow-hidden"> <div class="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAwIiBoZWlnaHQ9IjIwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48ZGVmcz48cGF0dGVybiBpZD0iZ3JpZCIgd2lkdGg9IjQwIiBoZWlnaHQ9IjQwIiBwYXR0ZXJuVW5pdHM9InVzZXJTcGFjZU9uVXNlIj48cGF0aCBkPSJNIDQwIDAgTCAwIDAgMCA0MCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJ3aGl0ZSIgc3Ryb2tlLW9wYWNpdHk9IjAuMDUiIHN0cm9rZS13aWR0aD0iMSIvPjwvcGF0dGVybj48L2RlZnM+PHJlY3Qgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgZmlsbD0idXJsKCNncmlkKSIvPjwvc3ZnPg==')] opacity-30"></div> <div class="relative"> <div class="flex items-center gap-3 mb-3"> <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-white/20 backdrop-blur-sm text-white shadow-lg"> <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg> </span> <h4 class="font-bold text-white text-base">推荐 VPS</h4> </div> <p class="text-sm text-blue-100 mb-5 leading-relaxed"> <strong class="text-white">Hostinger</strong> - 新手建站首选<br> <strong class="text-white">DMIT</strong> - 追求极致线路
+</p> <a href="/vps-recommendations" class="flex w-full items-center justify-center gap-2 rounded-xl bg-white hover:bg-blue-50 px-4 py-3 text-sm font-bold text-blue-700 shadow-lg hover:shadow-xl transition-all group">
+查看完整榜单
+<svg class="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"></path></svg> </a> </div> </div> </div> </aside> </div> <button id="mobile-toc-btn" class="lg:hidden fixed bottom-20 right-4 z-40 p-4 bg-gradient-to-br from-blue-600 to-indigo-600 text-white rounded-full shadow-2xl shadow-blue-900/30 hover:scale-110 active:scale-95 transition-all backdrop-blur-sm border border-blue-500/50" aria-label="打开目录"> <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"> <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h7"></path> </svg> </button> <div id="mobile-toc" class="lg:hidden fixed inset-0 z-50 hidden" role="dialog" aria-modal="true" aria-labelledby="mobile-toc-title"> <div class="absolute inset-0 bg-black/60 backdrop-blur-sm" id="mobile-toc-backdrop"></div> <div class="absolute right-0 top-0 bottom-0 w-full max-w-sm bg-white dark:bg-slate-900 shadow-2xl transform transition-transform"> <div class="flex flex-col h-full"> <div class="flex items-center justify-between p-4 border-b border-slate-200 dark:border-slate-800"> <h3 id="mobile-toc-title" class="font-bold text-slate-900 dark:text-white flex items-center gap-2"> <svg class="w-5 h-5 text-blue-600 dark:text-blue-400" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h7"></path></svg>
+目录导航
+</h3> <button id="mobile-toc-close" class="p-2 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg transition-colors" aria-label="关闭目录"> <svg class="w-6 h-6 text-slate-600 dark:text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor"> <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path> </svg> </button> </div> <div class="p-4 border-b border-slate-200 dark:border-slate-800"> <div class="flex justify-between text-xs font-medium text-slate-600 dark:text-slate-400 mb-2"> <span>阅读进度</span> <span id="mobile-progress-percent">0%</span> </div> <div class="h-2 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden"> <div id="mobile-progress-bar" class="h-full bg-gradient-to-r from-blue-600 to-indigo-600 transition-all duration-300 rounded-full" style="width: 0%"></div> </div> </div> <nav class="flex-1 overflow-y-auto p-4 space-y-1" aria-label="移动端文章目录"> <a href="#what-is-proxy" data-mobile-toc-link="what-is-proxy" class="mobile-toc-link block py-3 px-4 text-slate-700 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-950/30 rounded-lg transition-all border-l-4 border-transparent hover:border-blue-600 dark:hover:border-blue-500"> 什么是代理服务器 </a><a href="#proxy-types" data-mobile-toc-link="proxy-types" class="mobile-toc-link block py-3 px-4 text-slate-700 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-950/30 rounded-lg transition-all border-l-4 border-transparent hover:border-blue-600 dark:hover:border-blue-500"> 代理协议全景对比（2026） </a><a href="#xray-reality-setup" data-mobile-toc-link="xray-reality-setup" class="mobile-toc-link block py-3 px-4 text-slate-700 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-950/30 rounded-lg transition-all border-l-4 border-transparent hover:border-blue-600 dark:hover:border-blue-500"> 首选：Xray REALITY 完整部署 </a><a href="#hysteria2-setup" data-mobile-toc-link="hysteria2-setup" class="mobile-toc-link block py-3 px-4 text-slate-700 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-950/30 rounded-lg transition-all border-l-4 border-transparent hover:border-blue-600 dark:hover:border-blue-500"> 新兴：Hysteria2 高速 UDP 代理 </a><a href="#cf-cdn-relay" data-mobile-toc-link="cf-cdn-relay" class="mobile-toc-link block py-3 px-4 text-slate-700 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-950/30 rounded-lg transition-all border-l-4 border-transparent hover:border-blue-600 dark:hover:border-blue-500"> 进阶：VLESS + WS + TLS + CF CDN 中转 </a><a href="#singbox-setup" data-mobile-toc-link="singbox-setup" class="mobile-toc-link block py-3 px-4 text-slate-700 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-950/30 rounded-lg transition-all border-l-4 border-transparent hover:border-blue-600 dark:hover:border-blue-500"> 进阶：Sing-box 服务端多协议配置 </a><a href="#v2ray-setup" data-mobile-toc-link="v2ray-setup" class="mobile-toc-link block py-3 px-4 text-slate-700 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-950/30 rounded-lg transition-all border-l-4 border-transparent hover:border-blue-600 dark:hover:border-blue-500"> 经典：V2Ray 搭建 </a><a href="#shadowsocks-setup" data-mobile-toc-link="shadowsocks-setup" class="mobile-toc-link block py-3 px-4 text-slate-700 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-950/30 rounded-lg transition-all border-l-4 border-transparent hover:border-blue-600 dark:hover:border-blue-500"> 经典：Shadowsocks 部署 </a><a href="#trojan-setup" data-mobile-toc-link="trojan-setup" class="mobile-toc-link block py-3 px-4 text-slate-700 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-950/30 rounded-lg transition-all border-l-4 border-transparent hover:border-blue-600 dark:hover:border-blue-500"> 经典：Trojan 配置 </a><a href="#one-click-scripts" data-mobile-toc-link="one-click-scripts" class="mobile-toc-link block py-3 px-4 text-slate-700 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-950/30 rounded-lg transition-all border-l-4 border-transparent hover:border-blue-600 dark:hover:border-blue-500"> 一键安装脚本 </a><a href="#dns-leak-protection" data-mobile-toc-link="dns-leak-protection" class="mobile-toc-link block py-3 px-4 text-slate-700 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-950/30 rounded-lg transition-all border-l-4 border-transparent hover:border-blue-600 dark:hover:border-blue-500"> 必读：DNS 防泄露配置 </a><a href="#subscription-convert" data-mobile-toc-link="subscription-convert" class="mobile-toc-link block py-3 px-4 text-slate-700 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-950/30 rounded-lg transition-all border-l-4 border-transparent hover:border-blue-600 dark:hover:border-blue-500"> 订阅转换与分流规则 </a><a href="#speed-optimization" data-mobile-toc-link="speed-optimization" class="mobile-toc-link block py-3 px-4 text-slate-700 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-950/30 rounded-lg transition-all border-l-4 border-transparent hover:border-blue-600 dark:hover:border-blue-500"> 进阶：BBR 速度优化 </a><a href="#client-setup" data-mobile-toc-link="client-setup" class="mobile-toc-link block py-3 px-4 text-slate-700 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-950/30 rounded-lg transition-all border-l-4 border-transparent hover:border-blue-600 dark:hover:border-blue-500"> 附录：全平台客户端推荐（2026） </a><a href="#faq" data-mobile-toc-link="faq" class="mobile-toc-link block py-3 px-4 text-slate-700 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-950/30 rounded-lg transition-all border-l-4 border-transparent hover:border-blue-600 dark:hover:border-blue-500"> 常见问题解答 </a><a href="#next-steps" data-mobile-toc-link="next-steps" class="mobile-toc-link block py-3 px-4 text-slate-700 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-950/30 rounded-lg transition-all border-l-4 border-transparent hover:border-blue-600 dark:hover:border-blue-500"> 下一步行动 </a> </nav> </div> </div> </div> <div class="border-t border-slate-200 dark:border-slate-800 bg-gradient-to-br from-slate-50 to-blue-50/30 dark:from-slate-950 dark:to-blue-950/20 py-12 sm:py-16 mt-16 sm:mt-24"> <div class="container max-w-7xl mx-auto px-4 sm:px-6"> <h4 class="text-center text-xs sm:text-sm font-bold text-slate-400 dark:text-slate-500 mb-8 sm:mb-10 uppercase tracking-wider">
+探索更多
+</h4> <div class="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6 max-w-5xl mx-auto"> <a href="/vps-recommendations" class="group flex flex-col items-center justify-center p-6 sm:p-8 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl sm:rounded-3xl hover:border-blue-500 hover:shadow-lg hover:shadow-blue-500/10 transition-all"> <span class="text-3xl sm:text-4xl mb-3 sm:mb-4 group-hover:scale-110 transition-transform" aria-hidden="true">🖥️</span> <span class="text-sm sm:text-base font-bold text-slate-700 dark:text-slate-200">VPS 推荐</span> </a> <a href="/vps-tools" class="group flex flex-col items-center justify-center p-6 sm:p-8 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl sm:rounded-3xl hover:border-cyan-500 hover:shadow-lg hover:shadow-cyan-500/10 transition-all"> <span class="text-3xl sm:text-4xl mb-3 sm:mb-4 group-hover:scale-110 transition-transform" aria-hidden="true">🛠️</span> <span class="text-sm sm:text-base font-bold text-slate-700 dark:text-slate-200">VPS 工具</span> </a> <a href="/airport-recommendations" class="group flex flex-col items-center justify-center p-6 sm:p-8 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl sm:rounded-3xl hover:border-emerald-500 hover:shadow-lg hover:shadow-emerald-500/10 transition-all"> <span class="text-3xl sm:text-4xl mb-3 sm:mb-4 group-hover:scale-110 transition-transform" aria-hidden="true">✈️</span> <span class="text-sm sm:text-base font-bold text-slate-700 dark:text-slate-200">机场推荐</span> </a> <a href="/proxy-tools" class="group flex flex-col items-center justify-center p-6 sm:p-8 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl sm:rounded-3xl hover:border-purple-500 hover:shadow-lg hover:shadow-purple-500/10 transition-all"> <span class="text-3xl sm:text-4xl mb-3 sm:mb-4 group-hover:scale-110 transition-transform" aria-hidden="true">📥</span> <span class="text-sm sm:text-base font-bold text-slate-700 dark:text-slate-200">软件下载</span> </a> </div> </div> </div>
+  </main>
+  <Footer />
+  <SearchModal />
+</Layout>

@@ -1,0 +1,327 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import Navbar from '../../../components/Navbar.astro';
+import Footer from '../../../components/Footer.astro';
+import SearchModal from '../../../components/SearchModal.astro';
+const title = "私有网盘与云存储搭建完全指南 - 2026 中级详解与实战教程 | 应用部署 | VPNCheap";
+const description = "从 Nextcloud 全能私有云到 AList 聚合网盘再到 Immich 自托管相册：Docker Compose 完整部署、Redis 性能调优、Nginx 反代配置、WebDAV 挂载为本地磁盘，以及 Rclone 命令行同步方案。";
+---
+
+<Layout title={title} description={description}>
+  <Navbar />
+<div id="reading-progress" class="fixed top-0 left-0 h-1 bg-gradient-to-r from-blue-600 via-indigo-600 to-blue-700 transition-all duration-300 z-50 shadow-lg shadow-blue-500/50" style="width: 0%"></div> <div class="relative bg-gradient-to-br from-slate-50 via-blue-50/30 to-slate-50 dark:from-slate-900 dark:via-blue-950/20 dark:to-slate-900 border-b border-slate-200 dark:border-slate-800"> <div class="absolute inset-0 bg-grid-slate-100 [mask-image:linear-gradient(0deg,white,rgba(255,255,255,0.6))] dark:bg-grid-slate-700/25 dark:[mask-image:linear-gradient(0deg,rgba(255,255,255,0.1),rgba(255,255,255,0.5))]"></div> <div class="relative container max-w-7xl mx-auto pt-12 sm:pt-16 pb-16 sm:pb-20 px-4 sm:px-6 lg:px-8"> <nav class="flex items-center text-xs sm:text-sm font-medium text-slate-500 dark:text-slate-400 mb-6 sm:mb-8 overflow-x-auto pb-2 scrollbar-hide" aria-label="面包屑"> <a href="/" class="hover:text-blue-600 dark:hover:text-blue-400 transition-colors whitespace-nowrap flex-shrink-0">首页</a> <svg class="h-4 w-4 text-slate-300 dark:text-slate-600 mx-1.5 sm:mx-2 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z" clip-rule="evenodd"></path></svg> <a href="/guides" class="hover:text-blue-600 dark:hover:text-blue-400 transition-colors whitespace-nowrap flex-shrink-0">使用指南</a> <svg class="h-4 w-4 text-slate-300 dark:text-slate-600 mx-1.5 sm:mx-2 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z" clip-rule="evenodd"></path></svg> <span class="text-slate-800 dark:text-slate-200 truncate max-w-[120px] sm:max-w-[200px] md:max-w-md">私有网盘与云存储搭建完全指南</span> </nav> <div class="max-w-4xl"> <h1 class="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold text-slate-900 dark:text-white mb-6 sm:mb-8 leading-tight tracking-tight">私有网盘与云存储搭建完全指南</h1> <div class="flex flex-wrap items-center gap-3 sm:gap-6 text-xs sm:text-sm text-slate-600 dark:text-slate-400"> <span class="px-2.5 sm:px-3 py-1 rounded-full text-xs font-bold tracking-wide flex items-center gap-1.5 bg-amber-50 text-amber-700 ring-1 ring-amber-600/20 dark:bg-amber-900/20 dark:text-amber-400 dark:ring-amber-400/20"> <span aria-hidden="true">⚡</span> 中级 </span> <div class="flex items-center gap-1.5 sm:gap-2"> <svg class="w-4 h-4 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg> <span>40分钟</span> </div> <div class="flex items-center gap-1.5 sm:gap-2"> <svg class="w-4 h-4 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg> <time datetime="2026-06-16">2026-06-16</time> </div> </div> </div> </div> </div> <div class="container max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 flex flex-col lg:flex-row justify-center gap-8 lg:gap-12 xl:gap-16"> <article class="flex-1 min-w-0 max-w-4xl w-full prose prose-slate dark:prose-invert 
+      prose-headings:scroll-mt-28
+      prose-p:leading-relaxed prose-p:text-slate-700 dark:prose-p:text-slate-300 prose-p:text-base sm:prose-p:text-lg prose-p:mb-6
+      prose-li:text-slate-700 dark:prose-li:text-slate-300 prose-li:leading-relaxed prose-li:my-2 prose-li:text-base
+      prose-a:text-blue-600 dark:prose-a:text-blue-400 prose-a:no-underline hover:prose-a:underline prose-a:font-medium prose-a:transition-colors
+      prose-img:rounded-xl sm:prose-img:rounded-2xl prose-img:shadow-lg sm:prose-img:shadow-xl prose-img:my-8 prose-img:border prose-img:border-slate-200 dark:prose-img:border-slate-800
+      prose-pre:bg-slate-900 prose-pre:border prose-pre:border-slate-700 prose-pre:rounded-xl sm:prose-pre:rounded-2xl prose-pre:shadow-xl prose-pre:my-8 prose-pre:p-4 sm:prose-pre:p-6 prose-pre:text-sm
+      prose-code:text-sm
+      prose-strong:text-slate-900 dark:prose-strong:text-white prose-strong:font-bold
+      prose-blockquote:border-l-blue-600 dark:prose-blockquote:border-l-blue-500 prose-blockquote:bg-blue-50/50 dark:prose-blockquote:bg-blue-950/20 prose-blockquote:py-1 prose-blockquote:px-4 prose-blockquote:rounded-r-lg
+      prose-table:text-sm prose-table:table prose-table:min-w-full prose-table:bg-white dark:prose-table:bg-slate-800 prose-table:whitespace-normal
+    ">  <p class="lead text-xl text-slate-600 dark:text-slate-300 mb-12 leading-relaxed">
+不想再忍受公有网盘的限速、扫描删文件和高昂会员费？拥有一台 VPS 之后，您可以彻底夺回数据掌控权。无论是打造全功能个人办公云、聚合所有零散网盘，还是搭建媲美 Google Photos 的私有相册，本指南都将为您提供完整方案。
+</p>  <h2 id="cloud-choice" class="article-h2"> <span class="text-3xl">⚖️</span> 方案选型：Nextcloud / AList / Immich
+</h2> <p>三款工具各有侧重，根据您的 VPS 配置和核心需求选择：</p> <div class="not-prose grid grid-cols-1 md:grid-cols-3 gap-5 my-8"> <div class="bg-white dark:bg-slate-800 border-2 border border-blue-200 dark:border-blue-800 rounded-2xl p-5 hover:shadow-md transition-all"> <div class="flex items-center gap-2 mb-3"> <span class="text-2xl">☁️</span> <div> <h4 class="font-bold text-slate-900 dark:text-white text-base">Nextcloud</h4> <span class="text-xs text-blue-600 dark:text-blue-400">全能私有云首选</span> </div> </div> <ul class="text-xs text-slate-600 dark:text-slate-400 space-y-1.5 list-disc pl-4 mb-3"> <li>体验最接近 Google Drive / iCloud</li><li>文件同步、在线编辑、日历、联系人全家桶</li><li>客户端覆盖 iOS/Android/Win/Mac/Linux</li><li>插件生态丰富（Office、Think 等）</li> </ul> <p class="text-xs text-slate-500 dark:text-slate-500 italic mb-2">PHP 架构，大量文件时扫描慢，需配合 Redis 优化</p> <div class="text-xs font-medium text-blue-700 dark:text-blue-300 bg-blue-50 dark:bg-blue-900/20 px-2 py-1 rounded">
+适合：大硬盘 VPS，作为主力私有云存储和协作平台 </div> </div><div class="bg-white dark:bg-slate-800 border-2 border border-purple-200 dark:border-purple-800 rounded-2xl p-5 hover:shadow-md transition-all"> <div class="flex items-center gap-2 mb-3"> <span class="text-2xl">🗂️</span> <div> <h4 class="font-bold text-slate-900 dark:text-white text-base">AList</h4> <span class="text-xs text-purple-600 dark:text-purple-400">轻量聚合网盘神器</span> </div> </div> <ul class="text-xs text-slate-600 dark:text-slate-400 space-y-1.5 list-disc pl-4 mb-3"> <li>挂载阿里云盘、百度云盘、OneDrive、S3 等 40+ 种存储</li><li>极省资源（256MB 内存也能流畅运行）</li><li>支持在线预览视频、图片、PDF、Office 文档</li><li>WebDAV 输出，可挂载为本地磁盘</li> </ul> <p class="text-xs text-slate-500 dark:text-slate-500 italic mb-2">自身不存储文件，只做前端展示和协议转换</p> <div class="text-xs font-medium text-purple-700 dark:text-purple-300 bg-purple-50 dark:bg-purple-900/20 px-2 py-1 rounded">
+适合：小硬盘 VPS，聚合管理多个第三方网盘资源 </div> </div><div class="bg-white dark:bg-slate-800 border-2 border border-green-200 dark:border-green-800 rounded-2xl p-5 hover:shadow-md transition-all"> <div class="flex items-center gap-2 mb-3"> <span class="text-2xl">📸</span> <div> <h4 class="font-bold text-slate-900 dark:text-white text-base">Immich</h4> <span class="text-xs text-green-600 dark:text-green-400">最像 Google Photos 的自托管相册</span> </div> </div> <ul class="text-xs text-slate-600 dark:text-slate-400 space-y-1.5 list-disc pl-4 mb-3"> <li>自动备份手机照片（iOS/Android App）</li><li>AI 人脸识别、物体分类、地图时间线</li><li>相册、分享相册、多用户支持</li><li>视频自动转码，播放流畅</li> </ul> <p class="text-xs text-slate-500 dark:text-slate-500 italic mb-2">机器学习功能需要较多 CPU，低配机响应慢</p> <div class="text-xs font-medium text-green-700 dark:text-green-300 bg-green-50 dark:bg-green-900/20 px-2 py-1 rounded">
+适合：有大量照片需要备份管理，想脱离 Google Photos 的用户 </div> </div> </div>  <h2 id="nextcloud-setup" class="article-h2"> <span class="text-3xl">☁️</span> 实战：Nextcloud 全能云完整部署
+</h2> <p>我们使用 <strong>Nextcloud + MariaDB + Redis</strong> 三服务 Compose 组合，这是官方推荐的生产级配置。Redis 缓存是让 Nextcloud 流畅运行的关键，不要省略。</p> <h3 class="article-h3">docker-compose.yml（含 Redis 缓存）</h3> <div class="not-prose my-4"> <div class="flex items-center gap-2 mb-2 px-1"> <span class="w-3 h-3 rounded-full bg-red-500"></span> <span class="w-3 h-3 rounded-full bg-yellow-500"></span> <span class="w-3 h-3 rounded-full bg-green-500"></span> <span class="text-xs text-slate-500 ml-2 font-mono">/opt/nextcloud/docker-compose.yml</span> </div> <pre class="bg-[#0f172a] p-6 rounded-xl border border-slate-700 shadow-md max-w-full overflow-x-auto">  <code class="font-mono text-sm text-blue-300"># 文件路径：/opt/nextcloud/docker-compose.yml
+# 完整的 Nextcloud + MariaDB + Redis 三服务组合
+
+services:
+
+  # ── Nextcloud 应用服务 ──────────────────────────────────────────────────────
+  nextcloud:
+    image: nextcloud:28-apache           # 使用稳定的具体版本号，避免大版本自动升级
+    container_name: nextcloud_app
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8080:80"             # 只绑定本地，配合 Nginx 反代对外提供 HTTPS
+    volumes:
+      - ./data:/var/www/html             # Nextcloud 程序文件 + 用户文件
+    environment:
+      # 数据库连接信息
+      - MYSQL_PASSWORD=$&#123;MYSQL_PASSWORD&#125;
+      - MYSQL_DATABASE=nextcloud
+      - MYSQL_USER=nextcloud
+      - MYSQL_HOST=db
+      # Redis 缓存连接
+      - REDIS_HOST=redis
+      - REDIS_HOST_PASSWORD=$&#123;REDIS_PASSWORD&#125;
+    depends_on:
+      - db
+      - redis
+
+  # ── MariaDB 数据库 ──────────────────────────────────────────────────────────
+  db:
+    image: mariadb:11                    # MariaDB 11 性能优于 10.6
+    container_name: nextcloud_db
+    restart: unless-stopped
+    # 这些参数是 Nextcloud 官方推荐的，提升写性能和兼容性
+    command: --transaction-isolation=READ-COMMITTED --binlog-format=ROW --innodb-file-per-table=1
+    volumes:
+      - ./db_data:/var/lib/mysql         # 数据目录持久化（命名卷或 bind mount 均可）
+    environment:
+      - MYSQL_ROOT_PASSWORD=$&#123;MYSQL_ROOT_PASSWORD&#125;
+      - MYSQL_PASSWORD=$&#123;MYSQL_PASSWORD&#125;
+      - MYSQL_DATABASE=nextcloud
+      - MYSQL_USER=nextcloud
+
+  # ── Redis 缓存（显著提升 UI 响应速度和文件扫描性能）──────────────────────────
+  redis:
+    image: redis:7-alpine
+    container_name: nextcloud_redis
+    restart: unless-stopped
+    command: redis-server --requirepass $&#123;REDIS_PASSWORD&#125;
+    volumes:
+      - ./redis_data:/data</code>
+</pre> </div> <h3 class="article-h3">.env 配置文件</h3> <div class="not-prose my-4"> <div class="flex items-center gap-2 mb-2 px-1"> <span class="w-3 h-3 rounded-full bg-red-500"></span> <span class="w-3 h-3 rounded-full bg-yellow-500"></span> <span class="w-3 h-3 rounded-full bg-green-500"></span> <span class="text-xs text-slate-500 ml-2 font-mono">/opt/nextcloud/.env</span> </div> <pre class="bg-[#0f172a] p-6 rounded-xl border border-slate-700 shadow-md max-w-full overflow-x-auto">  <code class="font-mono text-sm text-green-400"># 文件路径：/opt/nextcloud/.env
+
+MYSQL_ROOT_PASSWORD=MySQL_ROOT强密码_随机20位
+MYSQL_PASSWORD=Nextcloud数据库密码_随机16位
+REDIS_PASSWORD=Redis密码_随机16位
+
+# 启动：cd /opt/nextcloud && docker compose up -d
+# 首次访问 http://服务器IP:8080 完成初始化向导</code>
+</pre> </div> <h3 class="article-h3">Nginx 反代配置（HTTPS + 大文件上传）</h3> <div class="not-prose my-4"> <div class="flex items-center gap-2 mb-2 px-1"> <span class="w-3 h-3 rounded-full bg-red-500"></span> <span class="w-3 h-3 rounded-full bg-yellow-500"></span> <span class="w-3 h-3 rounded-full bg-green-500"></span> <span class="text-xs text-slate-500 ml-2 font-mono">/etc/nginx/conf.d/nextcloud.conf</span> </div> <pre class="bg-[#0f172a] p-6 rounded-xl border border-slate-700 shadow-md max-w-full overflow-x-auto">  <code class="font-mono text-sm text-slate-300"># 文件路径：/etc/nginx/conf.d/nextcloud.conf
+# Nextcloud 官方推荐的 Nginx 反代配置
+
+server &#123;
+    listen 443 ssl;
+    http2 on;
+    server_name cloud.yourdomain.com;
+
+    ssl_certificate     /etc/letsencrypt/live/cloud.yourdomain.com/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/cloud.yourdomain.com/privkey.pem;
+
+    # 上传文件大小限制（根据需求调整，Nextcloud 默认 512MB）
+    client_max_body_size 10G;
+    client_body_timeout  300s;
+
+    # 反代到 Docker 容器
+    location / &#123;
+        proxy_pass http://127.0.0.1:8080;
+        proxy_set_header Host              $host;
+        proxy_set_header X-Real-IP         $remote_addr;
+        proxy_set_header X-Forwarded-For   $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        # WebDAV 支持所需的超时设置
+        proxy_connect_timeout  3600s;
+        proxy_send_timeout     3600s;
+        proxy_read_timeout     3600s;
+    &#125;
+&#125;
+
+server &#123;
+    listen 80;
+    server_name cloud.yourdomain.com;
+    return 301 https://$host$request_uri;
+&#125;</code>
+</pre> </div>  <h2 id="nextcloud-optimization" class="article-h2"> <span class="text-3xl">⚙️</span> 进阶：Nextcloud 性能调优三部曲
+</h2> <p>很多用户抱怨 Nextcloud 慢，通常是因为没有配置内存缓存。完成以下三步可以显著提升响应速度：</p> <h3 class="article-h3">第一步：在 config.php 中启用 Redis 缓存</h3> <div class="not-prose my-4"> <div class="flex items-center gap-2 mb-2 px-1"> <span class="w-3 h-3 rounded-full bg-red-500"></span> <span class="w-3 h-3 rounded-full bg-yellow-500"></span> <span class="w-3 h-3 rounded-full bg-green-500"></span> <span class="text-xs text-slate-500 ml-2 font-mono">config/config.php Redis 配置</span> </div> <pre class="bg-[#0f172a] p-6 rounded-xl border border-slate-700 shadow-md max-w-full overflow-x-auto">  <code class="font-mono text-sm text-cyan-300"&gt;# 进入 Nextcloud 容器内部编辑配置文件
+docker exec -it nextcloud_app bash
+
+# 编辑 config.php 添加 Redis 缓存配置
+nano /var/www/html/config/config.php
+
+# 在 &lt;/array&gt; 结束标签之前添加以下内容：
+# 'memcache.local' =&gt; '\OC\Memcache\Redis',
+# 'memcache.locking' =&gt; '\OC\Memcache\Redis',
+# 'redis' =&gt; array(
+#     'host' =&gt; 'redis',       # Docker 网络内用服务名通信
+#     'port' =&gt; 6379,
+#     'password' => '你的Redis密码',
+# ),</code>
+</pre> </div> <h3 class="article-h3">第二步：改用系统 Cron 触发后台任务</h3> <div class="not-prose my-4"> <div class="flex items-center gap-2 mb-2 px-1"> <span class="w-3 h-3 rounded-full bg-red-500"></span> <span class="w-3 h-3 rounded-full bg-yellow-500"></span> <span class="w-3 h-3 rounded-full bg-green-500"></span> <span class="text-xs text-slate-500 ml-2 font-mono">Cron 后台任务配置</span> </div> <pre class="bg-[#0f172a] p-6 rounded-xl border border-slate-700 shadow-md max-w-full overflow-x-auto">  <code class="font-mono text-sm text-yellow-300"># Nextcloud 默认用 AJAX 触发后台任务（每次打开页面才执行）
+# 更可靠的方式是在宿主机设置 Cron 定时任务：
+
+# 在宿主机执行 crontab -e，添加以下行（每 5 分钟执行一次）：
+# */5 * * * * docker exec -u www-data nextcloud_app php -f /var/www/html/cron.php
+
+# 同时在 Nextcloud 管理后台修改：
+# 设置 → 基本设置 → 后台任务 → 选择 "Cron"</code>
+</pre> </div> <h3 class="article-h3">第三步：PHP 内存与 OPcache 优化</h3> <div class="not-prose bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl p-5 my-4"> <p class="text-sm text-slate-600 dark:text-slate-400 m-0 leading-relaxed">
+在 Nextcloud 容器的 <code class="font-mono text-sm text-purple-300">docker-compose.yml</code> 中加入环境变量覆盖 PHP 配置：
+</p> <pre class="bg-[#0f172a] px-4 py-3 rounded-lg border border-slate-700 shadow-md max-w-full overflow-x-auto mt-3">  <code class="font-mono text-sm text-green-400"    environment:
+      # ...原有配置...
+      - PHP_MEMORY_LIMIT=512M         # PHP 最大内存（默认 128M 对 Nextcloud 不够）
+      - PHP_UPLOAD_LIMIT=10G          # 单文件上传大小限制
+      - OPCACHE_ENABLE=1              # 开启 OPcache 字节码缓存，显著提升 PHP 执行速度
+      - OPCACHE_MEMORY=128            # OPcache 内存大小（MB）</code>
+&lt;/pre&gt; &lt;/div&gt;  &lt;h2 id="alist-setup" class="article-h2"&gt; &lt;span class="text-3xl"&gt;🗂️&lt;/span&gt; 实战：AList 聚合网盘部署与配置
+&lt;/h2&gt; &lt;p&gt;AList 的核心价值是"一个界面管理所有网盘"。它自身极省资源，将所有云盘的 API 统一封装为 WebDAV 和 Web 界面对外提供服务。&lt;/p&gt; &lt;h3 class="article-h3"&gt;docker-compose.yml&lt;/h3&gt; &lt;div class="not-prose my-4"&gt; &lt;div class="flex items-center gap-2 mb-2 px-1"&gt; &lt;span class="w-3 h-3 rounded-full bg-red-500"&gt;&lt;/span&gt; &lt;span class="w-3 h-3 rounded-full bg-yellow-500"&gt;&lt;/span&gt; &lt;span class="w-3 h-3 rounded-full bg-green-500"&gt;&lt;/span&gt; &lt;span class="text-xs text-slate-500 ml-2 font-mono"&gt;/opt/alist/docker-compose.yml&lt;/span&gt; &lt;/div&gt; &lt;pre class="bg-[#0f172a] p-6 rounded-xl border border-slate-700 shadow-md max-w-full overflow-x-auto"&gt;  <code class="font-mono text-sm text-purple-300"># 文件路径：/opt/alist/docker-compose.yml
+
+services:
+  alist:
+    image: xhofe/alist:latest
+    container_name: alist
+    restart: unless-stopped
+    volumes:
+      - ./data:/opt/alist/data           # AList 配置和数据库文件
+    ports:
+      - "127.0.0.1:5244:5244"            # 只绑定本地，配合 Nginx 反代
+    environment:
+      - PUID=0                           # 容器内以 root 运行（方便挂载权限管理）
+      - PGID=0
+      - UMASK=022
+
+# 启动后获取初始管理员密码：
+# docker exec -it alist ./alist admin random
+# 或重置密码：
+# docker exec -it alist ./alist admin set 你的新密码</code>
+</pre> </div> <h3 class="article-h3">主流网盘挂载速查</h3> <div class="not-prose grid grid-cols-1 md:grid-cols-3 gap-4 my-6"> <div class="p-4 bg-blue-50 dark:bg-blue-900/10 border border-blue-200 dark:border-blue-800 rounded-xl"> <h4 class="font-bold text-blue-900 dark:text-blue-200 text-sm mb-3">阿里云盘</h4> <ol class="text-xs text-blue-800 dark:text-blue-300 space-y-2 list-decimal pl-4"> <li class="leading-relaxed">后台 → 存储 → 添加 → 选 &#39;Aliyundrive Open&#39;</li><li class="leading-relaxed">用手机扫码授权（刷新令牌有效期 30 天，需定期刷新）</li><li class="leading-relaxed">挂载路径填 /aliyun，完成</li> </ol> </div><div class="p-4 bg-purple-50 dark:bg-purple-900/10 border border-purple-200 dark:border-purple-800 rounded-xl"> <h4 class="font-bold text-purple-900 dark:text-purple-200 text-sm mb-3">OneDrive</h4> <ol class="text-xs text-purple-800 dark:text-purple-300 space-y-2 list-decimal pl-4"> <li class="leading-relaxed">后台 → 存储 → 添加 → 选 &#39;OneDrive&#39;</li><li class="leading-relaxed">点击授权链接，用 Microsoft 账号登录授权</li><li class="leading-relaxed">选择个人版或企业版，挂载路径填 /onedrive</li> </ol> </div><div class="p-4 bg-red-50 dark:bg-red-900/10 border border-red-200 dark:border-red-800 rounded-xl"> <h4 class="font-bold text-red-900 dark:text-red-200 text-sm mb-3">百度网盘</h4> <ol class="text-xs text-red-800 dark:text-red-300 space-y-2 list-decimal pl-4"> <li class="leading-relaxed">后台 → 存储 → 添加 → 选 &#39;Baidu.Netdisk&#39;</li><li class="leading-relaxed">需要百度账号的 bduss 和 stoken 参数（从 Cookie 提取）</li><li class="leading-relaxed">注意：百度 API 限速严重，下载速度受限</li> </ol> </div> </div> <div class="not-prose bg-amber-50 dark:bg-amber-900/10 p-4 rounded-lg text-sm text-amber-800 dark:text-amber-200 border border-amber-200 dark:border-amber-800 my-4">
+💡 <strong>AList 安全提示：</strong> 部署后第一件事是修改默认密码（<code class="font-mono text-sm text-green-300">docker exec -it alist ./alist admin set 新密码</code>），并在管理后台开启访客模式或设置访问密码，防止公网任意用户浏览您的文件。
+</div>  <h2 id="immich-setup" class="article-h2"> <span class="text-3xl">📸</span> 实战：Immich 自托管私有相册
+</h2> <p>Immich 是目前最像 Google Photos 的自托管相册方案，拥有极流畅的移动端 App（iOS/Android）、AI 人脸识别、自动备份和地图时间线，已成为摆脱 Google Photos 的首选替代品。</p> <div class="not-prose bg-green-50 dark:bg-green-900/10 border-l-4 border-green-500 p-4 rounded-r-xl my-4"> <p class="text-sm text-green-900 dark:text-green-100 m-0 leading-relaxed">
+⚠️ <strong>磁盘空间规划：</strong> Immich 会存储原始照片和视频，一个人 5 年的手机相册通常需要 50-200GB 空间。请确保您的 VPS 有足够的磁盘（大盘鸡），或将 <code>UPLOAD_LOCATION</code> 指向外挂的对象存储（通过 <a href="#rclone-sync" class="text-green-700 dark:text-green-300 underline">Rclone 挂载</a>）。
+</p> </div> <h3 class="article-h3">docker-compose.yml</h3> <div class="not-prose my-4"> <div class="flex items-center gap-2 mb-2 px-1"> <span class="w-3 h-3 rounded-full bg-red-500"></span> <span class="w-3 h-3 rounded-full bg-yellow-500"></span> <span class="w-3 h-3 rounded-full bg-green-500"></span> <span class="text-xs text-slate-500 ml-2 font-mono">/opt/immich/docker-compose.yml</span> </div> <pre class="bg-[#0f172a] p-6 rounded-xl border border-slate-700 shadow-md max-w-full overflow-x-auto">  <code class="font-mono text-sm text-green-400"># 文件路径：/opt/immich/docker-compose.yml
+# 官方 Compose（简化版），完整版参考 https://immich.app/docs/install/docker-compose
+
+services:
+  # ── Immich 主服务 ───────────────────────────────────────────────────────────
+  immich-server:
+    image: ghcr.io/immich-app/immich-server:$&#123;IMMICH_VERSION:-release&#125;
+    container_name: immich_server
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:2283:3001"
+    volumes:
+      - $&#123;UPLOAD_LOCATION&#125;:/usr/src/app/upload  # 照片存储目录（设置为大容量路径）
+    env_file: .env
+    depends_on:
+      - redis
+      - database
+
+  # ── 机器学习服务（人脸识别/物体分类）────────────────────────────────────────
+  immich-machine-learning:
+    image: ghcr.io/immich-app/immich-machine-learning:$&#123;IMMICH_VERSION:-release&#125;
+    container_name: immich_ml
+    restart: unless-stopped
+    volumes:
+      - model_cache:/cache                        # 模型文件缓存
+    env_file: .env
+
+  # ── Redis 缓存 ──────────────────────────────────────────────────────────────
+  redis:
+    image: redis:7-alpine
+    container_name: immich_redis
+    restart: unless-stopped
+
+  # ── PostgreSQL 数据库（Immich 官方要求 PG，不支持 MySQL）──────────────────────
+  database:
+    image: tensorchord/pgvecto-rs:pg16-v0.2.0    # 带向量扩展的 PG，支持 AI 相似度搜索
+    container_name: immich_postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_PASSWORD:  $&#123;DB_PASSWORD&#125;
+      POSTGRES_USER:      $&#123;DB_USERNAME&#125;
+      POSTGRES_DB:        $&#123;DB_DATABASE_NAME&#125;
+    volumes:
+      - ./pg_data:/var/lib/postgresql/data
+
+volumes:
+  model_cache:</code>
+</pre> </div> <h3 class="article-h3">.env 配置文件</h3> <div class="not-prose my-4"> <div class="flex items-center gap-2 mb-2 px-1"> <span class="w-3 h-3 rounded-full bg-red-500"></span> <span class="w-3 h-3 rounded-full bg-yellow-500"></span> <span class="w-3 h-3 rounded-full bg-green-500"></span> <span class="text-xs text-slate-500 ml-2 font-mono">/opt/immich/.env</span> </div> <pre class="bg-[#0f172a] p-6 rounded-xl border border-slate-700 shadow-md max-w-full overflow-x-auto">  <code class="font-mono text-sm text-green-400"># 文件路径：/opt/immich/.env
+
+UPLOAD_LOCATION=/opt/immich/photos     # 照片存储路径（确保磁盘空间足够）
+IMMICH_VERSION=release
+
+DB_PASSWORD=Immich数据库密码_随机16位
+DB_USERNAME=immich
+DB_DATABASE_NAME=immich
+
+# 启动后访问 http://服务器IP:2283 完成初始化
+# 配合 Nginx 反代并开启 HTTPS 使用（移动端 App 需要 HTTPS）</code>
+</pre> </div>  <h2 id="webdav-mount" class="article-h2"> <span class="text-3xl">🔗</span> 高阶：WebDAV 挂载为本地磁盘
+</h2> <p>这是私有网盘最强大的用法：通过 WebDAV 协议，将 VPS 上的 Nextcloud 或 AList 挂载成 Windows 里的 <code class="font-mono text-sm text-slate-300">Z:</code> 盘或 Mac 上的本地磁盘。编辑、移动文件就像操作本地硬盘一样自然，所有操作实时同步到云端。</p> <div class="not-prose my-4"> <div class="flex items-center gap-2 mb-2 px-1"> <span class="w-3 h-3 rounded-full bg-red-500"></span> <span class="w-3 h-3 rounded-full bg-yellow-500"></span> <span class="w-3 h-3 rounded-full bg-green-500"></span> <span class="text-xs text-slate-500 ml-2 font-mono">WebDAV 挂载方式汇总</span> </div> <pre class="bg-[#0f172a] p-6 rounded-xl border border-slate-700 shadow-md max-w-full overflow-x-auto">  <code class="font-mono text-sm text-green-400"># ── Linux 命令行挂载 WebDAV（davfs2）──────────────────────────────────────────
+apt install davfs2 -y
+mkdir -p /mnt/nextcloud
+
+# 编辑 /etc/davfs2/secrets 添加认证信息（格式：地址 用户名 密码）
+# https://cloud.yourdomain.com/remote.php/dav/files/username/  username  password
+
+# 挂载
+mount -t davfs https://cloud.yourdomain.com/remote.php/dav/files/username/ /mnt/nextcloud
+
+# 开机自动挂载（/etc/fstab）：
+# https://cloud.yourdomain.com/remote.php/dav/files/username/ /mnt/nextcloud davfs user,auto,_netdev 0 0
+
+# ── Windows 客户端推荐工具 ────────────────────────────────────────────────────
+# RaiDrive：最易用，图形界面，挂载为 Windows 盘符（如 Z:）
+# CloudDrive2：支持多协议，性能较好，有免费版
+# 原生 WebDAV：Windows 内置支持，但性能较差，仅适合小文件
+
+# ── macOS 原生挂载 ────────────────────────────────────────────────────────────
+# Finder → 前往 → 连接服务器 → 输入：
+# https://cloud.yourdomain.com/remote.php/dav/files/username/
+
+# ── 移动端（iOS / Android）────────────────────────────────────────────────────
+# iOS：Files App → 添加存储位置 → WebDAV
+# Android：推荐使用 Solid Explorer 或 X-plore 挂载 WebDAV</code>
+</pre> </div> <div class="not-prose grid grid-cols-2 md:grid-cols-4 gap-3 my-6"> <div class="p-3 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg"> <div class="text-xs font-medium text-slate-500 dark:text-slate-400">Windows</div> <div class="text-xs font-bold text-slate-900 dark:text-white mt-0.5">RaiDrive</div> <div class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">免费版够用，图形化操作</div> </div><div class="p-3 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg"> <div class="text-xs font-medium text-slate-500 dark:text-slate-400">Windows</div> <div class="text-xs font-bold text-slate-900 dark:text-white mt-0.5">CloudDrive2</div> <div class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">多协议支持，性能更好</div> </div><div class="p-3 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg"> <div class="text-xs font-medium text-slate-500 dark:text-slate-400">macOS</div> <div class="text-xs font-bold text-slate-900 dark:text-white mt-0.5">Finder 原生</div> <div class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">连接服务器 → 输入 WebDAV 地址</div> </div><div class="p-3 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg"> <div class="text-xs font-medium text-slate-500 dark:text-slate-400">iOS</div> <div class="text-xs font-bold text-slate-900 dark:text-white mt-0.5">Files App</div> <div class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">添加存储位置 → WebDAV</div> </div><div class="p-3 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg"> <div class="text-xs font-medium text-slate-500 dark:text-slate-400">Android</div> <div class="text-xs font-bold text-slate-900 dark:text-white mt-0.5">Solid Explorer</div> <div class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">网络 → WebDAV</div> </div><div class="p-3 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg"> <div class="text-xs font-medium text-slate-500 dark:text-slate-400">Linux</div> <div class="text-xs font-bold text-slate-900 dark:text-white mt-0.5">davfs2</div> <div class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">命令行挂载，见上方代码</div> </div><div class="p-3 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg"> <div class="text-xs font-medium text-slate-500 dark:text-slate-400">全平台</div> <div class="text-xs font-bold text-slate-900 dark:text-white mt-0.5">Rclone</div> <div class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">命令行极客首选，见下节</div> </div><div class="p-3 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg"> <div class="text-xs font-medium text-slate-500 dark:text-slate-400">全平台</div> <div class="text-xs font-bold text-slate-900 dark:text-white mt-0.5">Cyberduck</div> <div class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">GUI 客户端，支持 FTP/WebDAV/S3</div> </div> </div>  <h2 id="rclone-sync" class="article-h2"> <span class="text-3xl">🔄</span> 高阶：Rclone 命令行挂载与同步
+</h2> <p>Rclone 是命令行界的"存储万能钥匙"，支持 40+ 种云存储协议（S3/WebDAV/OneDrive/Google Drive/Cloudflare R2 等）。在私有云盘场景中，Rclone 的主要用途是：① 将 Nextcloud/Immich 数据定期备份到对象存储（异地容灾）；② 将对象存储挂载为本地目录（扩展存储容量）。</p> <div class="not-prose my-4"> <div class="flex items-center gap-2 mb-2 px-1"> <span class="w-3 h-3 rounded-full bg-red-500"></span> <span class="w-3 h-3 rounded-full bg-yellow-500"></span> <span class="w-3 h-3 rounded-full bg-green-500"></span> <span class="text-xs text-slate-500 ml-2 font-mono">Rclone 安装与常用命令</span> </div> <pre class="bg-[#0f172a] p-6 rounded-xl border border-slate-700 shadow-md max-w-full overflow-x-auto">  <code class="font-mono text-sm text-cyan-300"># ── 安装 Rclone ───────────────────────────────────────────────────────────────
+curl https://rclone.org/install.sh | bash
+
+# ── 配置云存储连接（交互式引导）──────────────────────────────────────────────
+rclone config
+# 按照提示选择存储类型：
+# n（新建配置）→ 选择编号（如 s3 对应 AWS S3 / 对象存储）
+# 输入密钥和配置信息，完成后 q 退出
+
+# ── 常用同步命令 ────────────────────────────────────────────────────────────
+# 将本地目录同步到 Cloudflare R2（单向同步：本地→云端）
+rclone sync /opt/nextcloud/data r2:my-bucket/nextcloud-backup   --transfers=4            # 并发传输数
+  --checkers=8             # 并发校验数
+  --progress                # 显示进度
+
+# 双向同步（谨慎使用，可能覆盖文件）
+rclone bisync /local/dir remote:bucket/dir --create-empty-src-dirs
+
+# 挂载 WebDAV / S3 为本地目录（实验性，生产慎用）
+rclone mount remote:bucket /mnt/cloud   --daemon                 # 后台运行
+  --vfs-cache-mode full    # 完整本地缓存（读写性能最好）
+  --cache-dir /tmp/rclone  # 缓存目录
+
+# 查看已配置的远程存储列表
+rclone listremotes
+
+# 测试连接和列出文件
+rclone ls r2:my-bucket/ | head -20</code>
+</pre> </div> <div class="not-prose bg-amber-50 dark:bg-amber-900/10 p-4 rounded-lg text-sm text-amber-800 dark:text-amber-200 border border-amber-200 dark:border-amber-800 my-4">
+💡 <strong>Rclone + Cron 自动备份：</strong> 将 Nextcloud 数据定期备份到 Cloudflare R2（免费 10GB/月，出站流量免费）：<br>
+在 <code>crontab -e</code> 中加入：<code>0 4 * * * rclone sync /opt/nextcloud/data r2:backup/nextcloud --transfers=4 &gt;&gt; /var/log/rclone-backup.log 2&gt;&1</code> </div>  <h2 id="faq" class="article-h2"><span class="text-3xl">❓</span> 常见问题解答</h2> <div class="not-prose space-y-4 my-8"> <details class="group bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl p-6 hover:shadow-md transition-all"> <summary class="font-bold text-slate-900 dark:text-white cursor-pointer flex items-center justify-between gap-4"> <span>Nextcloud 部署后打开很慢，甚至超时，如何排查？</span> <svg class="w-5 h-5 text-slate-400 flex-shrink-0 group-open:rotate-180 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg> </summary> <p class="text-sm text-slate-600 dark:text-slate-400 mt-4 leading-relaxed m-0">
+排查顺序：① <strong>Redis 是否在运行</strong>：<code>docker compose ps</code> 检查 redis 服务状态，<code>docker logs nextcloud_redis</code> 查看日志；② <strong>config.php 缓存配置是否正确</strong>：进入容器检查 <code>/var/www/html/config/config.php</code> 中是否包含 memcache 配置；③ <strong>Cron 任务是否积压</strong>：登录 Nextcloud 管理后台 → 概况，查看是否有大量积压任务（改用系统 Cron 后台任务后此问题通常消失）；④ <strong>PHP 内存是否不足</strong>：<code>docker stats nextcloud_app</code> 查看内存使用，若接近上限需提高 PHP_MEMORY_LIMIT；⑤ <strong>数据库是否慢</strong>：<code>docker logs nextcloud_db</code> 查看是否有慢查询警告。
+</p> </details> <details class="group bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl p-6 hover:shadow-md transition-all"> <summary class="font-bold text-slate-900 dark:text-white cursor-pointer flex items-center justify-between gap-4"> <span>Nextcloud 和 AList 可以同时部署在一台 VPS 上吗？</span> <svg class="w-5 h-5 text-slate-400 flex-shrink-0 group-open:rotate-180 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg> </summary> <p class="text-sm text-slate-600 dark:text-slate-400 mt-4 leading-relaxed m-0">
+完全可以，而且是非常常见的搭配。两者通过不同端口运行（Nextcloud 映射到 8080，AList 映射到 5244），用 Nginx 通过不同子域名反代到对应端口（<code>cloud.yourdomain.com</code> 指向 8080，<code>pan.yourdomain.com</code> 指向 5244）。<strong>资源需求</strong>：Nextcloud（含 MariaDB + Redis）约 600-800MB 内存；AList 约 50-100MB。两者加在一起在 2GB 内存的 VPS 上可以流畅运行。超出内存时建议先按第 15 篇 Docker 章节配置 Swap 作为缓冲。
+</p> </details> <details class="group bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl p-6 hover:shadow-md transition-all"> <summary class="font-bold text-slate-900 dark:text-white cursor-pointer flex items-center justify-between gap-4"> <span>AList 挂载阿里云盘后下载速度很快，百度网盘却只有几十 KB/s，为什么？</span> <svg class="w-5 h-5 text-slate-400 flex-shrink-0 group-open:rotate-180 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg> </summary> <p class="text-sm text-slate-600 dark:text-slate-400 mt-4 leading-relaxed m-0">
+这是百度网盘官方 API 的限速策略，与 AList 无关。百度网盘对非 SVIP 账号的 Open API 下载速度有严格限制（通常 50-300KB/s），即使您是 SVIP 会员，API 下载也比客户端慢。<strong>解决方案</strong>：① 购买百度网盘 SVIP（会提升 API 限速上限）；② 使用 AList 的"离线下载"功能，将百度网盘文件转存到 AList 本地存储后再下载；③ 对于百度网盘的文件，直接在百度网盘客户端下载通常比 API 快得多。阿里云盘的官方 Open API 下载基本无限速，是体验最好的 AList 挂载选项。
+</p> </details> <details class="group bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl p-6 hover:shadow-md transition-all"> <summary class="font-bold text-slate-900 dark:text-white cursor-pointer flex items-center justify-between gap-4"> <span>Immich 的 AI 人脸识别和物体分类功能需要 GPU 吗？低配 VPS 能用吗？</span> <svg class="w-5 h-5 text-slate-400 flex-shrink-0 group-open:rotate-180 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg> </summary> <p class="text-sm text-slate-600 dark:text-slate-400 mt-4 leading-relaxed m-0">
+不需要 GPU，Immich 的机器学习使用 CPU 推理。低配 VPS 能用，但有以下取舍：① <strong>1 核 CPU</strong>：照片识别极慢，上传大量照片时 CPU 会长时间满载，影响其他服务。建议上传完成后手动在后台慢慢跑识别；② <strong>2 核及以上</strong>：可以接受，大批量上传时会有明显负载，识别日常新增照片（每天几十张）完全没问题；③ <strong>内存至少 2GB</strong>：机器学习模型加载到内存约需 500MB-1GB。如果内存不足，可以在 Compose 中禁用 immich-machine-learning 服务，牺牲 AI 功能换取资源节省。
+</p> </details> <details class="group bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl p-6 hover:shadow-md transition-all"> <summary class="font-bold text-slate-900 dark:text-white cursor-pointer flex items-center justify-between gap-4"> <span>Nextcloud 版本升级如何操作？直接改 Compose 中的镜像版本号就行吗？</span> <svg class="w-5 h-5 text-slate-400 flex-shrink-0 group-open:rotate-180 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg> </summary> <p class="text-sm text-slate-600 dark:text-slate-400 mt-4 leading-relaxed m-0"> <strong>不能跳版本升级！</strong> Nextcloud 的版本升级必须逐个大版本进行（如 27 → 28，不能直接 27 → 30）。正确升级流程：① 先备份数据目录和数据库；② 将 Compose 中镜像版本改为下一个大版本（如 <code>nextcloud:28-apache</code>）；③ <code>docker compose pull && docker compose up -d</code>；④ 等待数据库迁移完成（通过 <code>docker logs -f nextcloud_app</code> 查看进度）；⑤ 确认升级成功后，再重复以上步骤升级到下一个大版本。使用 <code>nextcloud:latest</code> 标签存在自动跨大版本升级的风险，生产环境建议固定具体版本号（如 <code>nextcloud:28-apache</code>）。
+</p> </details> <details class="group bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl p-6 hover:shadow-md transition-all"> <summary class="font-bold text-slate-900 dark:text-white cursor-pointer flex items-center justify-between gap-4"> <span>Rclone 挂载 S3/R2 为本地目录后，Nextcloud 能直接使用这个目录存储文件吗？</span> <svg class="w-5 h-5 text-slate-400 flex-shrink-0 group-open:rotate-180 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg> </summary> <p class="text-sm text-slate-600 dark:text-slate-400 mt-4 leading-relaxed m-0">
+技术上可行，但需要注意：① 将 Rclone 挂载目录（如 <code>/mnt/r2-storage</code>）作为 Nextcloud Compose 中 <code>./data</code> 的 bind mount 来源；② <strong>Rclone 挂载需先于 Docker Compose 启动</strong>，建议写成 systemd 服务确保开机顺序；③ Rclone FUSE 挂载的 I/O 性能不如本地磁盘，大量小文件操作会比较慢（S3 的元数据 API 有调用频率限制）；④ 推荐的更可靠方案：Nextcloud 数据存在本地磁盘，用 Rclone sync 定期<strong>备份到</strong> R2（而非直接用 R2 做主存储）。这样读写性能不受影响，R2 只用于灾难恢复。
+</p> </details> <details class="group bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl p-6 hover:shadow-md transition-all"> <summary class="font-bold text-slate-900 dark:text-white cursor-pointer flex items-center justify-between gap-4"> <span>WebDAV 挂载在 Windows 上传输大文件经常断开，有什么解决方法？</span> <svg class="w-5 h-5 text-slate-400 flex-shrink-0 group-open:rotate-180 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg> </summary> <p class="text-sm text-slate-600 dark:text-slate-400 mt-4 leading-relaxed m-0">
+Windows 原生 WebDAV 客户端对大文件和长连接支持较差。解决方案：① <strong>改用 RaiDrive 或 CloudDrive2</strong>——这两个工具的 WebDAV 实现比 Windows 原生更稳定，支持断点续传；② <strong>增大 Nginx 超时配置</strong>：在 Nextcloud 的 Nginx 反代配置中将 <code>proxy_read_timeout</code> 和 <code>proxy_send_timeout</code> 设为 3600s（1小时）；③ <strong>调大 Nextcloud 的上传超时</strong>：在 PHP 配置中设置 <code>max_execution_time=3600</code>；④ <strong>改用 Nextcloud 官方桌面客户端</strong>同步大文件，而非 WebDAV 直传——官方客户端有完善的断点续传和冲突处理机制，稳定性远优于 WebDAV。
+</p> </details> <details class="group bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl p-6 hover:shadow-md transition-all"> <summary class="font-bold text-slate-900 dark:text-white cursor-pointer flex items-center justify-between gap-4"> <span>私有网盘的数据安全怎么保障？VPS 服务商能不能看到我的文件？</span> <svg class="w-5 h-5 text-slate-400 flex-shrink-0 group-open:rotate-180 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg> </summary> <p class="text-sm text-slate-600 dark:text-slate-400 mt-4 leading-relaxed m-0">
+从技术角度：VPS 服务商拥有宿主机的物理访问权，理论上可以访问磁盘数据。<strong>实用防护措施</strong>：① <strong>传输层加密</strong>：确保 Nextcloud/AList 通过 HTTPS 提供服务，传输过程加密；② <strong>Nextcloud 端到端加密（E2EE）</strong>：在 Nextcloud 中启用 E2E 加密插件，文件在客户端加密后上传，服务端只存储密文，即使访问磁盘也看不到内容；③ <strong>磁盘级加密</strong>：使用 LUKS 对数据分区加密（重启时需要手动解密，运维复杂度高）；④ <strong>选择信誉良好的 VPS 服务商</strong>（Hetzner、Vultr 等），遵守当地隐私法规，这是最实用的保障。对于绝大多数个人用户，HTTPS + 强密码 + Nextcloud E2EE 的组合已经远比公有云盘安全。
+</p> </details> <details class="group bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl p-6 hover:shadow-md transition-all"> <summary class="font-bold text-slate-900 dark:text-white cursor-pointer flex items-center justify-between gap-4"> <span>学完私有云盘后，下一步应该怎么进阶？</span> <svg class="w-5 h-5 text-slate-400 flex-shrink-0 group-open:rotate-180 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg> </summary> <p class="text-sm text-slate-600 dark:text-slate-400 mt-4 leading-relaxed m-0">
+按本站 30 篇路径，<strong>第 17 篇（本篇）→ 第 18 篇（mail-server-setup）→ 第 19 篇（data-backup）</strong>是最自然的延伸。关联逻辑：第 18 篇的 Mailcow 邮件服务器与 Nextcloud 可以深度集成——在 Nextcloud 中安装"Mail"插件，直接在云盘界面收发邮件，实现"私有 Google Workspace"；第 19 篇的 3-2-1 备份策略正是为了保护本篇的 Nextcloud 数据——Rclone 同步到 R2、定时快照、异地备份，让辛苦建立的私有云盘真正做到"数据永不丢失"。三篇构成"存储 → 通信 → 备份"的完整自托管基础设施闭环。
+</p> </details> <details class="group bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl p-6 hover:shadow-md transition-all"> <summary class="font-bold text-slate-900 dark:text-white cursor-pointer flex items-center justify-between gap-4"> <span>VPS 换了新机器，怎么迁移 Nextcloud 的所有数据？</span> <svg class="w-5 h-5 text-slate-400 flex-shrink-0 group-open:rotate-180 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg> </summary> <p class="text-sm text-slate-600 dark:text-slate-400 mt-4 leading-relaxed m-0">
+完整迁移步骤：① <strong>在旧机器上备份</strong>：<code>docker exec nextcloud_db mysqldump -u root -p nextcloud | gzip &gt; /tmp/nc_db.sql.gz</code>，同时打包数据目录 <code>tar czf /tmp/nc_data.tar.gz /opt/nextcloud/data</code>；② <strong>传输到新机器</strong>：<code>rsync -avz /tmp/nc_*.gz /opt/nextcloud root@新机器IP:/root/</code>；③ <strong>在新机器上安装 Docker 并启动 Nextcloud Compose</strong>（不要初始化，直接停止）；④ <strong>恢复数据库</strong>：<code>docker exec -i nextcloud_db mysql -u root -p nextcloud &lt; nc_db.sql</code>（先解压）；⑤ <strong>恢复文件目录</strong>：解压 nc_data.tar.gz 到对应路径；⑥ <strong>更新 config.php 中的服务器地址</strong>（trusted_domains）；⑦ 启动服务，在 Nextcloud 容器内运行 <code>php occ maintenance:mode --off</code> 关闭维护模式；⑧ 修改 DNS 指向新机器。整个过程参照第 15 篇 Docker 迁移章节的零停机流程。
+</p> </details> </div>   <div class="not-prose mt-16 border-t border-slate-200 dark:border-slate-800 pt-10"> <h2 id="next-steps" class="article-h2 !mt-0"> <span class="text-3xl">🚀</span> 下一步行动
+</h2> <p class="text-slate-600 dark:text-slate-400 mb-8 text-base leading-relaxed"> 私有云存储搭好了，接下来部署域名邮箱与数据备份体系： </p> <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5 my-8"> <a href="/guides/mail-server-setup" class="group relative overflow-hidden flex min-h-[150px] items-start gap-4 rounded-2xl border border-slate-200/80 dark:border-slate-700/80 bg-white/95 dark:bg-slate-900/90 p-5 shadow-sm shadow-slate-200/50 dark:shadow-black/10 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-slate-200/70 dark:hover:shadow-black/20 hover:border-orange-500 dark:hover:border-orange-500"> <span class="pointer-events-none absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-orange-500 to-amber-400"></span> <span class="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-2xl text-2xl shadow-sm ring-1 ring-inset ring-white/60 dark:ring-white/10 bg-gradient-to-br dark:to-orange-950/10 to-orange-50/30 dark:from-slate-800 transition-transform duration-300 group-hover:scale-105"> 📧 </span> <div class="flex min-w-0 flex-1 flex-col"> <h4 class="mb-2 text-base sm:text-lg font-extrabold leading-snug text-slate-900 dark:text-white group-hover:text-orange-600 transition-colors">自建企业邮箱</h4> <p class="m-0 flex-1 text-sm leading-relaxed text-slate-600 dark:text-slate-400">使用 Mailcow 搭建自有域名邮件服务器，打造专业品牌通信形象，彻底掌控邮件数据。</p> <div class="mt-4 inline-flex items-center gap-2 text-xs font-bold dark:group-hover:text-orange-400 text-orange-600 dark:text-orange-400"> <span>开始学习</span> <svg class="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"></path></svg> </div> </div> </a><a href="/guides/data-backup" class="group relative overflow-hidden flex min-h-[150px] items-start gap-4 rounded-2xl border border-slate-200/80 dark:border-slate-700/80 bg-white/95 dark:bg-slate-900/90 p-5 shadow-sm shadow-slate-200/50 dark:shadow-black/10 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-slate-200/70 dark:hover:shadow-black/20 hover:border-blue-500 dark:hover:border-blue-500"> <span class="pointer-events-none absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-blue-500 to-indigo-500"></span> <span class="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-2xl text-2xl shadow-sm ring-1 ring-inset ring-white/60 dark:ring-white/10 bg-gradient-to-br dark:to-blue-950/10 to-blue-50/30 dark:from-slate-800 transition-transform duration-300 group-hover:scale-105"> 🛡️ </span> <div class="flex min-w-0 flex-1 flex-col"> <h4 class="mb-2 text-base sm:text-lg font-extrabold leading-snug text-slate-900 dark:text-white group-hover:text-blue-600 transition-colors">数据备份与恢复</h4> <p class="m-0 flex-1 text-sm leading-relaxed text-slate-600 dark:text-slate-400">3-2-1 备份策略实战：将私有云盘数据自动同步到 Cloudflare R2 / 异地服务器，防患未然。</p> <div class="mt-4 inline-flex items-center gap-2 text-xs font-bold dark:group-hover:text-blue-400 text-blue-600 dark:text-blue-400"> <span>开始学习</span> <svg class="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"></path></svg> </div> </div> </a><a href="/vps-recommendations" class="group relative overflow-hidden flex min-h-[150px] items-start gap-4 rounded-2xl border border-slate-200/80 dark:border-slate-700/80 bg-white/95 dark:bg-slate-900/90 p-5 shadow-sm shadow-slate-200/50 dark:shadow-black/10 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-slate-200/70 dark:hover:shadow-black/20 hover:border-green-500 dark:hover:border-green-500"> <span class="pointer-events-none absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-green-500 to-emerald-400"></span> <span class="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-2xl text-2xl shadow-sm ring-1 ring-inset ring-white/60 dark:ring-white/10 bg-gradient-to-br dark:to-green-950/10 to-green-50/30 dark:from-slate-800 transition-transform duration-300 group-hover:scale-105"> ⭐ </span> <div class="flex min-w-0 flex-1 flex-col"> <h4 class="mb-2 text-base sm:text-lg font-extrabold leading-snug text-slate-900 dark:text-white group-hover:text-green-600 transition-colors">VPS 推荐榜单</h4> <p class="m-0 flex-1 text-sm leading-relaxed text-slate-600 dark:text-slate-400">查看已测评和待测候选 VPS 商家，先看结论再去官网。</p> <div class="mt-4 inline-flex items-center gap-2 text-xs font-bold dark:group-hover:text-green-400 text-green-600 dark:text-green-400"> <span>查看推荐</span> <svg class="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"></path></svg> </div> </div> </a><a href="/guides" class="group relative overflow-hidden flex min-h-[150px] items-start gap-4 rounded-2xl border border-slate-200/80 dark:border-slate-700/80 bg-white/95 dark:bg-slate-900/90 p-5 shadow-sm shadow-slate-200/50 dark:shadow-black/10 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-slate-200/70 dark:hover:shadow-black/20 hover:border-orange-500 dark:hover:border-orange-500"> <span class="pointer-events-none absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-orange-500 to-amber-400"></span> <span class="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-2xl text-2xl shadow-sm ring-1 ring-inset ring-white/60 dark:ring-white/10 bg-gradient-to-br dark:to-orange-950/10 to-orange-50/30 dark:from-slate-800 transition-transform duration-300 group-hover:scale-105"> 📚 </span> <div class="flex min-w-0 flex-1 flex-col"> <h4 class="mb-2 text-base sm:text-lg font-extrabold leading-snug text-slate-900 dark:text-white group-hover:text-orange-600 transition-colors">浏览更多教程</h4> <p class="m-0 flex-1 text-sm leading-relaxed text-slate-600 dark:text-slate-400">继续探索服务器安全、网站搭建、性能优化和 AI 环境主题。</p> <div class="mt-4 inline-flex items-center gap-2 text-xs font-bold dark:group-hover:text-orange-400 text-orange-600 dark:text-orange-400"> <span>探索教程</span> <svg class="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"></path></svg> </div> </div> </a> </div> <div class="mt-10 mb-4 overflow-hidden rounded-2xl border border-slate-200 bg-white dark:border-slate-700 dark:bg-slate-900"> <div class="h-1 bg-gradient-to-r from-blue-600 via-cyan-500 to-emerald-500"></div> <div class="grid gap-5 p-5 sm:p-6 lg:grid-cols-[minmax(0,1fr)_minmax(280px,360px)] lg:items-center"> <div class="min-w-0"> <div class="mb-3 flex flex-wrap gap-2"> <span class="inline-flex items-center gap-1.5 rounded-full bg-blue-50 px-3 py-1 text-xs font-bold text-blue-700 ring-1 ring-blue-100 dark:bg-blue-950/30 dark:text-blue-300 dark:ring-blue-900/60"> <svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4" aria-hidden="true"> <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"></path> </svg>
+先看证据
+</span> <span class="inline-flex items-center rounded-full bg-slate-50 px-3 py-1 text-xs font-bold text-slate-600 ring-1 ring-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:ring-slate-700">再决定是否下单</span> </div> <h3 class="m-0 text-lg font-extrabold leading-snug text-slate-900 dark:text-white sm:text-xl">下一步怎么走更稳？</h3> <p class="mt-2 max-w-3xl text-sm leading-relaxed text-slate-600 dark:text-slate-400 sm:text-base">准备选服务时，先看推荐榜单和真实测评，把线路、价格、用途和风险确认清楚；还在学习阶段，就回到教程索引继续按主题推进。</p> </div> <div class="grid w-full gap-2.5 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2"> <a href="/vps-recommendations" class="group/ctabtn1 inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-blue-600 px-5 py-3 text-sm font-bold text-white transition-all duration-200 hover:-translate-y-0.5 hover:bg-blue-700 hover:shadow-md hover:shadow-blue-600/20"> <svg class="h-4 w-4 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2" aria-hidden="true"> <path stroke-linecap="round" stroke-linejoin="round" d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"></path> </svg> <span>查看推荐榜单</span> <svg class="h-4 w-4 flex-shrink-0 transition-transform group-hover/ctabtn1:translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"></path></svg> </a> <a href="/guides" class="group/ctabtn2 inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-slate-200 bg-slate-50 px-5 py-3 text-sm font-semibold text-slate-700 transition-all duration-200 hover:-translate-y-0.5 hover:bg-white hover:shadow-md dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"> <svg class="h-4 w-4 flex-shrink-0 text-blue-600 dark:text-blue-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2" aria-hidden="true"> <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13M6.5 4.75A2.25 2.25 0 0 0 4.25 7v11.25A1.75 1.75 0 0 1 6 16.5h6m5.5-11.75A2.25 2.25 0 0 1 19.75 7v11.25A1.75 1.75 0 0 0 18 16.5h-6m0-10.247c1.07-.795 2.63-1.503 5.5-1.503"></path> </svg> <span>回到教程索引</span> <svg class="h-4 w-4 flex-shrink-0 transition-transform group-hover/ctabtn2:translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"></path></svg> </a> </div> </div> </div> </div> </article> <aside class="hidden lg:block w-64 xl:w-72 flex-shrink-0"> <div class="sticky top-24 space-y-8"> <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 shadow-md border border-slate-200 dark:border-slate-800"> <div class="flex justify-between text-xs font-medium text-slate-600 dark:text-slate-400 mb-2"> <span>阅读进度</span> <span id="progress-percent">0%</span> </div> <div class="h-2 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden"> <div id="progress-bar" class="h-full bg-gradient-to-r from-blue-600 to-indigo-600 transition-all duration-300 rounded-full" style="width: 0%"></div> </div> </div> <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 shadow-md border border-slate-200 dark:border-slate-800"> <h3 class="font-bold text-slate-900 dark:text-white mb-4 flex items-center gap-2 text-sm"> <svg class="w-4 h-4 text-blue-600 dark:text-blue-400" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h7"></path></svg>
+文章目录
+</h3> <nav class="toc-nav space-y-1" aria-label="文章目录"> <a href="#cloud-choice" data-toc-link="cloud-choice" class="block py-2 px-3 text-sm text-slate-600 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-950/30 rounded-lg transition-all border-l-2 border-transparent hover:border-blue-600 dark:hover:border-blue-500 -ml-px"> 方案选型：Nextcloud / AList / Immich </a><a href="#nextcloud-setup" data-toc-link="nextcloud-setup" class="block py-2 px-3 text-sm text-slate-600 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-950/30 rounded-lg transition-all border-l-2 border-transparent hover:border-blue-600 dark:hover:border-blue-500 -ml-px"> 实战：Nextcloud 全能云完整部署 </a><a href="#nextcloud-optimization" data-toc-link="nextcloud-optimization" class="block py-2 px-3 text-sm text-slate-600 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-950/30 rounded-lg transition-all border-l-2 border-transparent hover:border-blue-600 dark:hover:border-blue-500 -ml-px"> 进阶：Nextcloud 性能调优三部曲 </a><a href="#alist-setup" data-toc-link="alist-setup" class="block py-2 px-3 text-sm text-slate-600 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-950/30 rounded-lg transition-all border-l-2 border-transparent hover:border-blue-600 dark:hover:border-blue-500 -ml-px"> 实战：AList 聚合网盘部署与配置 </a><a href="#immich-setup" data-toc-link="immich-setup" class="block py-2 px-3 text-sm text-slate-600 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-950/30 rounded-lg transition-all border-l-2 border-transparent hover:border-blue-600 dark:hover:border-blue-500 -ml-px"> 实战：Immich 自托管私有相册 </a><a href="#webdav-mount" data-toc-link="webdav-mount" class="block py-2 px-3 text-sm text-slate-600 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-950/30 rounded-lg transition-all border-l-2 border-transparent hover:border-blue-600 dark:hover:border-blue-500 -ml-px"> 高阶：WebDAV 挂载为本地磁盘 </a><a href="#rclone-sync" data-toc-link="rclone-sync" class="block py-2 px-3 text-sm text-slate-600 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-950/30 rounded-lg transition-all border-l-2 border-transparent hover:border-blue-600 dark:hover:border-blue-500 -ml-px"> 高阶：Rclone 命令行挂载与同步 </a><a href="#faq" data-toc-link="faq" class="block py-2 px-3 text-sm text-slate-600 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-950/30 rounded-lg transition-all border-l-2 border-transparent hover:border-blue-600 dark:hover:border-blue-500 -ml-px"> 常见问题解答 </a><a href="#next-steps" data-toc-link="next-steps" class="block py-2 px-3 text-sm text-slate-600 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-950/30 rounded-lg transition-all border-l-2 border-transparent hover:border-blue-600 dark:hover:border-blue-500 -ml-px"> 下一步行动 </a> </nav> </div> <div class="rounded-2xl bg-gradient-to-br from-blue-600 via-blue-700 to-indigo-700 dark:from-blue-700 dark:via-blue-800 dark:to-indigo-900 p-6 shadow-xl shadow-blue-900/20 relative overflow-hidden"> <div class="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAwIiBoZWlnaHQ9IjIwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48ZGVmcz48cGF0dGVybiBpZD0iZ3JpZCIgd2lkdGg9IjQwIiBoZWlnaHQ9IjQwIiBwYXR0ZXJuVW5pdHM9InVzZXJTcGFjZU9uVXNlIj48cGF0aCBkPSJNIDQwIDAgTCAwIDAgMCA0MCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJ3aGl0ZSIgc3Ryb2tlLW9wYWNpdHk9IjAuMDUiIHN0cm9rZS13aWR0aD0iMSIvPjwvcGF0dGVybj48L2RlZnM+PHJlY3Qgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgZmlsbD0idXJsKCNncmlkKSIvPjwvc3ZnPg==')] opacity-30"></div> <div class="relative"> <div class="flex items-center gap-3 mb-3"> <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-white/20 backdrop-blur-sm text-white shadow-lg"> <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg> </span> <h4 class="font-bold text-white text-base">推荐 VPS</h4> </div> <p class="text-sm text-blue-100 mb-5 leading-relaxed"> <strong class="text-white">Hostinger</strong> - 新手建站首选<br> <strong class="text-white">DMIT</strong> - 追求极致线路
+</p> <a href="/vps-recommendations" class="flex w-full items-center justify-center gap-2 rounded-xl bg-white hover:bg-blue-50 px-4 py-3 text-sm font-bold text-blue-700 shadow-lg hover:shadow-xl transition-all group">
+查看完整榜单
+<svg class="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"></path></svg> </a> </div> </div> </div> </aside> </div> <button id="mobile-toc-btn" class="lg:hidden fixed bottom-20 right-4 z-40 p-4 bg-gradient-to-br from-blue-600 to-indigo-600 text-white rounded-full shadow-2xl shadow-blue-900/30 hover:scale-110 active:scale-95 transition-all backdrop-blur-sm border border-blue-500/50" aria-label="打开目录"> <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"> <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h7"></path> </svg> </button> <div id="mobile-toc" class="lg:hidden fixed inset-0 z-50 hidden" role="dialog" aria-modal="true" aria-labelledby="mobile-toc-title"> <div class="absolute inset-0 bg-black/60 backdrop-blur-sm" id="mobile-toc-backdrop"></div> <div class="absolute right-0 top-0 bottom-0 w-full max-w-sm bg-white dark:bg-slate-900 shadow-2xl transform transition-transform"> <div class="flex flex-col h-full"> <div class="flex items-center justify-between p-4 border-b border-slate-200 dark:border-slate-800"> <h3 id="mobile-toc-title" class="font-bold text-slate-900 dark:text-white flex items-center gap-2"> <svg class="w-5 h-5 text-blue-600 dark:text-blue-400" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h7"></path></svg>
+目录导航
+</h3> <button id="mobile-toc-close" class="p-2 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg transition-colors" aria-label="关闭目录"> <svg class="w-6 h-6 text-slate-600 dark:text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor"> <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path> </svg> </button> </div> <div class="p-4 border-b border-slate-200 dark:border-slate-800"> <div class="flex justify-between text-xs font-medium text-slate-600 dark:text-slate-400 mb-2"> <span>阅读进度</span> <span id="mobile-progress-percent">0%</span> </div> <div class="h-2 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden"> <div id="mobile-progress-bar" class="h-full bg-gradient-to-r from-blue-600 to-indigo-600 transition-all duration-300 rounded-full" style="width: 0%"></div> </div> </div> <nav class="flex-1 overflow-y-auto p-4 space-y-1" aria-label="移动端文章目录"> <a href="#cloud-choice" data-mobile-toc-link="cloud-choice" class="mobile-toc-link block py-3 px-4 text-slate-700 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-950/30 rounded-lg transition-all border-l-4 border-transparent hover:border-blue-600 dark:hover:border-blue-500"> 方案选型：Nextcloud / AList / Immich </a><a href="#nextcloud-setup" data-mobile-toc-link="nextcloud-setup" class="mobile-toc-link block py-3 px-4 text-slate-700 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-950/30 rounded-lg transition-all border-l-4 border-transparent hover:border-blue-600 dark:hover:border-blue-500"> 实战：Nextcloud 全能云完整部署 </a><a href="#nextcloud-optimization" data-mobile-toc-link="nextcloud-optimization" class="mobile-toc-link block py-3 px-4 text-slate-700 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-950/30 rounded-lg transition-all border-l-4 border-transparent hover:border-blue-600 dark:hover:border-blue-500"> 进阶：Nextcloud 性能调优三部曲 </a><a href="#alist-setup" data-mobile-toc-link="alist-setup" class="mobile-toc-link block py-3 px-4 text-slate-700 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-950/30 rounded-lg transition-all border-l-4 border-transparent hover:border-blue-600 dark:hover:border-blue-500"> 实战：AList 聚合网盘部署与配置 </a><a href="#immich-setup" data-mobile-toc-link="immich-setup" class="mobile-toc-link block py-3 px-4 text-slate-700 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-950/30 rounded-lg transition-all border-l-4 border-transparent hover:border-blue-600 dark:hover:border-blue-500"> 实战：Immich 自托管私有相册 </a><a href="#webdav-mount" data-mobile-toc-link="webdav-mount" class="mobile-toc-link block py-3 px-4 text-slate-700 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-950/30 rounded-lg transition-all border-l-4 border-transparent hover:border-blue-600 dark:hover:border-blue-500"> 高阶：WebDAV 挂载为本地磁盘 </a><a href="#rclone-sync" data-mobile-toc-link="rclone-sync" class="mobile-toc-link block py-3 px-4 text-slate-700 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-950/30 rounded-lg transition-all border-l-4 border-transparent hover:border-blue-600 dark:hover:border-blue-500"> 高阶：Rclone 命令行挂载与同步 </a><a href="#faq" data-mobile-toc-link="faq" class="mobile-toc-link block py-3 px-4 text-slate-700 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-950/30 rounded-lg transition-all border-l-4 border-transparent hover:border-blue-600 dark:hover:border-blue-500"> 常见问题解答 </a><a href="#next-steps" data-mobile-toc-link="next-steps" class="mobile-toc-link block py-3 px-4 text-slate-700 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-950/30 rounded-lg transition-all border-l-4 border-transparent hover:border-blue-600 dark:hover:border-blue-500"> 下一步行动 </a> </nav> </div> </div> </div> <div class="border-t border-slate-200 dark:border-slate-800 bg-gradient-to-br from-slate-50 to-blue-50/30 dark:from-slate-950 dark:to-blue-950/20 py-12 sm:py-16 mt-16 sm:mt-24"> <div class="container max-w-7xl mx-auto px-4 sm:px-6"> <h4 class="text-center text-xs sm:text-sm font-bold text-slate-400 dark:text-slate-500 mb-8 sm:mb-10 uppercase tracking-wider">
+探索更多
+</h4> <div class="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6 max-w-5xl mx-auto"> <a href="/vps-recommendations" class="group flex flex-col items-center justify-center p-6 sm:p-8 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl sm:rounded-3xl hover:border-blue-500 hover:shadow-lg hover:shadow-blue-500/10 transition-all"> <span class="text-3xl sm:text-4xl mb-3 sm:mb-4 group-hover:scale-110 transition-transform" aria-hidden="true">🖥️</span> <span class="text-sm sm:text-base font-bold text-slate-700 dark:text-slate-200">VPS 推荐</span> </a> <a href="/vps-tools" class="group flex flex-col items-center justify-center p-6 sm:p-8 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl sm:rounded-3xl hover:border-cyan-500 hover:shadow-lg hover:shadow-cyan-500/10 transition-all"> <span class="text-3xl sm:text-4xl mb-3 sm:mb-4 group-hover:scale-110 transition-transform" aria-hidden="true">🛠️</span> <span class="text-sm sm:text-base font-bold text-slate-700 dark:text-slate-200">VPS 工具</span> </a> <a href="/airport-recommendations" class="group flex flex-col items-center justify-center p-6 sm:p-8 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl sm:rounded-3xl hover:border-emerald-500 hover:shadow-lg hover:shadow-emerald-500/10 transition-all"> <span class="text-3xl sm:text-4xl mb-3 sm:mb-4 group-hover:scale-110 transition-transform" aria-hidden="true">✈️</span> <span class="text-sm sm:text-base font-bold text-slate-700 dark:text-slate-200">机场推荐</span> </a> <a href="/proxy-tools" class="group flex flex-col items-center justify-center p-6 sm:p-8 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl sm:rounded-3xl hover:border-purple-500 hover:shadow-lg hover:shadow-purple-500/10 transition-all"> <span class="text-3xl sm:text-4xl mb-3 sm:mb-4 group-hover:scale-110 transition-transform" aria-hidden="true">📥</span> <span class="text-sm sm:text-base font-bold text-slate-700 dark:text-slate-200">软件下载</span> </a> </div> </div> </div>
+  <Footer />
+</Layout>

@@ -1,0 +1,359 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import Navbar from '../../../components/Navbar.astro';
+import Footer from '../../../components/Footer.astro';
+import SearchModal from '../../../components/SearchModal.astro';
+const title = "数据库服务搭建完全指南：MySQL / PostgreSQL / Redis - 2026 中级详解与实战教程 | 应用部署 | VPNCheap";
+const description = "从选型对比到生产部署：MySQL 8 安装与安全加固、PostgreSQL 全流程配置、Redis 缓存与持久化策略、SSH 隧道远程可视化管理、慢查询调优，以及 Docker Compose 一键部署三大数据库的完整方案。";
+---
+
+<Layout title={title} description={description}>
+  <Navbar />
+<div id="reading-progress" class="fixed top-0 left-0 h-1 bg-gradient-to-r from-blue-600 via-indigo-600 to-blue-700 transition-all duration-300 z-50 shadow-lg shadow-blue-500/50" style="width: 0%"></div> <div class="relative bg-gradient-to-br from-slate-50 via-blue-50/30 to-slate-50 dark:from-slate-900 dark:via-blue-950/20 dark:to-slate-900 border-b border-slate-200 dark:border-slate-800"> <div class="absolute inset-0 bg-grid-slate-100 [mask-image:linear-gradient(0deg,white,rgba(255,255,255,0.6))] dark:bg-grid-slate-700/25 dark:[mask-image:linear-gradient(0deg,rgba(255,255,255,0.1),rgba(255,255,255,0.5))]"></div> <div class="relative container max-w-7xl mx-auto pt-12 sm:pt-16 pb-16 sm:pb-20 px-4 sm:px-6 lg:px-8"> <nav class="flex items-center text-xs sm:text-sm font-medium text-slate-500 dark:text-slate-400 mb-6 sm:mb-8 overflow-x-auto pb-2 scrollbar-hide" aria-label="面包屑"> <a href="/" class="hover:text-blue-600 dark:hover:text-blue-400 transition-colors whitespace-nowrap flex-shrink-0">首页</a> <svg class="h-4 w-4 text-slate-300 dark:text-slate-600 mx-1.5 sm:mx-2 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z" clip-rule="evenodd"></path></svg> <a href="/guides" class="hover:text-blue-600 dark:hover:text-blue-400 transition-colors whitespace-nowrap flex-shrink-0">使用指南</a> <svg class="h-4 w-4 text-slate-300 dark:text-slate-600 mx-1.5 sm:mx-2 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z" clip-rule="evenodd"></path></svg> <span class="text-slate-800 dark:text-slate-200 truncate max-w-[120px] sm:max-w-[200px] md:max-w-md">数据库服务搭建完全指南：MySQL / PostgreSQL / Redis</span> </nav> <div class="max-w-4xl"> <h1 class="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold text-slate-900 dark:text-white mb-6 sm:mb-8 leading-tight tracking-tight">数据库服务搭建完全指南：MySQL / PostgreSQL / Redis</h1> <div class="flex flex-wrap items-center gap-3 sm:gap-6 text-xs sm:text-sm text-slate-600 dark:text-slate-400"> <span class="px-2.5 sm:px-3 py-1 rounded-full text-xs font-bold tracking-wide flex items-center gap-1.5 bg-amber-50 text-amber-700 ring-1 ring-amber-600/20 dark:bg-amber-900/20 dark:text-amber-400 dark:ring-amber-400/20"> <span aria-hidden="true">⚡</span> 中级 </span> <div class="flex items-center gap-1.5 sm:gap-2"> <svg class="w-4 h-4 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg> <span>45分钟</span> </div> <div class="flex items-center gap-1.5 sm:gap-2"> <svg class="w-4 h-4 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg> <time datetime="2026-06-16">2026-06-16</time> </div> </div> </div> </div> </div> <div class="container max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 flex flex-col lg:flex-row justify-center gap-8 lg:gap-12 xl:gap-16"> <article class="flex-1 min-w-0 max-w-4xl w-full prose prose-slate dark:prose-invert 
+      prose-headings:scroll-mt-28
+      prose-p:leading-relaxed prose-p:text-slate-700 dark:prose-p:text-slate-300 prose-p:text-base sm:prose-p:text-lg prose-p:mb-6
+      prose-li:text-slate-700 dark:prose-li:text-slate-300 prose-li:leading-relaxed prose-li:my-2 prose-li:text-base
+      prose-a:text-blue-600 dark:prose-a:text-blue-400 prose-a:no-underline hover:prose-a:underline prose-a:font-medium prose-a:transition-colors
+      prose-img:rounded-xl sm:prose-img:rounded-2xl prose-img:shadow-lg sm:prose-img:shadow-xl prose-img:my-8 prose-img:border prose-img:border-slate-200 dark:prose-img:border-slate-800
+      prose-pre:bg-slate-900 prose-pre:border prose-pre:border-slate-700 prose-pre:rounded-xl sm:prose-pre:rounded-2xl prose-pre:shadow-xl prose-pre:my-8 prose-pre:p-4 sm:prose-pre:p-6 prose-pre:text-sm
+      prose-code:text-sm
+      prose-strong:text-slate-900 dark:prose-strong:text-white prose-strong:font-bold
+      prose-blockquote:border-l-blue-600 dark:prose-blockquote:border-l-blue-500 prose-blockquote:bg-blue-50/50 dark:prose-blockquote:bg-blue-950/20 prose-blockquote:py-1 prose-blockquote:px-4 prose-blockquote:rounded-r-lg
+      prose-table:text-sm prose-table:table prose-table:min-w-full prose-table:bg-white dark:prose-table:bg-slate-800 prose-table:whitespace-normal
+    ">  <p class="lead text-xl text-slate-600 dark:text-slate-300 mb-12 leading-relaxed">
+数据库是动态应用的心脏——选错了架构或配置不当，轻则性能低下，重则数据丢失。本指南覆盖 MySQL、PostgreSQL、Redis 三大主流数据库的完整部署方案，从安全加固到性能调优，帮您构建稳健的数据存储层。
+</p> <h2 id="database-selection" class="article-h2"> <span class="text-3xl">📊</span> 选型对比：MySQL / PostgreSQL / Redis
+</h2> <p>三者各有定位，大多数 Web 应用会同时使用其中两种（如 MySQL + Redis）。先了解各自的核心差异，再做选择：</p> <div class="not-prose overflow-x-auto border border-slate-200 dark:border-slate-700 rounded-xl my-6"> <table> <thead class="bg-slate-100 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-700"> <tr> <th class="px-4 py-3 text-left font-semibold text-slate-700 dark:text-slate-300 whitespace-nowrap">维度</th> <th class="px-4 py-3 text-left font-semibold text-blue-700 dark:text-blue-300 whitespace-nowrap">🐬 MySQL / MariaDB</th> <th class="px-4 py-3 text-left font-semibold text-slate-700 dark:text-slate-300 whitespace-nowrap">🐘 PostgreSQL</th> <th class="px-4 py-3 text-left font-semibold text-red-700 dark:text-red-300 whitespace-nowrap">⚡ Redis</th> </tr> </thead> <tbody class="divide-y divide-slate-100 dark:divide-slate-700"> <tr class="hover:bg-slate-50 dark:hover:bg-slate-700/40 transition-colors"> <td class="px-4 py-3 font-medium text-slate-700 dark:text-slate-300 text-xs whitespace-nowrap">定位</td> <td class="px-4 py-3 text-blue-700 dark:text-blue-300 text-xs">通用 Web 应用数据库</td> <td class="px-4 py-3 text-slate-600 dark:text-slate-400 text-xs">企业级、复杂查询</td> <td class="px-4 py-3 text-red-700 dark:text-red-300 text-xs">内存缓存 / 消息队列</td> </tr><tr class="hover:bg-slate-50 dark:hover:bg-slate-700/40 transition-colors"> <td class="px-4 py-3 font-medium text-slate-700 dark:text-slate-300 text-xs whitespace-nowrap">数据模型</td> <td class="px-4 py-3 text-blue-700 dark:text-blue-300 text-xs">关系型（行存储）</td> <td class="px-4 py-3 text-slate-600 dark:text-slate-400 text-xs">关系型 + JSON + 数组 + 地理信息</td> <td class="px-4 py-3 text-red-700 dark:text-red-300 text-xs">键值对（支持多种数据结构）</td> </tr><tr class="hover:bg-slate-50 dark:hover:bg-slate-700/40 transition-colors"> <td class="px-4 py-3 font-medium text-slate-700 dark:text-slate-300 text-xs whitespace-nowrap">适用场景</td> <td class="px-4 py-3 text-blue-700 dark:text-blue-300 text-xs">WordPress / 论坛 / 常规 CRUD</td> <td class="px-4 py-3 text-slate-600 dark:text-slate-400 text-xs">金融 / GIS / 数据分析 / 高并发写</td> <td class="px-4 py-3 text-red-700 dark:text-red-300 text-xs">Session 存储 / 热点缓存 / 排行榜</td> </tr><tr class="hover:bg-slate-50 dark:hover:bg-slate-700/40 transition-colors"> <td class="px-4 py-3 font-medium text-slate-700 dark:text-slate-300 text-xs whitespace-nowrap">SQL 标准</td> <td class="px-4 py-3 text-blue-700 dark:text-blue-300 text-xs">部分支持（有方言）</td> <td class="px-4 py-3 text-slate-600 dark:text-slate-400 text-xs">严格遵守 ANSI SQL / ACID</td> <td class="px-4 py-3 text-red-700 dark:text-red-300 text-xs">非 SQL（自有命令集）</td> </tr><tr class="hover:bg-slate-50 dark:hover:bg-slate-700/40 transition-colors"> <td class="px-4 py-3 font-medium text-slate-700 dark:text-slate-300 text-xs whitespace-nowrap">资源占用</td> <td class="px-4 py-3 text-blue-700 dark:text-blue-300 text-xs">中（默认配置约 200-400MB）</td> <td class="px-4 py-3 text-slate-600 dark:text-slate-400 text-xs">中（默认约 100-300MB）</td> <td class="px-4 py-3 text-red-700 dark:text-red-300 text-xs">极低（纯内存，通常 &lt; 50MB）</td> </tr><tr class="hover:bg-slate-50 dark:hover:bg-slate-700/40 transition-colors"> <td class="px-4 py-3 font-medium text-slate-700 dark:text-slate-300 text-xs whitespace-nowrap">生态社区</td> <td class="px-4 py-3 text-blue-700 dark:text-blue-300 text-xs">最大，教程文档最丰富</td> <td class="px-4 py-3 text-slate-600 dark:text-slate-400 text-xs">技术氛围浓厚，扩展插件极丰富</td> <td class="px-4 py-3 text-red-700 dark:text-red-300 text-xs">专注高性能，官方文档清晰</td> </tr> </tbody> </table> </div> <div class="not-prose bg-blue-50 dark:bg-blue-900/10 border-l-4 border-blue-500 p-5 rounded-r-xl my-4"> <p class="text-sm text-blue-900 dark:text-blue-100 m-0 leading-relaxed">
+💡 <strong>一句话选型：</strong> 不知道选什么？<strong>MySQL + Redis</strong> 是大多数 Web 应用的黄金组合。MySQL 负责持久化存储结构化数据，Redis 缓存热点查询结果和 Session。只有当您需要复杂 SQL（窗口函数、JSON 查询、全文检索、地理信息）时才选 PostgreSQL。
+</p> </div> <h2 id="mysql-setup" class="article-h2"> <span class="text-3xl">🐬</span> MySQL 8：安装、配置与安全加固
+</h2> <h3 class="article-h3">安装 MySQL</h3> <div class="not-prose my-4"> <div class="flex items-center gap-2 mb-2 px-1"> <span class="w-3 h-3 rounded-full bg-red-500"></span> <span class="w-3 h-3 rounded-full bg-yellow-500"></span> <span class="w-3 h-3 rounded-full bg-green-500"></span> <span class="text-xs text-slate-500 ml-2 font-mono">安装 MySQL 8（Ubuntu / Debian）</span> </div> <pre class="bg-[#0f172a] p-6 rounded-xl border border-slate-700 shadow-md max-w-full overflow-x-auto">  <code class="font-mono text-sm text-green-400"># ── Ubuntu / Debian ──────────────────────────────────────────────────────────
+sudo apt update && sudo apt install mysql-server -y
+
+# 启动并设置开机自启
+sudo systemctl enable --now mysql
+
+# 验证安装（查看版本）
+mysql --version</code>
+</pre> </div> <h3 class="article-h3">安全初始化（安装后必做！）</h3> <div class="not-prose my-4"> <div class="flex items-center gap-2 mb-2 px-1"> <span class="w-3 h-3 rounded-full bg-red-500"></span> <span class="w-3 h-3 rounded-full bg-yellow-500"></span> <span class="w-3 h-3 rounded-full bg-green-500"></span> <span class="text-xs text-slate-500 ml-2 font-mono">mysql_secure_installation</span> </div> <pre class="bg-[#0f172a] p-6 rounded-xl border border-slate-700 shadow-md max-w-full overflow-x-auto">  <code class="font-mono text-sm text-slate-300"># 运行官方安全初始化脚本（安装后必做！）
+# 脚本会引导您设置 root 密码、移除匿名用户、禁止 root 远程登录、删除测试数据库
+sudo mysql_secure_installation
+
+# 建议选择：
+# VALIDATE PASSWORD component: Y（开启密码强度验证）
+# Password level: 2（STRONG，至少 8 位含大小写+数字+特殊字符）
+# Remove anonymous users: Y
+# Disallow root login remotely: Y（禁止 root 远程登录，最重要！）
+# Remove test database: Y
+# Reload privilege tables: Y</code>
+</pre> </div> <h3 class="article-h3">创建应用数据库与专用用户</h3> <div class="not-prose my-4"> <div class="flex items-center gap-2 mb-2 px-1"> <span class="w-3 h-3 rounded-full bg-red-500"></span> <span class="w-3 h-3 rounded-full bg-yellow-500"></span> <span class="w-3 h-3 rounded-full bg-green-500"></span> <span class="text-xs text-slate-500 ml-2 font-mono">mysql 命令行</span> </div> <pre class="bg-[#0f172a] p-6 rounded-xl border border-slate-700 shadow-md max-w-full overflow-x-auto">  <code class="font-mono text-sm text-cyan-300"># 以 root 登录（Ubuntu/Debian 安装后默认无密码，直接 sudo mysql）
+sudo mysql
+
+-- 创建应用数据库
+CREATE DATABASE myapp CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+
+-- 为每个应用创建独立用户，权限最小化（不用 root！）
+CREATE USER 'myapp_user'@'localhost' IDENTIFIED BY '高强度密码_至少16位';
+
+-- 只授予该用户访问 myapp 库的权限
+GRANT ALL PRIVILEGES ON myapp.* TO 'myapp_user'@'localhost';
+
+-- 刷新权限（立即生效）
+FLUSH PRIVILEGES;
+
+-- 验证：查看用户权限
+SHOW GRANTS FOR 'myapp_user'@'localhost';
+
+EXIT;</code>
+</pre> </div> <h3 class="article-h3">核心配置：字符集 + 慢查询日志 + 性能参数</h3> <div class="not-prose my-4"> <div class="flex items-center gap-2 mb-2 px-1"> <span class="w-3 h-3 rounded-full bg-red-500"></span> <span class="w-3 h-3 rounded-full bg-yellow-500"></span> <span class="w-3 h-3 rounded-full bg-green-500"></span> <span class="text-xs text-slate-500 ml-2 font-mono">/etc/mysql/mysql.conf.d/mysqld.cnf</span> </div> <pre class="bg-[#0f172a] p-6 rounded-xl border border-slate-700 shadow-md max-w-full overflow-x-auto">  <code class="font-mono text-sm text-yellow-300"># 文件路径：/etc/mysql/mysql.conf.d/mysqld.cnf
+# 在 [mysqld] 区块下添加以下配置
+
+[mysqld]
+# ── 字符集（必须设置，避免中文和 emoji 乱码）──────────────────────────────
+character-set-server  = utf8mb4
+collation-server      = utf8mb4_unicode_ci
+
+# ── 慢查询日志（排查性能瓶颈的必备工具）──────────────────────────────────────
+slow_query_log        = 1
+slow_query_log_file   = /var/log/mysql/mysql-slow.log
+long_query_time       = 1                      # 超过 1 秒的 SQL 都记录
+log_queries_not_using_indexes = 1             # 未用索引的查询也记录（非常有价值）
+
+# ── 核心性能参数（根据服务器内存调整）────────────────────────────────────────
+# 2GB 内存服务器参考值：
+innodb_buffer_pool_size = 1G                  # 物理内存的 50%
+max_connections         = 300                 # 最大并发连接数
+innodb_log_file_size    = 256M               # Redo Log 大小
+
+# 重启 MySQL 使配置生效
+# sudo systemctl restart mysql</code>
+</pre> </div> <h2 id="postgresql-setup" class="article-h2"> <span class="text-3xl">🐘</span> PostgreSQL：安装、配置与安全加固
+</h2> <h3 class="article-h3">安装 PostgreSQL</h3> <div class="not-prose my-4"> <div class="flex items-center gap-2 mb-2 px-1"> <span class="w-3 h-3 rounded-full bg-red-500"></span> <span class="w-3 h-3 rounded-full bg-yellow-500"></span> <span class="w-3 h-3 rounded-full bg-green-500"></span> <span class="text-xs text-slate-500 ml-2 font-mono">安装 PostgreSQL 16</span> </div> <pre class="bg-[#0f172a] p-6 rounded-xl border border-slate-700 shadow-md max-w-full overflow-x-auto">  <code class="font-mono text-sm text-slate-300"># ── Ubuntu / Debian（使用官方源获取最新版本）────────────────────────────────
+sudo apt install -y postgresql postgresql-contrib
+
+# 启动并设置开机自启
+sudo systemctl enable --now postgresql
+
+# 验证（查看版本）
+psql --version
+
+# ── CentOS / AlmaLinux（使用 PostgreSQL 官方 YUM 源）──────────────────────
+# 参考：https://www.postgresql.org/download/linux/redhat/
+sudo dnf install -y postgresql16-server
+sudo postgresql-16-setup initdb
+sudo systemctl enable --now postgresql-16</code>
+</pre> </div> <h3 class="article-h3">初始配置：修改密码与创建应用数据库</h3> <div class="not-prose my-4"> <div class="flex items-center gap-2 mb-2 px-1"> <span class="w-3 h-3 rounded-full bg-red-500"></span> <span class="w-3 h-3 rounded-full bg-yellow-500"></span> <span class="w-3 h-3 rounded-full bg-green-500"></span> <span class="text-xs text-slate-500 ml-2 font-mono">psql 命令行</span> </div> <pre class="bg-[#0f172a] p-6 rounded-xl border border-slate-700 shadow-md max-w-full overflow-x-auto">  <code class="font-mono text-sm text-slate-300"># ── 切换到 postgres 系统用户（PostgreSQL 的管理用户）──────────────────────
+sudo -i -u postgres
+
+# 进入数据库命令行（psql）
+psql
+
+-- 修改 postgres 超级管理员密码（必做！）
+\password postgres
+
+-- 创建应用数据库
+CREATE DATABASE myapp ENCODING 'UTF8' LC_COLLATE 'en_US.UTF-8' TEMPLATE template0;
+
+-- 创建专用用户（不使用超级用户 postgres 连接应用！）
+CREATE USER myapp_user WITH ENCRYPTED PASSWORD '高强度密码_至少16位';
+
+-- 授予数据库权限
+GRANT ALL PRIVILEGES ON DATABASE myapp TO myapp_user;
+
+-- 退出
+\q
+
+# 退出 postgres 系统用户
+exit</code>
+</pre> </div> <h3 class="article-h3">安全加固：pg_hba.conf 认证配置</h3> <div class="not-prose my-4"> <div class="flex items-center gap-2 mb-2 px-1"> <span class="w-3 h-3 rounded-full bg-red-500"></span> <span class="w-3 h-3 rounded-full bg-yellow-500"></span> <span class="w-3 h-3 rounded-full bg-green-500"></span> <span class="text-xs text-slate-500 ml-2 font-mono">pg_hba.conf + postgresql.conf</span> </div> <pre class="bg-[#0f172a] p-6 rounded-xl border border-slate-700 shadow-md max-w-full overflow-x-auto">  <code class="font-mono text-sm text-orange-300"># ── 修改 pg_hba.conf 控制访问认证方式 ───────────────────────────────────────
+# 文件路径（PostgreSQL 16）：/etc/postgresql/16/main/pg_hba.conf
+# 每一行格式：类型  数据库  用户  地址  认证方式
+
+# 默认配置（local peer 允许本地系统用户无密码登录）保留不动
+# local   all    postgres    peer
+
+# 修改远程连接认证方式为 scram-sha-256（最安全的密码认证）
+# host  all  all  0.0.0.0/0  scram-sha-256   # ← 不推荐开放所有 IP
+# host  all  all  1.2.3.4/32  scram-sha-256  # ← 只允许特定 IP（推荐）
+
+# ── 修改 postgresql.conf 绑定地址 ────────────────────────────────────────────
+# 文件路径：/etc/postgresql/16/main/postgresql.conf
+# 默认只监听本地（推荐保持）
+listen_addresses = 'localhost'
+
+# 如需远程访问，改为（并配合防火墙限制 IP）：
+# listen_addresses = '*'
+
+# 修改后重启服务
+sudo systemctl restart postgresql</code>
+</pre> </div> <h2 id="redis-setup" class="article-h2"> <span class="text-3xl">⚡</span> Redis：缓存部署与持久化策略
+</h2> <p>Redis 是基于内存的高性能键值数据库，在 Web 应用中主要承担：<strong>Session 存储</strong>（避免分布式 Session 问题）、<strong>热点数据缓存</strong>（减轻 MySQL 压力）、<strong>计数器/排行榜</strong>（原子操作天然支持）、<strong>消息队列</strong>（List/Stream 数据结构）。</p> <h3 class="article-h3">安装 Redis</h3> <div class="not-prose my-4"> <div class="flex items-center gap-2 mb-2 px-1"> <span class="w-3 h-3 rounded-full bg-red-500"></span> <span class="w-3 h-3 rounded-full bg-yellow-500"></span> <span class="w-3 h-3 rounded-full bg-green-500"></span> <span class="text-xs text-slate-500 ml-2 font-mono">安装 Redis</span> </div> <pre class="bg-[#0f172a] p-6 rounded-xl border border-slate-700 shadow-md max-w-full overflow-x-auto">  <code class="font-mono text-sm text-green-400"># ── Ubuntu / Debian ──────────────────────────────────────────────────────────
+sudo apt update && sudo apt install redis-server -y
+sudo systemctl enable --now redis-server
+
+# 验证安装（查看版本）
+redis-cli --version
+
+# 测试连通性
+redis-cli ping   # 应返回：PONG</code>
+</pre> </div> <h3 class="article-h3">安全配置（必做！Redis 默认无密码极度危险）</h3> <div class="not-prose bg-red-50 dark:bg-red-900/10 border-l-4 border-red-500 p-5 rounded-r-xl my-4"> <p class="text-sm text-red-900 dark:text-red-100 m-0 leading-relaxed">
+⚠️ <strong>血泪教训：</strong> Redis 默认无密码，一旦 6379 端口暴露在公网，攻击者可在几分钟内利用 <code class="font-mono text-sm text-slate-300">CONFIG SET</code> 命令写入 SSH 公钥，实现免密登录，完全接管服务器。<strong>务必设置强密码并只绑定 127.0.0.1。</strong> </p> </div> <div class="not-prose my-4"> <div class="flex items-center gap-2 mb-2 px-1"> <span class="w-3 h-3 rounded-full bg-red-500"></span> <span class="w-3 h-3 rounded-full bg-yellow-500"></span> <span class="w-3 h-3 rounded-full bg-green-500"></span> <span class="text-xs text-slate-500 ml-2 font-mono">/etc/redis/redis.conf</span> </div> <pre class="bg-[#0f172a] p-6 rounded-xl border border-slate-700 shadow-md max-w-full overflow-x-auto">  <code class="font-mono text-sm text-green-400"># 文件路径：/etc/redis/redis.conf
+# 修改以下关键配置（使用 sudo nano /etc/redis/redis.conf）
+
+# ── 安全：绑定地址（只允许本地访问）──────────────────────────────────────────
+bind 127.0.0.1 ::1
+
+# ── 安全：设置强密码（绝对不能省略！）───────────────────────────────────────
+requirepass 高强度密码_至少20位随机字符
+
+# ── 安全：禁用危险命令（防止攻击者执行 FLUSHALL 清空数据）────────────────────
+rename-command FLUSHALL ""         # 禁用 FLUSHALL
+rename-command FLUSHDB  ""         # 禁用 FLUSHDB
+rename-command CONFIG   "CONF_SAFE" # 重命名为难猜的名字（用于管理工具）
+rename-command DEBUG    ""
+
+# ── 内存限制（防止 Redis 无限消耗内存导致系统 OOM）────────────────────────────
+maxmemory 256mb                    # 最多使用 256MB 内存
+maxmemory-policy allkeys-lru       # 内存满时：淘汰最久未使用的 key（推荐缓存场景）
+
+# ── 持久化（见下方说明）──────────────────────────────────────────────────────
+appendonly yes                     # 开启 AOF 持久化（数据安全性更高）
+appendfsync everysec               # 每秒同步一次（性能与安全的平衡）
+
+# 重启生效
+# sudo systemctl restart redis-server</code>
+</pre> </div> <h3 class="article-h3">持久化模式对比：RDB vs AOF</h3> <div class="not-prose grid grid-cols-1 md:grid-cols-2 gap-5 my-6"> <div class="p-5 bg-blue-50 dark:bg-blue-900/10 border border-blue-200 dark:border-blue-800 rounded-xl"> <h4 class="font-bold text-blue-900 dark:text-blue-200 mb-3 flex items-center gap-2 text-sm"> <span>📸</span>RDB（快照模式） </h4> <ul class="text-xs text-blue-800 dark:text-blue-300 space-y-1 list-disc pl-4 mb-3"> <li>文件体积小，恢复速度快</li><li>对性能影响小（fork 子进程）</li><li>适合定期全量备份</li> </ul> <p class="text-xs text-blue-700 dark:text-blue-400 italic mb-2">注意：快照间隔期间的数据会丢失（如每 5 分钟一次，最多丢 5 分钟数据）</p> <pre class="bg-[#0f172a] px-3 py-2 rounded border border-slate-700  max-w-full overflow-x-auto">  <code class="font-mono text-sm text-blue-300">save 900 1  # 900 秒内有 1 次写操作就快照
+save 300 10 # 300 秒内有 10 次写操作就快照</code>
+</pre> </div><div class="p-5 bg-green-50 dark:bg-green-900/10 border border-green-200 dark:border-green-800 rounded-xl"> <h4 class="font-bold text-green-900 dark:text-green-200 mb-3 flex items-center gap-2 text-sm"> <span>📝</span>AOF（追加写日志） </h4> <ul class="text-xs text-green-800 dark:text-green-300 space-y-1 list-disc pl-4 mb-3"> <li>数据安全性最高（appendfsync everysec 最多丢 1 秒数据）</li><li>日志是可读的写入命令序列</li> </ul> <p class="text-xs text-green-700 dark:text-green-400 italic mb-2">注意：文件体积大于 RDB，恢复速度慢于 RDB</p> <pre class="bg-[#0f172a] px-3 py-2 rounded border border-slate-700  max-w-full overflow-x-auto">  <code class="font-mono text-sm text-green-300">appendonly yes
+appendfsync everysec  # 推荐：每秒同步一次</code>
+</pre> </div> </div> <div class="not-prose bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl p-4 my-4"> <p class="text-xs text-slate-600 dark:text-slate-400 m-0">💡 <strong>推荐方案：</strong> 同时开启 RDB + AOF（配置 <code class="font-mono text-sm text-yellow-300">appendonly yes</code> 不影响 RDB 快照）。Redis 重启时优先使用 AOF 恢复（数据更完整），RDB 文件用于快速全量备份。</p> </div> <h2 id="docker-compose-db" class="article-h2"> <span class="text-3xl">🐳</span> 进阶：Docker Compose 一键部署数据库
+</h2> <p>如果您已经完成第 15 篇的 Docker 学习，可以用 Docker Compose 快速部署全套数据库环境。相比原生安装，容器化方案的优势在于：版本升级无侵入、多环境隔离、迁移时只需复制 compose 文件和数据卷。</p> <h3 class="article-h3">docker-compose.yml（MySQL + PostgreSQL + Redis）</h3> <div class="not-prose my-4"> <div class="flex items-center gap-2 mb-2 px-1"> <span class="w-3 h-3 rounded-full bg-red-500"></span> <span class="w-3 h-3 rounded-full bg-yellow-500"></span> <span class="w-3 h-3 rounded-full bg-green-500"></span> <span class="text-xs text-slate-500 ml-2 font-mono">/opt/databases/docker-compose.yml</span> </div> <pre class="bg-[#0f172a] p-6 rounded-xl border border-slate-700 shadow-md max-w-full overflow-x-auto">  <code class="font-mono text-sm text-green-400"># 文件路径：/opt/databases/docker-compose.yml
+# 一次性部署 MySQL + PostgreSQL + Redis 三大数据库
+# 所有数据库端口只绑定 127.0.0.1，不对外暴露
+
+services:
+
+  # ── MySQL 8 ────────────────────────────────────────────────────────────────
+  mysql:
+    image: mysql:8.0
+    container_name: db_mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: $&#123;MYSQL_ROOT_PASSWORD&#125;
+      MYSQL_DATABASE:      $&#123;MYSQL_DATABASE&#125;
+      MYSQL_USER:          $&#123;MYSQL_USER&#125;
+      MYSQL_PASSWORD:      $&#123;MYSQL_PASSWORD&#125;
+    volumes:
+      - mysql_data:/var/lib/mysql                  # 数据目录（命名卷，高 I/O）
+      - ./mysql/conf.d:/etc/mysql/conf.d            # 自定义配置文件目录
+    ports:
+      - "127.0.0.1:3306:3306"                      # 只绑定本地，不对外暴露！
+    command: --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci
+
+  # ── PostgreSQL 16 ──────────────────────────────────────────────────────────
+  postgres:
+    image: postgres:16-alpine
+    container_name: db_postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB:       $&#123;PG_DATABASE&#125;
+      POSTGRES_USER:     $&#123;PG_USER&#125;
+      POSTGRES_PASSWORD: $&#123;PG_PASSWORD&#125;
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+    ports:
+      - "127.0.0.1:5432:5432"
+
+  # ── Redis 7 ────────────────────────────────────────────────────────────────
+  redis:
+    image: redis:7-alpine
+    container_name: db_redis
+    restart: unless-stopped
+    command: >
+      redis-server
+      --requirepass $&#123;REDIS_PASSWORD&#125;
+      --appendonly yes
+      --maxmemory 256mb
+      --maxmemory-policy allkeys-lru
+    volumes:
+      - redis_data:/data
+    ports:
+      - "127.0.0.1:6379:6379"
+
+volumes:
+  mysql_data:
+  pg_data:
+  redis_data:</code>
+</pre> </div> <h3 class="article-h3">.env 配置文件（密码隔离）</h3> <div class="not-prose my-4"> <div class="flex items-center gap-2 mb-2 px-1"> <span class="w-3 h-3 rounded-full bg-red-500"></span> <span class="w-3 h-3 rounded-full bg-yellow-500"></span> <span class="w-3 h-3 rounded-full bg-green-500"></span> <span class="text-xs text-slate-500 ml-2 font-mono">/opt/databases/.env</span> </div> <pre class="bg-[#0f172a] p-6 rounded-xl border border-slate-700 shadow-md max-w-full overflow-x-auto">  <code class="font-mono text-sm text-green-400"># 文件路径：/opt/databases/.env
+# 敏感配置统一存放，不提交到 Git（.gitignore 中加入 .env）
+
+MYSQL_ROOT_PASSWORD=MySQL_ROOT强密码_随机20位
+MYSQL_DATABASE=myapp_db
+MYSQL_USER=myapp_user
+MYSQL_PASSWORD=MySQL应用密码_随机16位
+
+PG_DATABASE=myapp_pg
+PG_USER=pg_user
+PG_PASSWORD=PostgreSQL密码_随机16位
+
+REDIS_PASSWORD=Redis密码_随机20位随机字符
+
+# 启动：cd /opt/databases && docker compose up -d
+# 查看状态：docker compose ps
+# 进入 MySQL：docker exec -it db_mysql mysql -u root -p</code>
+</pre> </div> <h2 id="remote-gui" class="article-h2"> <span class="text-3xl">🚇</span> 进阶：SSH 隧道安全远程可视化连接
+</h2> <p>很多新手为了用图形化工具（Navicat / DBeaver / DataGrip）管理数据库，会把 3306 端口开放到公网——这极其危险，暴力破解工具会在几小时内尝试数万次密码。<strong>正确做法是 SSH 隧道：端口对公网完全关闭，通过已有的 SSH 连接建立加密通道。</strong></p> <div class="not-prose grid grid-cols-1 md:grid-cols-2 gap-5 my-6"> <div class="p-5 bg-emerald-50 dark:bg-emerald-900/10 border border-emerald-200 dark:border-emerald-800 rounded-xl"> <h4 class="font-bold text-emerald-900 dark:text-emerald-200 mb-3 text-sm flex items-center gap-2"> <span>🖥️</span> GUI 工具配置方法（Navicat / DBeaver）
+</h4> <ol class="text-xs text-emerald-800 dark:text-emerald-300 space-y-2 list-decimal pl-4"> <li>在连接设置中找到 <strong>"SSH 隧道"</strong> 标签页</li> <li>填入 VPS 的 IP、SSH 端口（如 22 或自定义端口）、用户名和密钥文件</li> <li>回到 <strong>"常规"</strong> 标签页，主机填 <code class="font-mono text-sm text-blue-300">127.0.0.1</code>，端口填 <code>3306</code></li> <li>填入数据库用户名和密码，连接测试</li> </ol> <p class="text-xs text-emerald-700 dark:text-emerald-400 mt-3 italic m-0">工具会自动建立 SSH 连接，再通过隧道访问数据库——对防火墙来说，只有 SSH 端口被访问。</p> </div> <div class="p-5 bg-blue-50 dark:bg-blue-900/10 border border-blue-200 dark:border-blue-800 rounded-xl"> <h4 class="font-bold text-blue-900 dark:text-blue-200 mb-3 text-sm flex items-center gap-2"> <span>⌨️</span> 命令行建立 SSH 隧道
+</h4> <pre class="bg-[#0f172a] px-3 py-2 rounded border border-slate-700 shadow-none max-w-full overflow-x-auto">  <code class="font-mono text-sm text-green-400"># 将本地 13306 端口转发到远程的 127.0.0.1:3306
+ssh -N -L 13306:127.0.0.1:3306 user@服务器IP -p 22
+
+# 建立隧道后，在本地用 mysql 客户端连接：
+mysql -h 127.0.0.1 -P 13306 -u myapp_user -p</code>
+</pre> <p class="text-xs text-blue-700 dark:text-blue-400 mt-3 italic m-0">本地 13306 端口 → SSH 加密通道 → 服务器 127.0.0.1:3306，安全且无需开放防火墙。</p> </div> </div> <h2 id="performance-tuning" class="article-h2"> <span class="text-3xl">⚡</span> 性能调优：MySQL 核心参数
+</h2> <p>MySQL 的默认配置非常保守（设计为在 128MB 内存的服务器上也能运行）。在现代 VPS 上，调整以下参数可以显著提升性能：</p> <div class="not-prose overflow-x-auto border border-slate-200 dark:border-slate-700 rounded-xl my-6"> <table> <thead class="bg-slate-100 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-700"> <tr> <th class="px-4 py-3 text-left font-semibold text-slate-700 dark:text-slate-300 whitespace-nowrap">参数名</th> <th class="px-4 py-3 text-left font-semibold text-slate-700 dark:text-slate-300 whitespace-nowrap">建议值</th> <th class="px-4 py-3 text-left font-semibold text-slate-700 dark:text-slate-300">说明</th> </tr> </thead> <tbody class="divide-y divide-slate-100 dark:divide-slate-700"> <tr class="hover:bg-slate-50 dark:hover:bg-slate-700/40 transition-colors"> <td class="px-4 py-3 font-mono text-xs text-pink-600 dark:text-pink-400 whitespace-nowrap">innodb_buffer_pool_size</td> <td class="px-4 py-3 text-xs text-green-700 dark:text-green-300 whitespace-nowrap font-medium">物理内存的 50-70%</td> <td class="px-4 py-3 text-xs text-slate-600 dark:text-slate-400">InnoDB 最关键参数：缓存表数据和索引，值越大查询越快，设小了每次查询都要读磁盘</td> </tr><tr class="hover:bg-slate-50 dark:hover:bg-slate-700/40 transition-colors"> <td class="px-4 py-3 font-mono text-xs text-pink-600 dark:text-pink-400 whitespace-nowrap">max_connections</td> <td class="px-4 py-3 text-xs text-green-700 dark:text-green-300 whitespace-nowrap font-medium">300-500</td> <td class="px-4 py-3 text-xs text-slate-600 dark:text-slate-400">最大并发连接数，默认 151 在高流量下会报 &#39;Too many connections&#39;，需根据内存调大</td> </tr><tr class="hover:bg-slate-50 dark:hover:bg-slate-700/40 transition-colors"> <td class="px-4 py-3 font-mono text-xs text-pink-600 dark:text-pink-400 whitespace-nowrap">query_cache_size</td> <td class="px-4 py-3 text-xs text-green-700 dark:text-green-300 whitespace-nowrap font-medium">0（MySQL 8 已移除）</td> <td class="px-4 py-3 text-xs text-slate-600 dark:text-slate-400">MySQL 8 已彻底移除查询缓存，保留此项会报警告，应删除或设为 0</td> </tr><tr class="hover:bg-slate-50 dark:hover:bg-slate-700/40 transition-colors"> <td class="px-4 py-3 font-mono text-xs text-pink-600 dark:text-pink-400 whitespace-nowrap">slow_query_log</td> <td class="px-4 py-3 text-xs text-green-700 dark:text-green-300 whitespace-nowrap font-medium">ON + long_query_time=1</td> <td class="px-4 py-3 text-xs text-slate-600 dark:text-slate-400">开启慢查询日志，记录执行超过 1 秒的 SQL，是定位性能瓶颈的必备工具</td> </tr><tr class="hover:bg-slate-50 dark:hover:bg-slate-700/40 transition-colors"> <td class="px-4 py-3 font-mono text-xs text-pink-600 dark:text-pink-400 whitespace-nowrap">innodb_log_file_size</td> <td class="px-4 py-3 text-xs text-green-700 dark:text-green-300 whitespace-nowrap font-medium">256M-1G</td> <td class="px-4 py-3 text-xs text-slate-600 dark:text-slate-400">Redo Log 文件大小，写密集型应用建议调大，减少 checkpoint 频率提升写性能</td> </tr><tr class="hover:bg-slate-50 dark:hover:bg-slate-700/40 transition-colors"> <td class="px-4 py-3 font-mono text-xs text-pink-600 dark:text-pink-400 whitespace-nowrap">character-set-server</td> <td class="px-4 py-3 text-xs text-green-700 dark:text-green-300 whitespace-nowrap font-medium">utf8mb4</td> <td class="px-4 py-3 text-xs text-slate-600 dark:text-slate-400">字符集，必须设为 utf8mb4（而非 utf8），否则 emoji 表情存储会报错</td> </tr> </tbody> </table> </div> <h2 id="backup-recovery" class="article-h2"> <span class="text-3xl">💾</span> 备份与恢复：mysqldump / pg_dump
+</h2> <h3 class="article-h3">MySQL 自动备份脚本</h3> <div class="not-prose my-4"> <div class="flex items-center gap-2 mb-2 px-1"> <span class="w-3 h-3 rounded-full bg-red-500"></span> <span class="w-3 h-3 rounded-full bg-yellow-500"></span> <span class="w-3 h-3 rounded-full bg-green-500"></span> <span class="text-xs text-slate-500 ml-2 font-mono">/usr/local/bin/db-backup.sh</span> </div> <pre class="bg-[#0f172a] p-6 rounded-xl border border-slate-700 shadow-md max-w-full overflow-x-auto">  <code class="font-mono text-sm text-green-400">#!/bin/bash
+# 文件路径：/usr/local/bin/db-backup.sh
+# 功能：自动备份 MySQL 所有数据库，保留 14 天，支持压缩
+set -euo pipefail
+
+BACKUP_DIR="/var/backups/mysql"
+TIMESTAMP=$(date +"%Y%m%d_%H%M%S")
+LOG="/var/log/db-backup.log"
+KEEP_DAYS=14
+
+log() &#123; echo "[$(date '+%Y-%m-%d %H:%M:%S')] $*" | tee -a "$LOG"; &#125;
+
+mkdir -p "$BACKUP_DIR"
+log "开始 MySQL 全量备份..."
+
+# 使用 ~/.my.cnf 存储密码（避免明文出现在命令行）
+# ~/.my.cnf 内容：[client]\npassword=your_password
+mysqldump \
+  --single-transaction \     # InnoDB 热备，不锁表
+  --routines \               # 包含存储过程和函数
+  --triggers \               # 包含触发器
+  --events \                 # 包含事件调度
+  --all-databases \          # 备份所有数据库
+  | gzip -9 > "$&#123;BACKUP_DIR&#125;/mysql_all_$&#123;TIMESTAMP&#125;.sql.gz"
+
+log "备份完成：$&#123;BACKUP_DIR&#125;/mysql_all_$&#123;TIMESTAMP&#125;.sql.gz（$(du -sh $&#123;BACKUP_DIR&#125;/mysql_all_$&#123;TIMESTAMP&#125;.sql.gz | cut -f1)）"
+
+# 清理超过保留期的旧备份
+find "$BACKUP_DIR" -name "*.sql.gz" -mtime "+$&#123;KEEP_DAYS&#125;" -delete
+log "已清理 $&#123;KEEP_DAYS&#125; 天前的旧备份"
+
+# 添加到 Crontab（每天凌晨 2:30 自动执行）：
+# 30 2 * * * /usr/local/bin/db-backup.sh</code>
+</pre> </div> <h3 class="article-h3">PostgreSQL 备份与恢复（pg_dump）</h3> <div class="not-prose my-4"> <div class="flex items-center gap-2 mb-2 px-1"> <span class="w-3 h-3 rounded-full bg-red-500"></span> <span class="w-3 h-3 rounded-full bg-yellow-500"></span> <span class="w-3 h-3 rounded-full bg-green-500"></span> <span class="text-xs text-slate-500 ml-2 font-mono">pg_dump / pg_dumpall</span> </div> <pre class="bg-[#0f172a] p-6 rounded-xl border border-slate-700 shadow-md max-w-full overflow-x-auto">  <code class="font-mono text-sm text-slate-300"&gt;# ── pg_dump：备份单个 PostgreSQL 数据库 ──────────────────────────────────────
+sudo -u postgres pg_dump myapp | gzip > /var/backups/pg/myapp_$(date +%Y%m%d).sql.gz
+
+# ── pg_dumpall：备份所有数据库（含角色和全局设置）────────────────────────────
+sudo -u postgres pg_dumpall | gzip > /var/backups/pg/all_$(date +%Y%m%d).sql.gz
+
+# ── 恢复备份 ──────────────────────────────────────────────────────────────────
+# 恢复单库（先创建空数据库，再导入）
+sudo -u postgres createdb myapp_restored
+gunzip -c /var/backups/pg/myapp_20260316.sql.gz | sudo -u postgres psql myapp_restored
+
+# 恢复全部（pg_dumpall 格式）
+gunzip -c /var/backups/pg/all_20260316.sql.gz | sudo -u postgres psql postgres
+
+# ── 验证备份完整性 ────────────────────────────────────────────────────────────
+# 检查备份文件是否可以解压（不解压完整文件，只测试头部）
+gzip -t /var/backups/pg/myapp_20260316.sql.gz && echo "备份文件完好"</code>
+</pre> </div> <div class="not-prose bg-amber-50 dark:bg-amber-900/10 p-4 rounded-lg text-sm text-amber-800 dark:text-amber-200 border border-amber-200 dark:border-amber-800 my-4">
+💡 <strong>备份黄金法则（3-2-1 原则）：</strong> 保留 <strong>3</strong> 份备份，存储在 <strong>2</strong> 种不同介质上，其中 <strong>1</strong> 份在异地（如 Cloudflare R2 / 另一台服务器）。备份文件必须定期验证可恢复性——从未测试过的备份等于没有备份。
+</div> <h2 id="faq" class="article-h2"><span class="text-3xl">❓</span> 常见问题解答</h2> <div class="not-prose space-y-4 my-8"> <details class="group bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl p-6 hover:shadow-md transition-all"> <summary class="font-bold text-slate-900 dark:text-white cursor-pointer flex items-center justify-between gap-4"> <span>MySQL 和 MariaDB 有什么区别？可以互相替换吗？</span> <svg class="w-5 h-5 text-slate-400 flex-shrink-0 group-open:rotate-180 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg> </summary> <p class="text-sm text-slate-600 dark:text-slate-400 mt-4 leading-relaxed m-0">
+MariaDB 是 MySQL 的社区分支，由 MySQL 原始开发团队在 Oracle 收购 MySQL 后创建，保持完全的 API 和协议兼容性。对于绝大多数 Web 应用（WordPress、Laravel 等），两者可以完全互换。主要差异：① MariaDB 在某些场景下性能更好（线程池、并行复制）；② MariaDB 的 JSON 支持与 MySQL 8 略有差异；③ MariaDB 是完全开源的，MySQL 企业版某些功能需要付费。<strong>推荐</strong>：如果使用 Docker 部署，选 MySQL 8（官方镜像维护更积极）；如果是原生安装，在 Debian/Ubuntu 上 <code>apt install mariadb-server</code> 是更快的选择（仓库直接提供，无需添加额外源）。
+</p> </details> <details class="group bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl p-6 hover:shadow-md transition-all"> <summary class="font-bold text-slate-900 dark:text-white cursor-pointer flex items-center justify-between gap-4"> <span>数据库应该安装在应用服务器上还是独立服务器上？</span> <svg class="w-5 h-5 text-slate-400 flex-shrink-0 group-open:rotate-180 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg> </summary> <p class="text-sm text-slate-600 dark:text-slate-400 mt-4 leading-relaxed m-0">
+对于个人项目和中小流量站点，<strong>部署在同一台服务器上</strong>是完全合理的选择——省钱、延迟最低（本地 socket 通信，比网络快 10-100 倍）、运维简单。<strong>什么时候需要独立数据库服务器</strong>：① 数据库的 CPU 或 I/O 已经影响到 Web 服务的响应；② 需要主从复制实现高可用；③ 数据库需要独立扩容（专用高 I/O NVMe SSD 服务器）。典型判断阈值：单台 2-4 核 4-8GB 内存的 VPS，日活 10 万以下的站点通常可以满足。超过这个量级时考虑分离，或直接用 PlanetScale / Supabase 等托管数据库服务。
+</p> </details> <details class="group bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl p-6 hover:shadow-md transition-all"> <summary class="font-bold text-slate-900 dark:text-white cursor-pointer flex items-center justify-between gap-4"> <span>MySQL 报错 "Too many connections"，如何快速解决？</span> <svg class="w-5 h-5 text-slate-400 flex-shrink-0 group-open:rotate-180 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg> </summary> <p class="text-sm text-slate-600 dark:text-slate-400 mt-4 leading-relaxed m-0">
+这个错误意味着并发连接数超过了 <code>max_connections</code> 的限制（默认 151）。<strong>临时解决（立即生效，无需重启）</strong>：登录 MySQL 执行 <code>SET GLOBAL max_connections = 500;</code>。<strong>永久解决</strong>：在 <code>mysqld.cnf</code> 中设置 <code>max_connections = 300</code> 并重启。<strong>根本原因排查</strong>：用 <code>SHOW PROCESSLIST;</code> 查看当前连接，通常会发现大量 "Sleep" 状态的连接——这是应用的数据库连接池没有正确释放连接。应该在应用层配置连接池（如 PHP 的 persistent connection、Node.js 的 mysql2 pool）并设置合理的连接复用超时，而非无限制提高 max_connections（每个连接约消耗 1-2MB 内存）。
+</p> </details> <details class="group bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl p-6 hover:shadow-md transition-all"> <summary class="font-bold text-slate-900 dark:text-white cursor-pointer flex items-center justify-between gap-4"> <span>Redis 的 maxmemory-policy 应该怎么选？各种策略有什么区别？</span> <svg class="w-5 h-5 text-slate-400 flex-shrink-0 group-open:rotate-180 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg> </summary> <p class="text-sm text-slate-600 dark:text-slate-400 mt-4 leading-relaxed m-0">
+主要策略：<strong>noeviction</strong>（默认）：内存满后拒绝写入，返回错误——适合需要精确控制数据的场景，但会导致应用报错，生产环境慎用。<strong>allkeys-lru</strong>：淘汰最久未被访问的 key——<strong>最推荐用于纯缓存场景</strong>，内存满时自动清理冷数据，应用无感知。<strong>volatile-lru</strong>：只淘汰设置了过期时间的 key 中最久未访问的——适合混合场景（既有永久数据又有缓存数据）。<strong>allkeys-random</strong>：随机淘汰，性能最好但不智能，不推荐。<strong>结论</strong>：纯缓存用 <code>allkeys-lru</code>；缓存+持久数据混用时用 <code>volatile-lru</code> 并确保需要保留的 key 不设过期时间。
+</p> </details> <details class="group bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl p-6 hover:shadow-md transition-all"> <summary class="font-bold text-slate-900 dark:text-white cursor-pointer flex items-center justify-between gap-4"> <span>Docker 容器内的 MySQL 数据库如何备份？和原生安装有什么区别？</span> <svg class="w-5 h-5 text-slate-400 flex-shrink-0 group-open:rotate-180 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg> </summary> <p class="text-sm text-slate-600 dark:text-slate-400 mt-4 leading-relaxed m-0">
+Docker 内的 mysqldump 需要通过 <code>docker exec</code> 执行：<br> <code>docker exec db_mysql mysqldump -u root -p"密码" --all-databases | gzip &gt; /root/backups/mysql_$(date +%Y%m%d).sql.gz</code><br>
+若使用 Named Volume，还可以直接备份数据卷：<br> <code>docker run --rm -v mysql_data:/data -v /root/backups:/backup alpine tar czf /backup/mysql_vol_$(date +%Y%m%d).tar.gz /data</code><br> <strong>区别</strong>：原生安装可以直接调用 mysqldump 命令；容器化需要通过 docker exec 在容器内执行，或者在 Compose 文件中加入一个 backup 服务容器定期运行。两者导出的 SQL 文件格式完全相同，可以互相恢复。
+</p> </details> <details class="group bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl p-6 hover:shadow-md transition-all"> <summary class="font-bold text-slate-900 dark:text-white cursor-pointer flex items-center justify-between gap-4"> <span>PostgreSQL 的 pg_hba.conf 配置错了，数据库连不上了怎么办？</span> <svg class="w-5 h-5 text-slate-400 flex-shrink-0 group-open:rotate-180 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg> </summary> <p class="text-sm text-slate-600 dark:text-slate-400 mt-4 leading-relaxed m-0">
+pg_hba.conf 配置错误会导致所有连接被拒绝，包括本地管理员连接。紧急恢复方法：① 切换到 postgres 系统用户：<code>sudo -i -u postgres</code>；② 编辑 pg_hba.conf，在文件<strong>最顶部</strong>添加一行 <code>local all all trust</code>（允许本地所有连接无密码）；③ 重载配置：<code>pg_ctlcluster 16 main reload</code>；④ 进入 psql 修正错误配置；⑤ 删除刚才添加的 trust 行并再次 reload。<strong>预防措施</strong>：修改 pg_hba.conf 后先用 <code>pg_hba_ctl check</code> 或手动测试新开一个连接验证，再关闭当前连接——始终保留一个已登录的 psql 会话作为保险。
+</p> </details> <details class="group bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl p-6 hover:shadow-md transition-all"> <summary class="font-bold text-slate-900 dark:text-white cursor-pointer flex items-center justify-between gap-4"> <span>慢查询日志里找到了慢 SQL，如何分析和优化？</span> <svg class="w-5 h-5 text-slate-400 flex-shrink-0 group-open:rotate-180 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg> </summary> <p class="text-sm text-slate-600 dark:text-slate-400 mt-4 leading-relaxed m-0">
+找到慢 SQL 后，用 EXPLAIN 命令分析执行计划：<code>EXPLAIN SELECT * FROM orders WHERE customer_name = 'Zhang San';</code>。重点看 <code>type</code> 字段：ALL（全表扫描，最差）→ index → range → ref → eq_ref → const（最佳）。看到 type=ALL 且 rows 很大，说明需要加索引：<code>CREATE INDEX idx_orders_customer_name ON orders(customer_name);</code>。<strong>优化顺序</strong>：① 加合适的索引（解决 90% 的慢查询）；② 避免 SELECT *（只查需要的列）；③ 分页查询用 <code>WHERE id &gt; 上次最大ID LIMIT 100</code> 代替 <code>LIMIT 10000, 100</code>（深分页性能极差）；④ 大表考虑归档旧数据。第 12 篇日志分析中有更详细的 <code>mysqldumpslow</code> 分析工具使用说明。
+</p> </details> <details class="group bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl p-6 hover:shadow-md transition-all"> <summary class="font-bold text-slate-900 dark:text-white cursor-pointer flex items-center justify-between gap-4"> <span>应该用 Redis 替代数据库 Session 还是把 Session 存在数据库里？</span> <svg class="w-5 h-5 text-slate-400 flex-shrink-0 group-open:rotate-180 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg> </summary> <p class="text-sm text-slate-600 dark:text-slate-400 mt-4 leading-relaxed m-0"> <strong>推荐 Redis 存储 Session</strong>，原因：① <strong>性能</strong>：Redis 读写速度比 MySQL 快 100 倍以上，每次 HTTP 请求都要验证 Session，这个操作越快越好；② <strong>自动过期</strong>：Redis 的 TTL（过期时间）机制天然适合 Session 过期管理，MySQL 需要定期清理过期行；③ <strong>扩展性</strong>：多台 Web 服务器共享 Redis 中的 Session，实现水平扩展（MySQL 也能做但需要额外配置）。<strong>例外情况</strong>：如果您的应用已有 MySQL，且并发量很低（日活 < 1000），把 Session 存在 MySQL 也完全没问题，不需要为此专门引入 Redis。引入新组件就是增加复杂度，在不必要时保持简单。
+</p> </details> <details class="group bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl p-6 hover:shadow-md transition-all"> <summary class="font-bold text-slate-900 dark:text-white cursor-pointer flex items-center justify-between gap-4"> <span>学完数据库后，下一步应该按什么顺序继续？</span> <svg class="w-5 h-5 text-slate-400 flex-shrink-0 group-open:rotate-180 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg> </summary> <p class="text-sm text-slate-600 dark:text-slate-400 mt-4 leading-relaxed m-0">
+按本站 30 篇路径，<strong>第 16 篇（本篇）→ 第 17 篇（personal-cloud-storage）→ 第 18 篇（mail-server-setup）</strong>是应用部署板块的自然延伸。关联逻辑：第 17 篇的 Nextcloud 私有网盘部署会用到 MySQL/PostgreSQL 作为其后端数据库，以及 Redis 作为文件预览缓存——本篇的 Docker Compose 数据库部署与第 15 篇的容器编排知识在此完美汇合；第 18 篇的邮件服务器同样需要数据库（Mailcow 使用 MySQL + Redis）。完成这三篇后，您将拥有一套完整的自托管基础设施（云盘 + 邮件 + 数据存储），是真正意义上掌控自己数据的第一步。
+</p> </details> <details class="group bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl p-6 hover:shadow-md transition-all"> <summary class="font-bold text-slate-900 dark:text-white cursor-pointer flex items-center justify-between gap-4"> <span>mysqldump 备份很慢，有没有更快的备份方案？</span> <svg class="w-5 h-5 text-slate-400 flex-shrink-0 group-open:rotate-180 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg> </summary> <p class="text-sm text-slate-600 dark:text-slate-400 mt-4 leading-relaxed m-0">
+mysqldump 是逻辑备份，对大数据库（50GB+）确实很慢，因为它要逐行导出 SQL 语句。更快的方案：① <strong>Percona XtraBackup</strong>：物理级热备份，直接复制 InnoDB 数据文件，速度是 mysqldump 的 10-50 倍，支持增量备份。适合 GB 级以上的生产数据库；② <strong>rsync 复制数据目录</strong>（停机时）：停止 MySQL 后直接复制 <code>/var/lib/mysql/</code>，恢复时复制回去重启即可。速度最快但需要停服；③ <strong>主从复制 + 从库备份</strong>：在从库上执行 mysqldump 或 XtraBackup，不影响主库性能；④ <strong>Docker 数据卷快照</strong>：如果用 Docker + 支持快照的存储（如 LVM、ZFS），可以对数据卷做瞬间快照，几乎不影响性能。对于 10GB 以下的中小型数据库，mysqldump 完全够用，凌晨低峰期执行即可。
+</p> </details> </div>  <div class="not-prose mt-16 border-t border-slate-200 dark:border-slate-800 pt-10"> <h2 id="next-steps" class="article-h2 !mt-0"> <span class="text-3xl">🚀</span> 下一步行动
+</h2> <p class="text-slate-600 dark:text-slate-400 mb-8 text-base leading-relaxed"> 数据库部署完毕，接下来搭建私有云存储与邮件服务： </p> <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5 my-8"> <a href="/guides/personal-cloud-storage" class="group relative overflow-hidden flex min-h-[150px] items-start gap-4 rounded-2xl border border-slate-200/80 dark:border-slate-700/80 bg-white/95 dark:bg-slate-900/90 p-5 shadow-sm shadow-slate-200/50 dark:shadow-black/10 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-slate-200/70 dark:hover:shadow-black/20 hover:border-green-500 dark:hover:border-green-500"> <span class="pointer-events-none absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-green-500 to-emerald-400"></span> <span class="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-2xl text-2xl shadow-sm ring-1 ring-inset ring-white/60 dark:ring-white/10 bg-gradient-to-br dark:to-green-950/10 to-green-50/30 dark:from-slate-800 transition-transform duration-300 group-hover:scale-105"> ☁️ </span> <div class="flex min-w-0 flex-1 flex-col"> <h4 class="mb-2 text-base sm:text-lg font-extrabold leading-snug text-slate-900 dark:text-white group-hover:text-green-600 transition-colors">私有网盘搭建</h4> <p class="m-0 flex-1 text-sm leading-relaxed text-slate-600 dark:text-slate-400">用 Docker 一键部署 Nextcloud / AList，打造完全受自己掌控的私有云存储，摆脱第三方依赖。</p> <div class="mt-4 inline-flex items-center gap-2 text-xs font-bold dark:group-hover:text-green-400 text-green-600 dark:text-green-400"> <span>开始学习</span> <svg class="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"></path></svg> </div> </div> </a><a href="/guides/mail-server-setup" class="group relative overflow-hidden flex min-h-[150px] items-start gap-4 rounded-2xl border border-slate-200/80 dark:border-slate-700/80 bg-white/95 dark:bg-slate-900/90 p-5 shadow-sm shadow-slate-200/50 dark:shadow-black/10 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-slate-200/70 dark:hover:shadow-black/20 hover:border-amber-500 dark:hover:border-amber-500"> <span class="pointer-events-none absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-amber-500 to-yellow-400"></span> <span class="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-2xl text-2xl shadow-sm ring-1 ring-inset ring-white/60 dark:ring-white/10 bg-gradient-to-br dark:to-amber-950/10 to-amber-50/30 dark:from-slate-800 transition-transform duration-300 group-hover:scale-105"> 📧 </span> <div class="flex min-w-0 flex-1 flex-col"> <h4 class="mb-2 text-base sm:text-lg font-extrabold leading-snug text-slate-900 dark:text-white group-hover:text-amber-600 transition-colors">自建企业邮箱</h4> <p class="m-0 flex-1 text-sm leading-relaxed text-slate-600 dark:text-slate-400">使用 Mailcow / Maddy 搭建自有域名邮件服务器，彻底掌控企业通信。</p> <div class="mt-4 inline-flex items-center gap-2 text-xs font-bold dark:group-hover:text-amber-400 text-amber-600 dark:text-amber-400"> <span>开始学习</span> <svg class="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"></path></svg> </div> </div> </a><a href="/vps-recommendations" class="group relative overflow-hidden flex min-h-[150px] items-start gap-4 rounded-2xl border border-slate-200/80 dark:border-slate-700/80 bg-white/95 dark:bg-slate-900/90 p-5 shadow-sm shadow-slate-200/50 dark:shadow-black/10 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-slate-200/70 dark:hover:shadow-black/20 hover:border-green-500 dark:hover:border-green-500"> <span class="pointer-events-none absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-green-500 to-emerald-400"></span> <span class="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-2xl text-2xl shadow-sm ring-1 ring-inset ring-white/60 dark:ring-white/10 bg-gradient-to-br dark:to-green-950/10 to-green-50/30 dark:from-slate-800 transition-transform duration-300 group-hover:scale-105"> ⭐ </span> <div class="flex min-w-0 flex-1 flex-col"> <h4 class="mb-2 text-base sm:text-lg font-extrabold leading-snug text-slate-900 dark:text-white group-hover:text-green-600 transition-colors">VPS 推荐榜单</h4> <p class="m-0 flex-1 text-sm leading-relaxed text-slate-600 dark:text-slate-400">查看已测评和待测候选 VPS 商家，先看结论再去官网。</p> <div class="mt-4 inline-flex items-center gap-2 text-xs font-bold dark:group-hover:text-green-400 text-green-600 dark:text-green-400"> <span>查看推荐</span> <svg class="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"></path></svg> </div> </div> </a><a href="/guides" class="group relative overflow-hidden flex min-h-[150px] items-start gap-4 rounded-2xl border border-slate-200/80 dark:border-slate-700/80 bg-white/95 dark:bg-slate-900/90 p-5 shadow-sm shadow-slate-200/50 dark:shadow-black/10 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-slate-200/70 dark:hover:shadow-black/20 hover:border-orange-500 dark:hover:border-orange-500"> <span class="pointer-events-none absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-orange-500 to-amber-400"></span> <span class="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-2xl text-2xl shadow-sm ring-1 ring-inset ring-white/60 dark:ring-white/10 bg-gradient-to-br dark:to-orange-950/10 to-orange-50/30 dark:from-slate-800 transition-transform duration-300 group-hover:scale-105"> 📚 </span> <div class="flex min-w-0 flex-1 flex-col"> <h4 class="mb-2 text-base sm:text-lg font-extrabold leading-snug text-slate-900 dark:text-white group-hover:text-orange-600 transition-colors">浏览更多教程</h4> <p class="m-0 flex-1 text-sm leading-relaxed text-slate-600 dark:text-slate-400">继续探索服务器安全、网站搭建、性能优化和 AI 环境主题。</p> <div class="mt-4 inline-flex items-center gap-2 text-xs font-bold dark:group-hover:text-orange-400 text-orange-600 dark:text-orange-400"> <span>探索教程</span> <svg class="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"></path></svg> </div> </div> </a> </div> <div class="mt-10 mb-4 overflow-hidden rounded-2xl border border-slate-200 bg-white dark:border-slate-700 dark:bg-slate-900"> <div class="h-1 bg-gradient-to-r from-blue-600 via-cyan-500 to-emerald-500"></div> <div class="grid gap-5 p-5 sm:p-6 lg:grid-cols-[minmax(0,1fr)_minmax(280px,360px)] lg:items-center"> <div class="min-w-0"> <div class="mb-3 flex flex-wrap gap-2"> <span class="inline-flex items-center gap-1.5 rounded-full bg-blue-50 px-3 py-1 text-xs font-bold text-blue-700 ring-1 ring-blue-100 dark:bg-blue-950/30 dark:text-blue-300 dark:ring-blue-900/60"> <svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4" aria-hidden="true"> <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"></path> </svg>
+先看证据
+</span> <span class="inline-flex items-center rounded-full bg-slate-50 px-3 py-1 text-xs font-bold text-slate-600 ring-1 ring-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:ring-slate-700">再决定是否下单</span> </div> <h3 class="m-0 text-lg font-extrabold leading-snug text-slate-900 dark:text-white sm:text-xl">下一步怎么走更稳？</h3> <p class="mt-2 max-w-3xl text-sm leading-relaxed text-slate-600 dark:text-slate-400 sm:text-base">准备选服务时，先看推荐榜单和真实测评，把线路、价格、用途和风险确认清楚；还在学习阶段，就回到教程索引继续按主题推进。</p> </div> <div class="grid w-full gap-2.5 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2"> <a href="/vps-recommendations" class="group/ctabtn1 inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-blue-600 px-5 py-3 text-sm font-bold text-white transition-all duration-200 hover:-translate-y-0.5 hover:bg-blue-700 hover:shadow-md hover:shadow-blue-600/20"> <svg class="h-4 w-4 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2" aria-hidden="true"> <path stroke-linecap="round" stroke-linejoin="round" d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"></path> </svg> <span>查看推荐榜单</span> <svg class="h-4 w-4 flex-shrink-0 transition-transform group-hover/ctabtn1:translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"></path></svg> </a> <a href="/guides" class="group/ctabtn2 inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-slate-200 bg-slate-50 px-5 py-3 text-sm font-semibold text-slate-700 transition-all duration-200 hover:-translate-y-0.5 hover:bg-white hover:shadow-md dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"> <svg class="h-4 w-4 flex-shrink-0 text-blue-600 dark:text-blue-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2" aria-hidden="true"> <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13M6.5 4.75A2.25 2.25 0 0 0 4.25 7v11.25A1.75 1.75 0 0 1 6 16.5h6m5.5-11.75A2.25 2.25 0 0 1 19.75 7v11.25A1.75 1.75 0 0 0 18 16.5h-6m0-10.247c1.07-.795 2.63-1.503 5.5-1.503"></path> </svg> <span>回到教程索引</span> <svg class="h-4 w-4 flex-shrink-0 transition-transform group-hover/ctabtn2:translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"></path></svg> </a> </div> </div> </div> </div> </article> <aside class="hidden lg:block w-64 xl:w-72 flex-shrink-0"> <div class="sticky top-24 space-y-8"> <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 shadow-md border border-slate-200 dark:border-slate-800"> <div class="flex justify-between text-xs font-medium text-slate-600 dark:text-slate-400 mb-2"> <span>阅读进度</span> <span id="progress-percent">0%</span> </div> <div class="h-2 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden"> <div id="progress-bar" class="h-full bg-gradient-to-r from-blue-600 to-indigo-600 transition-all duration-300 rounded-full" style="width: 0%"></div> </div> </div> <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 shadow-md border border-slate-200 dark:border-slate-800"> <h3 class="font-bold text-slate-900 dark:text-white mb-4 flex items-center gap-2 text-sm"> <svg class="w-4 h-4 text-blue-600 dark:text-blue-400" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h7"></path></svg>
+文章目录
+</h3> <nav class="toc-nav space-y-1" aria-label="文章目录"> <a href="#database-selection" data-toc-link="database-selection" class="block py-2 px-3 text-sm text-slate-600 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-950/30 rounded-lg transition-all border-l-2 border-transparent hover:border-blue-600 dark:hover:border-blue-500 -ml-px"> 选型对比：MySQL / PostgreSQL / Redis </a><a href="#mysql-setup" data-toc-link="mysql-setup" class="block py-2 px-3 text-sm text-slate-600 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-950/30 rounded-lg transition-all border-l-2 border-transparent hover:border-blue-600 dark:hover:border-blue-500 -ml-px"> MySQL 8：安装、配置与安全加固 </a><a href="#postgresql-setup" data-toc-link="postgresql-setup" class="block py-2 px-3 text-sm text-slate-600 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-950/30 rounded-lg transition-all border-l-2 border-transparent hover:border-blue-600 dark:hover:border-blue-500 -ml-px"> PostgreSQL：安装、配置与安全加固 </a><a href="#redis-setup" data-toc-link="redis-setup" class="block py-2 px-3 text-sm text-slate-600 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-950/30 rounded-lg transition-all border-l-2 border-transparent hover:border-blue-600 dark:hover:border-blue-500 -ml-px"> Redis：缓存部署与持久化策略 </a><a href="#docker-compose-db" data-toc-link="docker-compose-db" class="block py-2 px-3 text-sm text-slate-600 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-950/30 rounded-lg transition-all border-l-2 border-transparent hover:border-blue-600 dark:hover:border-blue-500 -ml-px"> 进阶：Docker Compose 一键部署数据库 </a><a href="#remote-gui" data-toc-link="remote-gui" class="block py-2 px-3 text-sm text-slate-600 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-950/30 rounded-lg transition-all border-l-2 border-transparent hover:border-blue-600 dark:hover:border-blue-500 -ml-px"> 进阶：SSH 隧道安全远程可视化连接 </a><a href="#performance-tuning" data-toc-link="performance-tuning" class="block py-2 px-3 text-sm text-slate-600 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-950/30 rounded-lg transition-all border-l-2 border-transparent hover:border-blue-600 dark:hover:border-blue-500 -ml-px"> 性能调优：MySQL 核心参数 </a><a href="#backup-recovery" data-toc-link="backup-recovery" class="block py-2 px-3 text-sm text-slate-600 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-950/30 rounded-lg transition-all border-l-2 border-transparent hover:border-blue-600 dark:hover:border-blue-500 -ml-px"> 备份与恢复：mysqldump / pg_dump </a><a href="#faq" data-toc-link="faq" class="block py-2 px-3 text-sm text-slate-600 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-950/30 rounded-lg transition-all border-l-2 border-transparent hover:border-blue-600 dark:hover:border-blue-500 -ml-px"> 常见问题解答 </a><a href="#next-steps" data-toc-link="next-steps" class="block py-2 px-3 text-sm text-slate-600 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-950/30 rounded-lg transition-all border-l-2 border-transparent hover:border-blue-600 dark:hover:border-blue-500 -ml-px"> 下一步行动 </a> </nav> </div> <div class="rounded-2xl bg-gradient-to-br from-blue-600 via-blue-700 to-indigo-700 dark:from-blue-700 dark:via-blue-800 dark:to-indigo-900 p-6 shadow-xl shadow-blue-900/20 relative overflow-hidden"> <div class="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAwIiBoZWlnaHQ9IjIwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48ZGVmcz48cGF0dGVybiBpZD0iZ3JpZCIgd2lkdGg9IjQwIiBoZWlnaHQ9IjQwIiBwYXR0ZXJuVW5pdHM9InVzZXJTcGFjZU9uVXNlIj48cGF0aCBkPSJNIDQwIDAgTCAwIDAgMCA0MCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJ3aGl0ZSIgc3Ryb2tlLW9wYWNpdHk9IjAuMDUiIHN0cm9rZS13aWR0aD0iMSIvPjwvcGF0dGVybj48L2RlZnM+PHJlY3Qgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgZmlsbD0idXJsKCNncmlkKSIvPjwvc3ZnPg==')] opacity-30"></div> <div class="relative"> <div class="flex items-center gap-3 mb-3"> <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-white/20 backdrop-blur-sm text-white shadow-lg"> <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg> </span> <h4 class="font-bold text-white text-base">推荐 VPS</h4> </div> <p class="text-sm text-blue-100 mb-5 leading-relaxed"> <strong class="text-white">Hostinger</strong> - 新手建站首选<br> <strong class="text-white">DMIT</strong> - 追求极致线路
+</p> <a href="/vps-recommendations" class="flex w-full items-center justify-center gap-2 rounded-xl bg-white hover:bg-blue-50 px-4 py-3 text-sm font-bold text-blue-700 shadow-lg hover:shadow-xl transition-all group">
+查看完整榜单
+<svg class="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"></path></svg> </a> </div> </div> </div> </aside> </div> <button id="mobile-toc-btn" class="lg:hidden fixed bottom-20 right-4 z-40 p-4 bg-gradient-to-br from-blue-600 to-indigo-600 text-white rounded-full shadow-2xl shadow-blue-900/30 hover:scale-110 active:scale-95 transition-all backdrop-blur-sm border border-blue-500/50" aria-label="打开目录"> <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"> <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h7"></path> </svg> </button> <div id="mobile-toc" class="lg:hidden fixed inset-0 z-50 hidden" role="dialog" aria-modal="true" aria-labelledby="mobile-toc-title"> <div class="absolute inset-0 bg-black/60 backdrop-blur-sm" id="mobile-toc-backdrop"></div> <div class="absolute right-0 top-0 bottom-0 w-full max-w-sm bg-white dark:bg-slate-900 shadow-2xl transform transition-transform"> <div class="flex flex-col h-full"> <div class="flex items-center justify-between p-4 border-b border-slate-200 dark:border-slate-800"> <h3 id="mobile-toc-title" class="font-bold text-slate-900 dark:text-white flex items-center gap-2"> <svg class="w-5 h-5 text-blue-600 dark:text-blue-400" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h7"></path></svg>
+目录导航
+</h3> <button id="mobile-toc-close" class="p-2 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg transition-colors" aria-label="关闭目录"> <svg class="w-6 h-6 text-slate-600 dark:text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor"> <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path> </svg> </button> </div> <div class="p-4 border-b border-slate-200 dark:border-slate-800"> <div class="flex justify-between text-xs font-medium text-slate-600 dark:text-slate-400 mb-2"> <span>阅读进度</span> <span id="mobile-progress-percent">0%</span> </div> <div class="h-2 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden"> <div id="mobile-progress-bar" class="h-full bg-gradient-to-r from-blue-600 to-indigo-600 transition-all duration-300 rounded-full" style="width: 0%"></div> </div> </div> <nav class="flex-1 overflow-y-auto p-4 space-y-1" aria-label="移动端文章目录"> <a href="#database-selection" data-mobile-toc-link="database-selection" class="mobile-toc-link block py-3 px-4 text-slate-700 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-950/30 rounded-lg transition-all border-l-4 border-transparent hover:border-blue-600 dark:hover:border-blue-500"> 选型对比：MySQL / PostgreSQL / Redis </a><a href="#mysql-setup" data-mobile-toc-link="mysql-setup" class="mobile-toc-link block py-3 px-4 text-slate-700 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-950/30 rounded-lg transition-all border-l-4 border-transparent hover:border-blue-600 dark:hover:border-blue-500"> MySQL 8：安装、配置与安全加固 </a><a href="#postgresql-setup" data-mobile-toc-link="postgresql-setup" class="mobile-toc-link block py-3 px-4 text-slate-700 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-950/30 rounded-lg transition-all border-l-4 border-transparent hover:border-blue-600 dark:hover:border-blue-500"> PostgreSQL：安装、配置与安全加固 </a><a href="#redis-setup" data-mobile-toc-link="redis-setup" class="mobile-toc-link block py-3 px-4 text-slate-700 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-950/30 rounded-lg transition-all border-l-4 border-transparent hover:border-blue-600 dark:hover:border-blue-500"> Redis：缓存部署与持久化策略 </a><a href="#docker-compose-db" data-mobile-toc-link="docker-compose-db" class="mobile-toc-link block py-3 px-4 text-slate-700 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-950/30 rounded-lg transition-all border-l-4 border-transparent hover:border-blue-600 dark:hover:border-blue-500"> 进阶：Docker Compose 一键部署数据库 </a><a href="#remote-gui" data-mobile-toc-link="remote-gui" class="mobile-toc-link block py-3 px-4 text-slate-700 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-950/30 rounded-lg transition-all border-l-4 border-transparent hover:border-blue-600 dark:hover:border-blue-500"> 进阶：SSH 隧道安全远程可视化连接 </a><a href="#performance-tuning" data-mobile-toc-link="performance-tuning" class="mobile-toc-link block py-3 px-4 text-slate-700 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-950/30 rounded-lg transition-all border-l-4 border-transparent hover:border-blue-600 dark:hover:border-blue-500"> 性能调优：MySQL 核心参数 </a><a href="#backup-recovery" data-mobile-toc-link="backup-recovery" class="mobile-toc-link block py-3 px-4 text-slate-700 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-950/30 rounded-lg transition-all border-l-4 border-transparent hover:border-blue-600 dark:hover:border-blue-500"> 备份与恢复：mysqldump / pg_dump </a><a href="#faq" data-mobile-toc-link="faq" class="mobile-toc-link block py-3 px-4 text-slate-700 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-950/30 rounded-lg transition-all border-l-4 border-transparent hover:border-blue-600 dark:hover:border-blue-500"> 常见问题解答 </a><a href="#next-steps" data-mobile-toc-link="next-steps" class="mobile-toc-link block py-3 px-4 text-slate-700 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-950/30 rounded-lg transition-all border-l-4 border-transparent hover:border-blue-600 dark:hover:border-blue-500"> 下一步行动 </a> </nav> </div> </div> </div> <div class="border-t border-slate-200 dark:border-slate-800 bg-gradient-to-br from-slate-50 to-blue-50/30 dark:from-slate-950 dark:to-blue-950/20 py-12 sm:py-16 mt-16 sm:mt-24"> <div class="container max-w-7xl mx-auto px-4 sm:px-6"> <h4 class="text-center text-xs sm:text-sm font-bold text-slate-400 dark:text-slate-500 mb-8 sm:mb-10 uppercase tracking-wider">
+探索更多
+</h4> <div class="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6 max-w-5xl mx-auto"> <a href="/vps-recommendations" class="group flex flex-col items-center justify-center p-6 sm:p-8 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl sm:rounded-3xl hover:border-blue-500 hover:shadow-lg hover:shadow-blue-500/10 transition-all"> <span class="text-3xl sm:text-4xl mb-3 sm:mb-4 group-hover:scale-110 transition-transform" aria-hidden="true">🖥️</span> <span class="text-sm sm:text-base font-bold text-slate-700 dark:text-slate-200">VPS 推荐</span> </a> <a href="/vps-tools" class="group flex flex-col items-center justify-center p-6 sm:p-8 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl sm:rounded-3xl hover:border-cyan-500 hover:shadow-lg hover:shadow-cyan-500/10 transition-all"> <span class="text-3xl sm:text-4xl mb-3 sm:mb-4 group-hover:scale-110 transition-transform" aria-hidden="true">🛠️</span> <span class="text-sm sm:text-base font-bold text-slate-700 dark:text-slate-200">VPS 工具</span> </a> <a href="/airport-recommendations" class="group flex flex-col items-center justify-center p-6 sm:p-8 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl sm:rounded-3xl hover:border-emerald-500 hover:shadow-lg hover:shadow-emerald-500/10 transition-all"> <span class="text-3xl sm:text-4xl mb-3 sm:mb-4 group-hover:scale-110 transition-transform" aria-hidden="true">✈️</span> <span class="text-sm sm:text-base font-bold text-slate-700 dark:text-slate-200">机场推荐</span> </a> <a href="/proxy-tools" class="group flex flex-col items-center justify-center p-6 sm:p-8 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl sm:rounded-3xl hover:border-purple-500 hover:shadow-lg hover:shadow-purple-500/10 transition-all"> <span class="text-3xl sm:text-4xl mb-3 sm:mb-4 group-hover:scale-110 transition-transform" aria-hidden="true">📥</span> <span class="text-sm sm:text-base font-bold text-slate-700 dark:text-slate-200">软件下载</span> </a> </div> </div> </div>
+  <Footer />
+</Layout>
